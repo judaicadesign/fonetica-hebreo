@@ -10,7 +10,7 @@ const cases=[
  ['אוֹת הִוא לְעֹלָם','Ot hi le\'olam'],['וְהִוא','Vehi'],['כִּי הוּא','Ki Hu'],
  ['לִשְׁבָּת בּוֹ','Lishbot bo'],['לִשְׁבׇּת בּוֹ','Lishbot bo'],['וַתָּקָם','Vatakom'],['וַיָּשָׁב','Vayashov'],['מָתְנֶיהָ','Motneha'],['חָדְשֵׁיכֶם','Jodshejem'],
  // contraejemplos (kamats gadol)
- ['יָדְךָ','Yadejá'],['שָׁמְרוּ','Shamerú'],['הָיְתָה','Hayeta'],['לִדְבָרְךָ','Lidvarejá'],['וַיָּבָא','Vayavá'],['לִשְׁמָע','Lishmá\''],['זָכְרֵנוּ','Zojrenu'],
+ ['יָדְךָ','Yadejá'],['שָׁמְרוּ','Shamerú'],['הָיְתָה','Hayetá'],['לִדְבָרְךָ','Lidvarejá'],['וַיָּבָא','Vayavá'],['לִשְׁמָע','Lishmá\''],['זָכְרֵנוּ','Zojrenu'],
 ];
 for(const [h,e] of cases) for(const f of [h,h.normalize('NFD')]) assert.equal(api.phonetize(f),e,h);
 console.log('PASS: kol/jol por dagesh, הִוא = hi, kamats katán por regla (lishbot, vatakom, motneha, jodshejem) y contraejemplos');

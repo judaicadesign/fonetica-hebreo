@@ -910,6 +910,17 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
       const gaya=k===0&&a[1]&&((a[0].b==="ו"&&isShuruk(a[0])&&has(a[1],N.SHEVA))||("הבכל".includes(a[0].b)&&has(a[0],N.PATAH)&&has(a[1],N.DAGESH))); if(gaya)gayaSecondary=true; if(!gaya&&idx!==-1&&idx<nuclei.length-1&&!nuclei[idx].furtive)target=idx;
     }
   }
+  /* E-52 (02/12/2026): el acento nunca cae sobre una shevá. Si una regla de grave lo puso en una shevá na,
+     la forma es de contexto y el acento va a la vocal siguiente (וְשַׁלְּמוּ veshalemú, טָמְֿנוּ tamenú, הָיְתָה hayetá).
+     Si lo puso un meteg sobre la letra con shevá (יָכְֽלוּ antes de monosílabo, Tehilim 36:13), el meteg marca
+     la sílaba anterior: yájelu. Nivel 3. */
+  {const tc=a[nuclei[target]?.clusterIndex];
+   if(tc && has(tc,N.SHEVA) && !vowel(tc) && !nuclei[target].furtive && confirmedStress===undefined){
+     const metegHere=tc.sourceMarks?.includes("\u05BD");
+     /* Hacia adelante solo con terminación verbal -u / -a en la sílaba final (no הִנְנִי, no ה direccional tras ו: הַמָּוְתָה). */
+     if(metegHere && target>0) target--;
+     else if(target===nuclei.length-2 && tc.b!=="ו" && /[ua]h?$/i.test(out)) target++;
+   }}
   const spanishShape = out.replace(/['’\-]+$/g,"");
   const last = spanishShape[spanishShape.length-1] || out[out.length-1];
   const prevLast = spanishShape[spanishShape.length-2] || "";
