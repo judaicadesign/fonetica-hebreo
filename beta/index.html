@@ -751,6 +751,9 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
   if(L>=2 &&
      a[L-1].b==="ה" && !vowel(a[L-1]) &&
      a[L-2].b==="ת" && has(a[L-2],N.QAMATS) &&
+     /* -תָה tras shevá o jataf sin dagesh en la ת es 3fs (כָּלְתָה, קִוְּתָה, וְנִחֲתָה): milrá. El 2ms lleva תּ con dagesh
+        (שָׁמַרְתָּה); tras vocal plena (עֶזְרָתָה, סַכֹּתָה, שָׁתָה) se conserva la lectura anterior. י/ו con shevá (בַּיְתָה, הַמָּוְתָה, הָיְתָה) queda para cotejo. 02/12/2026. */
+     (has(a[L-2],N.DAGESH) || !(L>=3 && !("יו".includes(a[L-3].b)&&!has(a[L-3],N.DAGESH)) && (has(a[L-3],N.SHEVA)||has(a[L-3],N.HATAF_PATAH)||has(a[L-3],N.HATAF_SEGOL)||has(a[L-3],N.HATAF_QAMATS)))) &&
      !/^(?:[ולבמהשכ]*)אתה$/.test(bareLetters(originalWord))){
     target = Math.max(0,nuclei.length-2);
   }
@@ -798,8 +801,9 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
   }
 
   /* Imperfecto 3mp יָ...וּ: yakumu / yashuvu / yajilu. */
+  /* Con shevá antes de la última consonante (יָדְעוּ, perfecto 3pl) no es este imperfecto: milrá (yade'ú). 02/12/2026. */
   if(L>=3 && a[0].b==="י" && has(a[0],N.QAMATS) &&
-     a[L-1].b==="ו" && isShuruk(a[L-1])){
+     a[L-1].b==="ו" && isShuruk(a[L-1]) && !has(a[L-3],N.SHEVA)){
     target=Math.max(0,nuclei.length-2);
   }
 
@@ -832,7 +836,9 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
     const pielImperfectY=
       a[0].b==="י" && has(a[0],N.SHEVA) &&
       a.slice(1,L-1).some(c=>has(c,N.DAGESH)&&has(c,N.SHEVA));
-    if(hifilPerfect||nifalPerfect||hifilImperfectT||pielImperfectY){
+    /* Shevá na antes de la última consonante (נִשְׁבְּרוּ, נִדְרוּ): forma de contexto, milrá (nishberú). La pausal lleva
+       qamats y meteg (נִשְׁבָּֽרוּ). Sin esta condición el acento caía sobre la shevá («Nishmedu»). 02/12/2026. */
+    if((hifilPerfect||nifalPerfect||hifilImperfectT||pielImperfectY) && !has(a[L-3],N.SHEVA)){
       target=Math.max(0,nuclei.length-2);
     }
   }
@@ -863,7 +869,10 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
     prefijos: ארץ, דרך, נגד, צדק, שקר, עול, און, רשע.
   */
   if(L>=3){
-    const s1=a[L-3], s2=a[L-2], s3=a[L-1];
+    /* Ortografía plena (Nakdan/Dicta): la yod consonántica se escribe doble, y la segunda yod no lleva vocal
+       (אַיֶּיֽלֶת = אַיֶּלֶת → Ayélet). Esa yod es solo grafía: el segolado se evalúa sobre la primera. */
+    const plenaYod=L>=4&&a[L-1].b!=="ה"&&a[L-3].b==="י"&&!a[L-3].m.length&&a[L-4].b==="י"&&has(a[L-4],N.SEGOL); /* Solo con segol: יִי es jirik male (וִהְיִיתֶם, vihyitem); -ֶינָה (תִּהְיֶינָה) es sufijo, milrá. */
+    const s1=plenaYod?a[L-4]:a[L-3], s2=a[L-2], s3=a[L-1], s1i=plenaYod?L-4:L-3;
     const s1IsMaterVav=s1.b==="ו" && isHolamMale(s1);
     const s2IsMaterVav=s2.b==="ו" && isHolamMale(s2);
     /* No son segolados: אֶחָד (qamats final), אֲשֶׁר (jatef inicial), אַתֶּם (dagesh), לָהֶם / לָכֶם (preposición + sufijo). */
@@ -875,14 +884,14 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
     if(!vowel(s3) && !silentFinalHe && vowel(s1) && vowel(s2) &&
        !s1IsMaterVav && !s2IsMaterVav && !notSegolate &&
        (has(s1,N.SEGOL)||has(s2,N.SEGOL))){
-      const idx=nuclei.findIndex(nu=>nu.clusterIndex===L-3);
+      const idx=nuclei.findIndex(nu=>nu.clusterIndex===s1i);
       if(idx>-1) target=idx;
     }
     /* Segolados con gutural (pataj en la segunda sílaba): דַּעַת, נַעַר, פַּחַד, רֶוַח, רֵיוַח → milel,
        también con prefijo (ladá'at, ArtScroll 67:3; verévaj). Primera vocal pataj, segol o tseré (con yod
        muda); el qamats queda fuera (שָׁלַח es perfecto, milrá). */
     const gut=c=>"אהחע".includes(c.b);
-    let g1=s1, g1i=L-3;
+    let g1=s1, g1i=s1i;
     if(s1.b==="י"&&!s1.m.length&&L>=4&&has(a[L-4],N.TSERE)){g1=a[L-4];g1i=L-4;}
     /* אַחַר (preposición, milrá) no es segolado: primera radical א queda fuera. */
     if(g1.b==="א")g1={m:[]};
@@ -983,6 +992,17 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
       const gaya=k===0&&a[0].b==="ו"&&isShuruk(a[0])&&a[1]&&has(a[1],N.SHEVA); if(gaya)gayaSecondary=true; if(!gaya&&idx!==-1&&idx<nuclei.length-1&&!nuclei[idx].furtive)target=idx;
     }
   }
+  /* E-52 (02/12/2026): el acento nunca cae sobre una shevá. Si una regla de grave lo puso en una shevá na,
+     la forma es de contexto y el acento va a la vocal siguiente (וְשַׁלְּמוּ veshalemú, טָמְֿנוּ tamenú, הָיְתָה hayetá).
+     Si lo puso un meteg sobre la letra con shevá (יָכְֽלוּ antes de monosílabo, Tehilim 36:13), el meteg marca
+     la sílaba anterior: yájelu. Nivel 3. */
+  {const tc=a[nuclei[target]?.clusterIndex];
+   if(tc && has(tc,N.SHEVA) && !vowel(tc) && !nuclei[target].furtive && confirmedStress===undefined){
+     const metegHere=tc.sourceMarks?.includes("\u05BD");
+     /* Hacia adelante solo con terminación verbal -u / -a en la sílaba final (no הִנְנִי, no ה direccional tras ו: הַמָּוְתָה). */
+     if(metegHere && target>0) target--;
+     else if(target===nuclei.length-2 && tc.b!=="ו" && /[ua]h?$/i.test(out)) target++;
+   }}
   const spanishShape = out.replace(/['’\-]+$/g,"");
   const last = spanishShape[spanishShape.length-1] || out[out.length-1];
   const prevLast = spanishShape[spanishShape.length-2] || "";
@@ -1170,10 +1190,6 @@ const GOLDEN_EDITORIAL = new Map([
 
 const APPROVED = new Map([
   [
-    "אֵל",
-    "El"
-  ],
-  [
     "הַמֶּלֶךְ",
     "haMélej"
   ],
@@ -1218,18 +1234,6 @@ const APPROVED = new Map([
     "Yerushaláyim"
   ],
   [
-    "יְרוּשָׁלִַם",
-    "Yerushaláyim"
-  ],
-  [
-    "וִירוּשָׁלַיִם",
-    "Virushaláyim"
-  ],
-  [
-    "וְהֲגַם",
-    "Vehagam"
-  ],
-  [
     "וּלְתִפְאֶרֶתָהּ",
     "uletiferetáh"
   ],
@@ -1244,10 +1248,6 @@ const APPROVED = new Map([
   [
     "ל״ב",
     "Lev"
-  ],
-  [
-    "בַּר",
-    "Bar"
   ],
   [
     "שָׂשׂוֹן",
@@ -2816,7 +2816,9 @@ async function run(){
   $("output").value=phonetize(text);$("copy").disabled=!$("output").value;
   hlClear();renderNakdanWords();
   const pending=[...reviewedArtScrollTokens(text).values()].filter(x=>x.reviewRequired).length;
-  ms.textContent=warn?"Fonética parcial: hay palabras sin nikud; revisalas antes de copiar.":pending?"Se conservaron "+pending+" lectura(s) guardada(s) que requieren cotejo de shevá con ArtScroll.":"Fonética generada (Sefaradí).";
+  /* Alternativa tras barra con letras sueltas sin nikud (כְּלִי/ם): el sufijo no alcanza para leerla (sefarim, modé/modá). Decisión 02/12/2026. */
+  const looseSuffix=warn&&/\/[א-ת]+(?![֑-ׇא-ת])/u.test(text);
+  ms.textContent=looseSuffix?"Fonética parcial: tras la barra escribí la palabra completa con nikud (כְּלִי/כֵּלִים), no solo el sufijo.":warn?"Fonética parcial: hay palabras sin nikud; revisalas antes de copiar.":pending?"Se conservaron "+pending+" lectura(s) guardada(s) que requieren cotejo de shevá con ArtScroll.":"Fonética generada (Sefaradí).";
   ms.className="status "+((warn||pending)?"warn":"ok");
 }
 $("nikudBtn").addEventListener("click",()=>showNikudKeyboard());
