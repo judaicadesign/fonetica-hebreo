@@ -772,7 +772,10 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
     prefijos: ארץ, דרך, נגד, צדק, שקר, עול, און, רשע.
   */
   if(L>=3){
-    const s1=a[L-3], s2=a[L-2], s3=a[L-1];
+    /* Ortografía plena (Nakdan/Dicta): la yod consonántica se escribe doble, y la segunda yod no lleva vocal
+       (אַיֶּיֽלֶת = אַיֶּלֶת → Ayélet). Esa yod es solo grafía: el segolado se evalúa sobre la primera. */
+    const plenaYod=L>=4&&a[L-1].b!=="ה"&&a[L-3].b==="י"&&!a[L-3].m.length&&a[L-4].b==="י"&&has(a[L-4],N.SEGOL); /* Solo con segol: יִי es jirik male (וִהְיִיתֶם, vihyitem); -ֶינָה (תִּהְיֶינָה) es sufijo, milrá. */
+    const s1=plenaYod?a[L-4]:a[L-3], s2=a[L-2], s3=a[L-1], s1i=plenaYod?L-4:L-3;
     const s1IsMaterVav=s1.b==="ו" && isHolamMale(s1);
     const s2IsMaterVav=s2.b==="ו" && isHolamMale(s2);
     /* No son segolados: אֶחָד (qamats final), אֲשֶׁר (jatef inicial), אַתֶּם (dagesh), לָהֶם / לָכֶם (preposición + sufijo). */
@@ -793,14 +796,14 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
     if(!vowel(s3) && !silentFinalHe && vowel(s1) && vowel(s2) &&
        !s1IsMaterVav && !s2IsMaterVav && !notSegolate &&
        (has(s1,N.SEGOL)||has(s2,N.SEGOL))){
-      const idx=nuclei.findIndex(nu=>nu.clusterIndex===L-3);
+      const idx=nuclei.findIndex(nu=>nu.clusterIndex===s1i);
       if(idx>-1) target=idx;
     }
     /* Segolados con gutural (pataj en la segunda sílaba): דַּעַת, נַעַר, פַּחַד, רֶוַח, רֵיוַח → milel,
        también con prefijo (ladá'at, ArtScroll 67:3; verévaj). Primera vocal pataj, segol o tseré (con yod
        muda); el qamats queda fuera (שָׁלַח es perfecto, milrá). */
     const gut=c=>"אהחע".includes(c.b);
-    let g1=s1, g1i=L-3;
+    let g1=s1, g1i=s1i;
     if(s1.b==="י"&&!s1.m.length&&L>=4&&has(a[L-4],N.TSERE)){g1=a[L-4];g1i=L-4;}
     /* אַחַר (preposición, milrá) no es segolado: primera radical א queda fuera. */
     if(g1.b==="א")g1={m:[]};
@@ -2930,7 +2933,9 @@ async function run(){
   $("output").value=phonetize(text);$("copy").disabled=!$("output").value;
   hlClear();renderNakdanWords();
   const pending=[...reviewedArtScrollTokens(text).values()].filter(x=>x.reviewRequired).length;
-  ms.textContent=warn?"Fonética parcial: hay palabras sin nikud; revisalas antes de copiar.":pending?"Se conservaron "+pending+" lectura(s) guardada(s) que requieren cotejo de shevá con ArtScroll.":"Fonética generada (Sefaradí).";
+  /* Alternativa tras barra con letras sueltas sin nikud (כְּלִי/ם): el sufijo no alcanza para leerla (sefarim, modé/modá). Decisión 02/12/2026. */
+  const looseSuffix=warn&&/\/[א-ת]+(?![֑-ׇא-ת])/u.test(text);
+  ms.textContent=looseSuffix?"Fonética parcial: tras la barra escribí la palabra completa con nikud (כְּלִי/כֵּלִים), no solo el sufijo.":warn?"Fonética parcial: hay palabras sin nikud; revisalas antes de copiar.":pending?"Se conservaron "+pending+" lectura(s) guardada(s) que requieren cotejo de shevá con ArtScroll.":"Fonética generada (Sefaradí).";
   ms.className="status "+((warn||pending)?"warn":"ok");
 }
 $("nikudBtn").addEventListener("click",()=>showNikudKeyboard());
