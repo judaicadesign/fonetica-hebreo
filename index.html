@@ -657,6 +657,9 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
   if(L>=2 &&
      a[L-1].b==="ה" && !vowel(a[L-1]) &&
      a[L-2].b==="ת" && has(a[L-2],N.QAMATS) &&
+     /* -תָה tras shevá o jataf sin dagesh en la ת es 3fs (כָּלְתָה, קִוְּתָה, וְנִחֲתָה): milrá. El 2ms lleva תּ con dagesh
+        (שָׁמַרְתָּה); tras vocal plena (עֶזְרָתָה, סַכֹּתָה, שָׁתָה) se conserva la lectura anterior. י/ו con shevá (בַּיְתָה, הַמָּוְתָה, הָיְתָה) queda para cotejo. 02/12/2026. */
+     (has(a[L-2],N.DAGESH) || !(L>=3 && !("יו".includes(a[L-3].b)&&!has(a[L-3],N.DAGESH)) && (has(a[L-3],N.SHEVA)||has(a[L-3],N.HATAF_PATAH)||has(a[L-3],N.HATAF_SEGOL)||has(a[L-3],N.HATAF_QAMATS)))) &&
      !/^(?:[ולבמהשכ]*)אתה$/.test(bareLetters(originalWord))){
     target = Math.max(0,nuclei.length-2);
   }
@@ -707,8 +710,9 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
   }
 
   /* Imperfecto 3mp יָ...וּ: yakumu / yashuvu / yajilu. */
+  /* Con shevá antes de la última consonante (יָדְעוּ, perfecto 3pl) no es este imperfecto: milrá (yade'ú). 02/12/2026. */
   if(L>=3 && a[0].b==="י" && has(a[0],N.QAMATS) &&
-     a[L-1].b==="ו" && isShuruk(a[L-1])){
+     a[L-1].b==="ו" && isShuruk(a[L-1]) && !has(a[L-3],N.SHEVA)){
     target=Math.max(0,nuclei.length-2);
   }
 
@@ -741,7 +745,9 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
     /* Piel imperfecto 3mp con shevá (יְדַבְּרוּ, יְלַמְּדוּ) es la forma de contexto: milrá (yedaberú). Solo la pausal
        con tseré (יְדַבֵּֽרוּ) es milel, y la marca el meteg. Regla anterior retirada el 26/10/2026. */
     const pielImperfectY=false;
-    if(hifilPerfect||nifalPerfect||hifilImperfectT||pielImperfectY){
+    /* Shevá na antes de la última consonante (נִשְׁבְּרוּ, נִדְרוּ): forma de contexto, milrá (nishberú). La pausal lleva
+       qamats y meteg (נִשְׁבָּֽרוּ). Sin esta condición el acento caía sobre la shevá («Nishmedu»). 02/12/2026. */
+    if((hifilPerfect||nifalPerfect||hifilImperfectT||pielImperfectY) && !has(a[L-3],N.SHEVA)){
       target=Math.max(0,nuclei.length-2);
     }
   }
