@@ -15,7 +15,7 @@ for(const [name,url] of pages)for(const width of [320,390,768,1366]){
   await page.goto(url.replace('ui=20261028','ui=20261028-final'));
   await expect(page.locator('h1')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-  // The small Judaica Design signature is an intentional Old Gold brand accent (#9A7F61), retained by design; audit all functional controls and copy around it.
+  // The small Judaica Design signature is an intentional brand accent; the editor signature uses JD - Gold #8F7759 since 06/12/2026; audit all functional controls and copy around it.
   const audit=await new AxeBuilder({page}).exclude('.jd-login .eyebrow').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
   console.log('PUBLIC_TIMING',name,width,await page.evaluate(()=>({domReady:performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd,resources:performance.getEntriesByType('resource').length})));
   await info.attach('accessibility.json',{body:JSON.stringify(audit.violations,null,2),contentType:'application/json'});

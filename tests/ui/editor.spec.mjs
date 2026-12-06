@@ -51,7 +51,7 @@ for (const width of [320, 390, 768, 1366]) {
       }).map(element => element.id || element.textContent));
     expect(outside).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    // The small brand signature intentionally uses the exact user-approved Old Gold #9A7F61; its 3.7:1 contrast is retained as a brand exception, while all functional UI remains in the AA audit.
+    // The small brand signature intentionally uses the JD - Gold #8F7759 (Brand Kit 03/12/2026, before: Old Gold #9A7F61 approved 18/11); its 4.17:1 contrast at 11 px is retained as a brand exception, while all functional UI remains in the AA audit.
     const results = await new AxeBuilder({page}).exclude('.header .brand-copy .eyebrow').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(results.violations).toEqual([]);
     await page.screenshot({path: testInfo.outputPath(`editor-${width}.png`), fullPage: true});
@@ -253,7 +253,7 @@ test('Isolated yishmor and automatic ki vanu preserve the requested reading', as
 
 test('Brand color hierarchy and neutral gray editor scrollbars', async ({page}) => {
   await page.goto('/');
-  await expect(page.locator('.header .brand-copy .eyebrow')).toHaveCSS('color', 'rgb(154, 127, 97)');
+  await expect(page.locator('.header .brand-copy .eyebrow')).toHaveCSS('color', 'rgb(143, 119, 89)');
   await expect(page.locator('.header h1')).toHaveCSS('color', 'rgb(24, 102, 107)');
   const scrollbar = await page.locator('#hebrew').evaluate(element => getComputedStyle(element).scrollbarColor);
   expect(scrollbar).toBe('rgb(156, 163, 175) rgb(231, 232, 228)');
