@@ -1064,11 +1064,13 @@ function rawTranslit(word, confirmedStress, details=false, vocalSheva=[], heldSi
     if(c.b==="ג" && shevaE) cons="gu";
     out+=cons;
 
-    /* furtive patah: vocalic sound precedes final het/ayin */
-    if(i===a.length-1 && has(c,N.PATAH) && (c.b==="ח"||c.b==="ע")){
-      out=out.slice(0,-1);
+    /* furtive patah: vocalic sound precedes final het/ayin, and final he with mapiq
+       (pataj guenuvá, regla gramatical: אֱלֽוֹהַּ = Elóah, גָּבֹֽהַּ = gavóah, יַגִּֽיהַּ = yaguíah; 11/12/2026) */
+    const mapiqHe = c.b==="ה" && has(c,N.DAGESH);
+    if(i===a.length-1 && has(c,N.PATAH) && (c.b==="ח"||c.b==="ע"||mapiqHe)){
+      out=out.slice(0,-cons.length);
       nuclei.push({clusterIndex:i,pos:out.length,furtive:true});
-      out+="a"+(c.b==="ח"?"j":"'");
+      out+="a"+(c.b==="ח"?"j":c.b==="ע"?"'":"h");
       continue;
     }
 
@@ -2152,6 +2154,8 @@ function sentenceAddressesHashem(s,idx,self){
 const REV_ALWAYS=new Set(["מלכנו","אדירנו","בוראנו","גואלנו","יוצרנו","קדושנו","רוענו","מלכא","אבינו","הרחמן",
   /* 2ª persona de lo sagrado: «Tu Nombre, Tu Santuario, Tu Palacio, Tu Trono» siempre se dicen a Hashem. */
   "שמך","מקדשך","היכלך","כסאך",
+  /* אֱלוֹהַּ es nombre divino (Tehilim 18:32, 50:22, 114:7, 139:19): Elóah (11/12/2026). */
+  "אלוה",
   /* Mashíaj siempre con mayúscula (decisión 14/10). */
   "משיח"]);
 /* 2ª persona del cuerpo y el rostro (Yadeja, Paneja, Yemineja, 'Eneja): por contexto. Los salmos dirigidos a una persona
