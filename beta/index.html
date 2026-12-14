@@ -2276,14 +2276,15 @@ function phonetize(text){ return phonetizeDetailed(text).out; }
    El dagesh jazak del artículo suele omitirse en ש ק נ מ ו צ ל ס con shevá; la letra sigue doblada y la shevá es na
    (E-24 ד: הַמְבֹרָךְ = hamevoraj, וְהַמְפֹאָר = vehamefoar). La misma forma escrita es hifil o ה interrogativa,
    con shevá naj (הַמְעַד, הַלְעוֹלָם). El motor no puede distinguirlos: NO cambia la lectura, solo avisa para
-   cotejar con ArtScroll y marcar el rafé en el máster. Fuera: יְ (E-34: hayshu'á, haysod) y el hifil reconocible
+   cotejar con ArtScroll y marcar el rafé en el máster. Fuera: יְ (E-34: hayshu'á, haysod), dos letras iguales (regla ה) y el hifil reconocible
    (jirik male o tsere después: הַצְלִיחָה, הַשְׁלֵךְ). */
 function articleShevaAlerts(text){
   const found=[];
   for(const m of String(text).normalize("NFD").matchAll(/[\u05D0-\u05EA][\u0591-\u05C7\u200d\u05D0-\u05EA]*/gu)){
     const p=m[0].match(/^(?:\u05D5[\u05B0\u05BC]|\u05E9[\u05B6\u05C1]{1,2}|\u05DE\u05B5)?\u05D4([\u0591-\u05C7]*)([\u05D1-\u05D3\u05D5\u05D6\u05D8\u05DB-\u05E1\u05E3-\u05E7\u05E9\u05EA])([\u0591-\u05C7]*)([\u05D0-\u05EA])([\u0591-\u05C7]*)([\u05D0-\u05EA]?)/u);
     if(!p)continue;
-    const [,hm,,xm,,ym,next]=p;
+    const [,hm,x,xm,y,ym,next]=p;
+    if(x===y)continue; /* dos letras iguales (הַלְלוּ): ya es na por la regla ה de E-24 */
     if(!hm.includes("\u05B7")||hm.includes("\u05BC"))continue;
     if(!xm.includes("\u05B0")||/[\u05BC\u05BF]/u.test(xm))continue;
     if((ym.includes("\u05B4")&&next==="\u05D9")||ym.includes("\u05B5"))continue;
@@ -2839,7 +2840,7 @@ async function run(){
   const looseSuffix=warn&&/\/[א-ת]+(?![֑-ׇא-ת])/u.test(text);
   ms.textContent=looseSuffix?"Fonética parcial: tras la barra escribí la palabra completa con nikud (כְּלִי/כֵּלִים), no solo el sufijo.":warn?"Fonética parcial: hay palabras sin nikud; revisalas antes de copiar.":pending?"Se conservaron "+pending+" lectura(s) guardada(s) que requieren cotejo de shevá con ArtScroll.":"Fonética generada (Sefaradí).";
   const shevaArt=articleShevaAlerts(text);
-  if(shevaArt.length)ms.textContent+=" Revisá la shevá después de הַ en: "+shevaArt.join(", ")+". Sin dagesh ni rafé el motor la lee muda; si ArtScroll la marca na, agregá el rafé.";
+  if(shevaArt.length)ms.textContent+=" Shevá tras הַ sin rafé (cotejá con ArtScroll): "+shevaArt.join(", ")+".";
   ms.className="status "+((warn||pending||shevaArt.length)?"warn":"ok");
 }
 $("nikudBtn").addEventListener("click",()=>showNikudKeyboard());
