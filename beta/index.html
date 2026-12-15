@@ -301,7 +301,7 @@ details.rules[open] summary::before{content:"–"}
 
     <h3>Uso de la página</h3>
     <p><b>Teclado de nikud:</b> botones grandes con el nombre y el sonido de cada signo. Poné el cursor después de la letra y tocá el signo; «Borrar signo» quita el último. <b>Escribir otra…</b> (en las opciones de Nakdan) permite tipear la palabra con tu nikud cuando Nakdan no ofrece la correcta; queda fija.</p>
-    <p><b>Kamats katán al copiar:</b> en el recuadro se conserva el signo propio (ׇ, U+05C7) para que la fonética lea O; al copiar (botón o Ctrl+C) se escribe como kamats común (ָ), porque las fuentes de InDesign no tienen el katán.</p>
+    <p><b>Kamats katán al copiar:</b> se conserva el signo propio (ׇ, U+05C7), en el recuadro y al copiar (botón o Ctrl+C). Si el motor reconoce un kamats katán escrito con el kamats común, al copiar se escribe como ׇ. La FbFrankReal de Judaica Design ya tiene el glifo.</p>
     <p><b>Clic o selección</b> en una palabra hebrea marca su fonética, y al revés. <b>Ctrl+Z / Ctrl+Y</b> (o los botones Deshacer / Rehacer) recuperan el texto, también después de «Limpiar».</p>
 
     <h3>Criterio de lectura</h3>
@@ -1599,7 +1599,7 @@ async function nakdanDetailed(text){
   const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),45000);
   activeNakdanController=controller;
   try{
-    const payload={data:text,task:"nakdan",genre:selectedNakdanGenre(),keepmetagim:true,keepqq:false,matchpartial:true,nodageshdefmem:false,patachma:false,addmorph:true};
+    const payload={data:text,task:"nakdan",genre:selectedNakdanGenre(),keepmetagim:true,keepqq:true,matchpartial:true,nodageshdefmem:false,patachma:false,addmorph:true};
     const response=await fetch(NAKDAN_ENDPOINT,{method:"POST",headers:{"content-type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload),signal:controller.signal});
     if(!response.ok) throw new Error("Nakdan HTTP "+response.status);
     const data=await response.json();
