@@ -1920,7 +1920,8 @@ function phoneWordCore(token,prev,stop,next,reviewed){
   }
 
   /* Las reglas gramaticales/contextuales preceden al corpus legacy. */
-  if(bareLetters(token)==="השם") return "Hashem";
+  /* 15/12/2026: הַשָּׂם (sin, «el que pone», Tehilim 104:3, 147:14) no es הַשֵּׁם. Solo es «Hashem» sin sin ni kamats en la ש. */
+  if(bareLetters(token)==="השם"&&!/\u05E9[\u05B0-\u05BC\u05C1]*[\u05C2\u05B8]/u.test(token.normalize("NFD"))) return "Hashem";
   const pronoun=grammaticalPronoun(token);
   if(pronoun!==null) return stop?capitalizeFirst(pronoun):pronoun;
   const d=divine(token);
