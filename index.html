@@ -241,7 +241,7 @@ function norm(s){
   // Also strip zero-width joiner/non-joiner (U+200D/U+200C): invisible
   // formatting characters some sources insert (e.g. the double-pointed
   // Yerushalayim, pataj+jirik together) that shouldn't affect matching.
-  return s.normalize("NFD").replace(CANT_RE,"").replace(/[\u05BD\u05BF]/g,"").replace(/[\u200C\u200D]/g,"").normalize("NFC");
+  return s.normalize("NFD").replace(CANT_RE,"").replace(/[\u05BD\u05BF]/g,"").replace(/[\u200C\u200D\u034F]/g,"").normalize("NFC");
 }
 
 function clusters(word){
@@ -1801,8 +1801,10 @@ function constructSegolate(token,next){
 function phoneWord(token,prev,stop,next,reviewed,adjNext){
   /* Ketiv sin yod de -áyim (יְרוּשָׁלִַם, יְרוּשָׁלִָם, יְרוּשָׁלַ‍ִם): dos vocales (kamats/pataj + jirik) en la consonante
      antes de ם final = la yod que no se escribe. Se lee como la forma plena (יְרוּשָׁלַיִם / pausal יְרוּשָׁלָיִם). Regla, no lista. */
-  { const d=token.normalize("NFD").replace(/([\u05D0-\u05EA][\u05B0-\u05C7]*?)(?:([\u05B7\u05B8])\u200D?\u05B4|\u05B4\u200D?([\u05B7\u05B8]))([\u0591-\u05AF\u05BD]*)\u05DD$/u,
-      (m,c,v1,v2,acc)=>c+(v1||v2)+acc+"\u05D9\u05B4\u05DD");
+  /* 15/12/2026: también con el CGJ (U+034F) que usan Wikisource y ArtScroll para ordenar las dos vocales (יְרוּשָׁלַ͏ִם),
+     con meteg entre ellas, o con el CGJ y sin el jirik (יְרוּשָׁלַ͏ם, jirik perdido al copiar). Antes salía «yerushalá͏ם». */
+  { const d=token.normalize("NFD").replace(/([\u05D0-\u05EA][\u05B0-\u05C7]*?)(?:([\u05B7\u05B8])(\u05BD?)[\u200D\u034F]?\u05B4|\u05B4[\u200D\u034F]?([\u05B7\u05B8])(\u05BD?)|([\u05B7\u05B8])(\u05BD?)[\u200D\u034F])([\u0591-\u05AF\u05BD]*)\u05DD$/u,
+      (m,c,v1,m1,v2,m2,v3,m3,acc)=>c+(v1||v2||v3)+(m1||m2||m3||"")+acc+"\u05D9\u05B4\u05DD");
     if(d!==token.normalize("NFD"))token=d.normalize("NFC"); }
   /* El constructo se une a la palabra siguiente solo si no hay puntuación en el medio («veló vetsá'ar. Harajamán»). */
   if(!reviewed&&constructSegolate(token,adjNext===undefined?next:adjNext)){const r=rawTranslit(token,"final");return stop?capitalizeFirst(r):r;}
@@ -1863,7 +1865,8 @@ function phoneWordCore(token,prev,stop,next,reviewed){
   }
 
   /* Las reglas gramaticales/contextuales preceden al corpus legacy. */
-  if(bareLetters(token)==="השם") return "Hashem";
+  /* 15/12/2026: הַשָּׂם (sin, «el que pone», Tehilim 104:3, 147:14) no es הַשֵּׁם. Solo es «Hashem» sin sin ni kamats en la ש. */
+  if(bareLetters(token)==="השם"&&!/\u05E9[\u05B0-\u05BC\u05C1]*[\u05C2\u05B8]/u.test(token.normalize("NFD"))) return "Hashem";
   /* Qeré perpetuo de la Torá: הִוא (ketiv הוא, puntuado con jirik) se lee hi. Decisión del titular 05/11/2026. */
   {const hm=token.normalize("NFD").replace(/[\u0591-\u05AF\u05BD\u05BF]/gu,"").match(/^(ו\u05B0|ו\u05BC|ש\u05B6\u05C1|ש\u05C1\u05B6)?ה\u05B4וא$/u);
    if(hm){const p=!hm[1]?"":hm[1][1]==="\u05B0"?"ve":hm[1][0]==="ו"?"u":"she";const f=p+"hi";return stop?capitalizeFirst(f):f;}}
@@ -2282,6 +2285,26 @@ function isKetivBeside(token,prev,next){
   return [prev,next].some(w=>w&&/[\u05B0-\u05BC\u05C7]/u.test(w.normalize("NFD"))&&near(k,sk(w)));
 }
 function phonetize(text){ return phonetizeDetailed(text).out; }
+/* Alerta 14/12/2026 · הַ + letra con shevá sin dagesh ni rafé.
+   El dagesh jazak del artículo suele omitirse en ש ק נ מ ו צ ל ס con shevá; la letra sigue doblada y la shevá es na
+   (E-24 ד: הַמְבֹרָךְ = hamevoraj, וְהַמְפֹאָר = vehamefoar). La misma forma escrita es hifil o ה interrogativa,
+   con shevá naj (הַמְעַד, הַלְעוֹלָם). El motor no puede distinguirlos: NO cambia la lectura, solo avisa para
+   cotejar con ArtScroll y marcar el rafé en el máster. Fuera: יְ (E-34: hayshu'á, haysod), dos letras iguales (regla ה) y el hifil reconocible
+   (jirik male o tsere después: הַצְלִיחָה, הַשְׁלֵךְ). */
+function articleShevaAlerts(text){
+  const found=[];
+  for(const m of String(text).normalize("NFD").matchAll(/[\u05D0-\u05EA][\u0591-\u05C7\u200d\u05D0-\u05EA]*/gu)){
+    const p=m[0].match(/^(?:\u05D5[\u05B0\u05BC]|\u05E9[\u05B6\u05C1]{1,2}|\u05DE\u05B5)?\u05D4([\u0591-\u05C7]*)([\u05D1-\u05D3\u05D5\u05D6\u05D8\u05DB-\u05E1\u05E3-\u05E7\u05E9\u05EA])([\u0591-\u05C7]*)([\u05D0-\u05EA])([\u0591-\u05C7]*)([\u05D0-\u05EA]?)/u);
+    if(!p)continue;
+    const [,hm,x,xm,y,ym,next]=p;
+    if(x===y)continue; /* dos letras iguales (הַלְלוּ): ya es na por la regla ה de E-24 */
+    if(!hm.includes("\u05B7")||hm.includes("\u05BC"))continue;
+    if(!xm.includes("\u05B0")||/[\u05BC\u05BF]/u.test(xm))continue;
+    if((ym.includes("\u05B4")&&next==="\u05D9")||ym.includes("\u05B5"))continue;
+    found.push(m[0].normalize("NFC"));
+  }
+  return [...new Set(found)];
+}
 /* Devuelve la fonética y la correspondencia palabra a palabra hebreo ↔ fonética (items: {hs,he,os,oe}). */
 function phonetizeDetailed(text){
   /* Sof pasuq (׃) = punto; paseq (׀) = pausa sin sonido: no aparece en la fonética (decisión 26/10). Mismo largo: las posiciones no cambian. */
@@ -2289,6 +2312,8 @@ function phonetizeDetailed(text){
   /* Guersh\u00E1yim dentro de una palabra CON nikud (nombre de letra: \u05E9\u05B4\u05C1\u05D9\u05F4\u05DF): no se pronuncia y no corta la palabra.
      Se cambia por ZWJ (mismo largo: las posiciones no cambian). Las abreviaturas sin nikud (\u05D7\u05D1\u05F4\u05D3, \u05D9\u05D5\u05F4\u05D3) no se tocan. */
   s=s.replace(/(?<=[\u05B0-\u05BB\u05C7][\u05D0-\u05EA\u0591-\u05C7]*)\u05F4(?=[\u05D0-\u05EA])/gu,"\u200D");
+  /* CGJ (U+034F) entre las vocales de יְרוּשָׁלַ͏ִם: se trata como ZWJ (no corta la palabra). Mismo largo. */
+  s=s.replace(/\u034F/g,"\u200D");
   let st,ms; [s,st,ms]=stashLabelsMasked(s);
   const hFrag=[...ms.matchAll(/[\u05D0-\u05EA\u0591-\u05C7\u200d]+/gu)];
   const items=[], labelSpans=new Map(); let wi=0;
@@ -2937,7 +2962,9 @@ async function run(){
   /* Alternativa tras barra con letras sueltas sin nikud (כְּלִי/ם): el sufijo no alcanza para leerla (sefarim, modé/modá). Decisión 02/12/2026. */
   const looseSuffix=warn&&/\/[א-ת]+(?![֑-ׇא-ת])/u.test(text);
   ms.textContent=looseSuffix?"Fonética parcial: tras la barra escribí la palabra completa con nikud (כְּלִי/כֵּלִים), no solo el sufijo.":warn?"Fonética parcial: hay palabras sin nikud; revisalas antes de copiar.":pending?"Se conservaron "+pending+" lectura(s) guardada(s) que requieren cotejo de shevá con ArtScroll.":"Fonética generada (Sefaradí).";
-  ms.className="status "+((warn||pending)?"warn":"ok");
+  const shevaArt=articleShevaAlerts(text);
+  if(shevaArt.length)ms.textContent+=" Shevá tras הַ sin rafé (cotejá con ArtScroll): "+shevaArt.join(", ")+".";
+  ms.className="status "+((warn||pending||shevaArt.length)?"warn":"ok");
 }
 $("nikudBtn").addEventListener("click",()=>showNikudKeyboard());
 $("hebrew").addEventListener("focus",()=>{nikudTarget=$("hebrew");});
