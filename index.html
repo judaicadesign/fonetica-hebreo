@@ -2978,22 +2978,32 @@ $("hebrew").addEventListener("input",()=>{
   $("motorStatus").textContent="Actualizando…";$("motorStatus").className="status";
   if(!isComposingHebrew) debounceTimer=setTimeout(run,NAKDAN_DEBOUNCE_MS);
 });
-/* Kamats katán (U+05C7): la fonética lo lee como O, pero las fuentes de InDesign no tienen ese carácter (cuadradito).
-   Solo en lo que se copia o exporta se escribe como kamats común (U+05B8); el texto del recuadro no cambia. */
-function hebrewForExport(s){
-  return String(s)
-    // Kamatz katán: U+05C7 → U+05B8 (solo al copiar/exportar)
-    .replace(/\u05C7/g, "\u05B8")
+/* Conserva el kamats katán explícito y codifica como U+05C7 el que el motor ya reconoce.
+   Solo se modifica el texto exportado; no el recuadro ni las reglas fonéticas. */
+function markQamatsQatanForExport(s){
+  return String(s).replace(/[\u05D0-\u05EA\u0591-\u05C7\u200C\u200D\u034F]+/gu,word=>{
+    if(!word.includes("\u05B8"))return word;
+    const a=clusters(word);
+    const indices=new Set(a.map((c,i)=>has(c,N.QAMATS)&&isQamatzQatan(a,i,word)?i:-1).filter(i=>i>=0));
+    let i=-1;
+    return word.replace(/[\u05D0-\u05EA\u05B8]/gu,ch=>{
+      if(HEBREW_LETTER_RE.test(ch)){i++;return ch;}
+      return indices.has(i)?"\u05C7":ch;
+    });
+  });
+}
+function hebrewForExport(s,start=0,end=String(s).length){
+  return markQamatsQatanForExport(s).slice(start,end)
 
     // Vocal + daguesh + meteg → daguesh + vocal + meteg
     .replace(
-      /([\u05B0-\u05BB])\u05BC\u05BD/gu,
+      /([\u05B0-\u05BB\u05C7])\u05BC\u05BD/gu,
       "\u05BC$1\u05BD"
     )
 
     // Daguesh + meteg + vocal → daguesh + vocal + meteg
     .replace(
-      /\u05BC\u05BD([\u05B0-\u05BB])/gu,
+      /\u05BC\u05BD([\u05B0-\u05BB\u05C7])/gu,
       "\u05BC$1\u05BD"
     );
 }
@@ -3002,20 +3012,20 @@ async function copyText(value, fallbackEl){
   try{ await navigator.clipboard.writeText(value);return true; }
   catch{
     if(fallbackEl.value===value){fallbackEl.select();return document.execCommand("copy");}
-    /* El valor a copiar difiere del recuadro (p. ej. kamats katán convertido): se copia desde un campo temporal. */
+    /* El valor a copiar difiere del recuadro (p. ej. kamats katán identificado): se copia desde un campo temporal. */
     const t=document.createElement("textarea");t.value=value;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";
     document.body.appendChild(t);
     try{t.select();return document.execCommand("copy");}
     finally{t.remove();}
   }
 }
-/* Ctrl+C / Cortar desde el recuadro hebreo: misma conversión. */
+/* Ctrl+C / Cortar desde el recuadro hebreo: misma exportación. */
 for(const ev of ["copy","cut"]){
   $("hebrew").addEventListener(ev,e=>{
     const h=$("hebrew"),a=h.selectionStart,b=h.selectionEnd;
     if(a===b||!e.clipboardData)return;
-    const sel=h.value.slice(a,b);if(hebrewForExport(sel)===sel)return;
-    e.preventDefault();e.clipboardData.setData("text/plain",hebrewForExport(sel));
+    const sel=h.value.slice(a,b),exported=hebrewForExport(h.value,a,b);if(exported===sel)return;
+    e.preventDefault();e.clipboardData.setData("text/plain",exported);
     if(ev==="cut"){snapHebrew();h.value=h.value.slice(0,a)+h.value.slice(b);h.setSelectionRange(a,a);h.dispatchEvent(new Event("input",{bubbles:true}));}
   });
 }
