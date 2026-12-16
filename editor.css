@@ -221,7 +221,9 @@ input.nikud-zoom-editor{scroll-margin-block:16px}
 /* Keep the editor controls inside the viewport as text scales. */
 .profile-control{min-width:0}
 .profile-control select{max-width:100%}
-@media(max-width:600px){.profile-control select,.nikud-zoom-editor{font-size:16px}}
+@media(max-width:600px){.profile-control select{font-size:16px}}
+/* 16/12/2026: la palabra que se edita se ve grande también en el celular, como la lupa (antes quedaba en 16 px). */
+@media(max-width:800px){.nikud-zoom-editor{font-size:clamp(44px,13vw,60px)}}
 
 
 /* Brand details and controls: exact requested hierarchy, neutral scrollbar. */
