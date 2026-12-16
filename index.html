@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/ydp7axr.css">
-<link rel="stylesheet" href="editor.css?v=20261216-palabra">
+<link rel="stylesheet" href="editor.css?v=20261216-tactil">
 <script src="jd-embed.js?v=20261007-tools" defer></script>
 </head>
 <body>
@@ -2833,7 +2833,7 @@ function showNikudKeyboard(force){
   panel?.classList.toggle("is-open",open);document.body.classList.toggle("nikud-keyboard-open",open);
   /* Después de aplicar is-open: leer o escribir el desplazamiento antes fuerza un cálculo con el tamaño viejo y anima el cambio. */
   if(open)box.scrollLeft=0;
-  if(btn)btn.textContent=open?"× Cerrar teclado de nikud":"אָ Teclado de nikud";
+  if(btn){btn.innerHTML=open?'× Cerrar<span class="nk-close-long"> teclado de nikud</span>':"אָ Teclado de nikud";if(open)btn.setAttribute("aria-label","Cerrar teclado de nikud");else btn.removeAttribute("aria-label");}
   wordEditSync();
 }
 /* Celular (15/12/2026): opciones plegadas con resumen, y teclado de nikud pegado al teclado del teléfono. */
