@@ -273,3 +273,16 @@ html,textarea{scrollbar-color:#9CA3AF #E7E8E4}
   #nikudPanel .nk-tools{order:-1;margin:0;flex:0 0 auto}
   #nikudPanel .nk-tools button{height:122px;width:58px;padding:4px;font-size:12px;white-space:normal;line-height:1.2}
 }
+
+/* Celular (16/12/2026): palabra del cursor grande y editable arriba del teclado de nikud. En la PC no se muestra. */
+.word-edit{display:none}
+@media(max-width:800px){
+  #nikudPanel.is-open .word-edit:not([hidden]){display:block;padding:8px 10px 2px}
+  .word-edit-label{display:block;margin:0 0 3px;font-size:12px;font-weight:700;color:var(--muted)}
+  .word-edit-input{display:block;width:100%;min-width:0;height:72px;padding:0 12px;border:2px solid var(--teal);border-radius:10px;background:var(--white);color:var(--teal-dark);caret-color:var(--teal);text-align:center;font-family:"SBL Hebrew","Ezra SIL","Noto Serif Hebrew","Times New Roman",serif;font-size:clamp(40px,11vw,52px);line-height:1}
+  body.nikud-keyboard-open .wrap{padding-bottom:320px}
+  /* Con la palabra visible, «Cerrar» pasa chico a la línea del título. */
+  #nikudPanel.is-open:has(.word-edit:not([hidden]))>.toolbar{position:absolute;top:4px;right:10px;padding:0}
+  #nikudPanel.is-open:has(.word-edit:not([hidden])) #nikudBtn{width:auto;min-height:32px;padding:2px 12px;font-size:13px}
+  #nikudPanel.is-open:has(.word-edit:not([hidden])) .word-edit-label{min-height:32px;display:flex;align-items:center}
+}
