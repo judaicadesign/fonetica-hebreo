@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/ydp7axr.css">
-<link rel="stylesheet" href="editor.css?v=20261216-lupa">
+<link rel="stylesheet" href="editor.css?v=20261216-palabra">
 <script src="jd-embed.js?v=20261007-tools" defer></script>
 </head>
 <body>
@@ -91,6 +91,10 @@
 </div>
 
 <section id="nikudPanel" class="nikud-panel" aria-label="Teclado de nikud">
+    <div id="wordEdit" class="word-edit" hidden>
+      <label for="wordEditInput" class="word-edit-label">Palabra que estás editando</label>
+      <input id="wordEditInput" class="word-edit-input" type="text" lang="he" dir="rtl" spellcheck="false" autocomplete="off" autocapitalize="off">
+    </div>
     <div class="toolbar"><button id="nikudBtn" type="button" aria-expanded="false" aria-controls="nikudKbd">אָ Teclado de nikud</button></div>
     <div id="nikudKbd" class="nikud-kbd" hidden></div>
 </section>
@@ -2830,6 +2834,7 @@ function showNikudKeyboard(force){
   /* Después de aplicar is-open: leer o escribir el desplazamiento antes fuerza un cálculo con el tamaño viejo y anima el cambio. */
   if(open)box.scrollLeft=0;
   if(btn)btn.textContent=open?"× Cerrar teclado de nikud":"אָ Teclado de nikud";
+  wordEditSync();
 }
 /* Celular (15/12/2026): opciones plegadas con resumen, y teclado de nikud pegado al teclado del teléfono. */
 if(typeof matchMedia==="function")(function(){
@@ -2851,6 +2856,40 @@ if(typeof matchMedia==="function")(function(){
   if(vv){const upd=()=>document.documentElement.style.setProperty("--vv-bottom",Math.max(0,innerHeight-vv.height-vv.offsetTop)+"px");
     vv.addEventListener("resize",upd);vv.addEventListener("scroll",upd);upd();}
 })();
+/* Celular (16/12/2026): con el teclado de nikud abierto, la palabra donde está el cursor se ve grande arriba del teclado
+   y se puede editar ahí; cada cambio pasa al texto hebreo. En la PC el recuadro no se muestra. */
+let wordEditRange=null;
+function wordEditSync(){
+  const box=document.getElementById("wordEdit"),inp=document.getElementById("wordEditInput"),h=document.getElementById("hebrew");
+  if(!box||!inp||!h)return;
+  const kbd=document.getElementById("nikudKbd"),custom=document.getElementById("nakdanZoom")?.classList?.contains?.("is-editing");
+  if(!kbd||kbd.hidden||custom){box.hidden=true;wordEditRange=null;return;}
+  if(document.activeElement===inp)return;
+  const p=h.selectionStart??h.value.length,rs=hebrewWordRanges(h.value);
+  const r=rs.find(x=>p>x.start&&p<=x.end)||rs.find(x=>p===x.start);
+  if(!r){box.hidden=true;wordEditRange=null;return;}
+  wordEditRange={start:r.start,end:r.end};
+  if(inp.value!==r.text)inp.value=r.text;
+  box.hidden=false;
+}
+function wordEditApply(){
+  const inp=document.getElementById("wordEditInput"),h=document.getElementById("hebrew");
+  if(!inp||!h||!wordEditRange)return;
+  const v=inp.value,{start,end}=wordEditRange;
+  if(h.value.slice(start,end)===v)return;
+  snapHebrew();
+  h.value=h.value.slice(0,start)+v+h.value.slice(end);
+  wordEditRange={start,end:start+v.length};
+  h.dispatchEvent(new Event("input",{bubbles:true}));
+}
+if(typeof document!=="undefined"&&typeof document.addEventListener==="function")document.addEventListener("DOMContentLoaded",()=>{
+  const inp=document.getElementById("wordEditInput"),h=document.getElementById("hebrew");if(!inp||!h)return;
+  inp.addEventListener("focus",()=>{nikudTarget=inp;});
+  inp.addEventListener("blur",()=>{if(nikudTarget===inp)nikudTarget=h;});
+  inp.addEventListener("input",wordEditApply);
+  for(const ev of ["click","keyup","input","focus"])h.addEventListener(ev,()=>{if(document.activeElement===h)wordEditSync();});
+  document.addEventListener("selectionchange",()=>{if(document.activeElement===h)wordEditSync();});
+});
 function showNakdanChoicesForCaret(){
   if(!lastNakdanChoices.length){hideNakdanChoices();return;}
   const h=$("hebrew"),p=h.selectionStart??0,r=hebrewWordRanges(h.value).find(x=>p>=x.start&&p<=x.end);

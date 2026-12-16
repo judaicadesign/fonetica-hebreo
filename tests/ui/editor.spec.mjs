@@ -47,7 +47,17 @@ for (const width of [320, 390, 768, 1366]) {
       expect(Math.abs(panel.width - width)).toBeLessThanOrEqual(1);
       expect(Math.abs(panel.y + panel.height - 900)).toBeLessThanOrEqual(1);
       expect(Math.abs(keyboard.width - width)).toBeLessThanOrEqual(1);
-      expect(panel.height).toBeLessThanOrEqual(220);
+      expect(panel.height).toBeLessThanOrEqual(300);
+      /* 16/12/2026: la palabra del cursor se ve grande arriba del teclado y se edita ahí. */
+      const word = page.getByRole('textbox', {name: 'Palabra que estás editando', exact: true});
+      await expect(word).toBeVisible();
+      const caretWord = await word.inputValue();
+      expect(caretWord.length).toBeGreaterThan(0);
+      expect(await page.locator('#hebrew').inputValue()).toContain(caretWord);
+      await word.fill(caretWord + 'X');
+      expect(await page.locator('#hebrew').inputValue()).toContain(caretWord + 'X');
+      await word.fill(caretWord);
+      expect(await word.evaluate(element => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(40);
       await expect(page.locator('#nikudKbd .nk-tools button')).toBeInViewport();
     }
     const outside = await page.locator('button:visible,select:visible,textarea:visible').evaluateAll(elements =>
