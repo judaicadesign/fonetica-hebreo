@@ -228,3 +228,46 @@ input.nikud-zoom-editor{scroll-margin-block:16px}
 .header .brand-copy .eyebrow{color:#8F7759} /* firma: JD - Gold, Brand Kit 03/12/2026 (auditoría UI 06/12) */
 .header h1{color:#18666B}
 html,textarea{scrollbar-color:#9CA3AF #E7E8E4}
+
+/* ===== Celular (15/12/2026): primero el texto, opciones plegadas, teclado de nikud como barra pegada al teclado. ===== */
+#hebrew{font-family:"FbFrankReal","Segoe UI",Arial,"Noto Sans Hebrew",sans-serif}
+.options-box>summary{display:none}
+@media(max-width:800px){
+  .header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 14px;padding-bottom:14px}
+  .header .brand-copy{display:contents}
+  .header .eyebrow{display:none}
+  .header h1{grid-column:1;grid-row:1;margin:0;font-size:32px}
+  .header .logo{grid-column:2;grid-row:1;width:56px}
+  .header .sub{grid-column:1/-1;grid-row:2;max-width:none;font-size:14px;line-height:1.5}
+  .options-box{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+  .options-box>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;cursor:pointer;list-style:none;font-size:14px;color:var(--teal-dark);font-weight:600}
+  .options-box>summary::-webkit-details-marker{display:none}
+  .options-box>summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+  .options-box[open]>summary::after{transform:rotate(-135deg)}
+  .options-box>.profile-row,.options-box>.control-help{padding:0 14px}
+  .options-box>.control-help{padding-bottom:12px;margin:8px 0 0}
+  #editor{display:flex;flex-direction:column;gap:14px}
+  #editor>.grid{display:contents}
+  #editor>.grid>.card:first-child{order:1}
+  #nikudPanel{order:2;margin-top:-4px}
+  #editor>.grid>.card:last-child{order:3}
+  #draftStatus,#draftOverwrite{order:4}
+  #hebrew{min-height:180px}
+  #output{min-height:150px}
+  #editor .toolbar.right #copy{width:100%}
+  #nikudBtn{width:100%}
+  /* Teclado abierto: barra fija abajo, por encima del teclado del teléfono, con los signos en dos filas deslizables. */
+  body.nikud-keyboard-open .wrap{padding-bottom:210px}
+  #nikudPanel.is-open{position:fixed;z-index:30;left:0;right:0;bottom:var(--vv-bottom,0px);margin:0;background:var(--white);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(10,68,70,.14);padding-bottom:env(safe-area-inset-bottom)}
+  #nikudPanel.is-open>.toolbar{padding:4px 10px;margin:0}
+  #nikudPanel.is-open #nikudBtn{min-height:36px;padding:4px 10px;font-size:13px}
+  #nikudPanel .nikud-kbd{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;margin:0;padding:4px 10px 8px;border:0;border-radius:0}
+  #nikudPanel .nk-sec,#nikudPanel .nk-help{display:none}
+  #nikudPanel .nk-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,58px);grid-template-columns:none;grid-auto-columns:66px;gap:6px}
+  #nikudPanel .nk{min-height:0;height:58px;padding:2px;gap:0;justify-content:center}
+  #nikudPanel .nk-g{font-size:26px;line-height:1.05}
+  #nikudPanel .nk-n{font-size:11px;line-height:1.15;text-align:center}
+  #nikudPanel .nk-s{display:none}
+  #nikudPanel .nk-tools{order:-1;margin:0;flex:0 0 auto}
+  #nikudPanel .nk-tools button{height:122px;width:58px;padding:4px;font-size:12px;white-space:normal;line-height:1.2}
+}

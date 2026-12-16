@@ -27,7 +27,7 @@ for (const width of [320, 390, 768, 1366]) {
     }
     await page.getByRole('button', {name: 'אָ Teclado de nikud', exact: true}).click();
     const keyboard = await page.locator('#nikudKbd').boundingBox();
-    const editors = await page.locator('.grid').boundingBox();
+    const editors = await page.locator(width > 800 ? '.grid' : '#editor').boundingBox();
     if (width > 800) {
       const panel = await page.locator('#nikudPanel').boundingBox();
       expect(Math.abs(panel.width - editors.width)).toBeLessThanOrEqual(1);
@@ -41,12 +41,19 @@ for (const width of [320, 390, 768, 1366]) {
       expect(Math.abs(vavKeys.y - signsKeys.y)).toBeLessThanOrEqual(1);
       expect(signsTitle.x).toBeGreaterThan(vavKeys.x + vavKeys.width);
     } else {
-      expect(Math.abs(keyboard.width - editors.width)).toBeLessThanOrEqual(1);
-      expect(keyboard.y).toBeGreaterThanOrEqual(editors.y + editors.height);
+      /* Celular (15/12/2026): barra fija abajo, a todo el ancho, con los signos en dos filas deslizables. */
+      const panel = await page.locator('#nikudPanel').boundingBox();
+      expect(await page.locator('#nikudPanel').evaluate(element => getComputedStyle(element).position)).toBe('fixed');
+      expect(Math.abs(panel.width - width)).toBeLessThanOrEqual(1);
+      expect(Math.abs(panel.y + panel.height - 900)).toBeLessThanOrEqual(1);
+      expect(Math.abs(keyboard.width - width)).toBeLessThanOrEqual(1);
+      expect(panel.height).toBeLessThanOrEqual(220);
+      await expect(page.locator('#nikudKbd .nk-tools button')).toBeInViewport();
     }
     const outside = await page.locator('button:visible,select:visible,textarea:visible').evaluateAll(elements =>
       elements.filter(element => {
         const r = element.getBoundingClientRect();
+        if (element.closest('#nikudKbd') && getComputedStyle(element.closest('#nikudKbd')).overflowX === 'auto') return false;
         return r.left < -1 || r.right > innerWidth + 1;
       }).map(element => element.id || element.textContent));
     expect(outside).toEqual([]);

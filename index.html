@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/ydp7axr.css">
-<link rel="stylesheet" href="editor.css?v=20261206-firma-gold">
+<link rel="stylesheet" href="editor.css?v=20261215-movil">
 <script src="jd-embed.js?v=20261007-tools" defer></script>
 </head>
 <body>
@@ -26,6 +26,8 @@
   <img class="logo" alt="Judaica Design" src="assets/logo.png" width="575" height="433">
 </header>
 
+<details id="optionsBox" class="options-box" open>
+<summary id="optionsSummary">Opciones</summary>
 <div class="profile-row">
   <div class="profile-control">
     <span class="profile-label">Perfil</span>
@@ -49,6 +51,7 @@
 </div>
 
 <p class="control-help" id="marksHelp">Meteg marca la sílaba tónica; Rafé marca la shevá na. Estas opciones agregan marcas al hebreo y conservan la misma fonética. El nikud automático usa Nakdan (Dicta).</p>
+</details>
 <main id="editor" tabindex="-1">
 <div class="grid">
   <section class="card">
@@ -2823,9 +2826,30 @@ function showNikudKeyboard(force){
   buildNikudKeyboard();
   const open=force===undefined?box.hidden:force;
   box.hidden=!open;if(btn)btn.setAttribute("aria-expanded",open?"true":"false");
+  if(open)box.scrollLeft=0;
   panel?.classList.toggle("is-open",open);document.body.classList.toggle("nikud-keyboard-open",open);
   if(btn)btn.textContent=open?"× Cerrar teclado de nikud":"אָ Teclado de nikud";
 }
+/* Celular (15/12/2026): opciones plegadas con resumen, y teclado de nikud pegado al teclado del teléfono. */
+if(typeof matchMedia==="function")(function(){
+  const box=document.getElementById("optionsBox"),sum=document.getElementById("optionsSummary");
+  const mq=matchMedia("(max-width:800px)");
+  function label(){
+    if(!sum)return;
+    const g=document.getElementById("nakdanGenre"),parts=["Sefaradí"];
+    if(document.getElementById("autoNikud")?.checked)parts.push("nikud automático");
+    if(document.getElementById("showMeteg")?.checked)parts.push("meteg");
+    if(document.getElementById("showRafe")?.checked)parts.push("rafé");
+    if(g)parts.push((g.options[g.selectedIndex]?.text||"").split(" · ")[0].toLowerCase());
+    sum.textContent="Opciones: "+parts.join(", ");
+  }
+  function sync(){ if(box) box.open=!mq.matches; }
+  sync(); label(); mq.addEventListener?.("change",sync);
+  document.addEventListener("change",e=>{ if(e.target.closest?.("#optionsBox")) label(); });
+  const vv=window.visualViewport;
+  if(vv){const upd=()=>document.documentElement.style.setProperty("--vv-bottom",Math.max(0,innerHeight-vv.height-vv.offsetTop)+"px");
+    vv.addEventListener("resize",upd);vv.addEventListener("scroll",upd);upd();}
+})();
 function showNakdanChoicesForCaret(){
   if(!lastNakdanChoices.length){hideNakdanChoices();return;}
   const h=$("hebrew"),p=h.selectionStart??0,r=hebrewWordRanges(h.value).find(x=>p>=x.start&&p<=x.end);
