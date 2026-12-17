@@ -18,7 +18,9 @@ const cases=[
  ['בְּבָנֶיהָ','Bevaneha'],['בְּבָנֶֽיהָ','Bevaneha'],
  ['מִגְדָּלֶיהָ','Migdaleha'],['בְּנוֹתֶיהָ','Benoteha'],
  ['עָלֶיהָ',"'Aleha"],['בָּנֶיךָ','Baneja'],['בִּנְיָנָהּ','Binyanáh'],
- ['בָּבֶל','Bavél'],['בְּבָבֶל','BeVavél'],['וּבְבָבֶל','UveVavél'],
+ ['בָּבֶל','Bavel'],['בְּבָבֶל','BeVavel'],['וּבְבָבֶל','UveVavel'],
+ // 17/12/2026: aguda terminada en n lleva tilde (sasón); en l, no (Bavel). Decisión del titular.
+ ['שָׂשׂוֹן','Sasón'],['וְשָׂשׂוֹן','Vesasón'],['זְרֻבָּבֶל','Zerubável'],
  ['מִצִּיּוֹן','MiTsiyón'],
  ['לְתוֹכָהּ','Letojáh'],['מִטּוּבָהּ','Mituváh'],['מִפִּרְיָהּ','Mipiryáh'],['בִּנְיָנָהּ','Binyanáh'],['לִשְׁמָהּ','Lishmáh'],
  ['הַלְלוּיָהּ','HaleluYah'],['בְּיָהּ','BeYah'],
