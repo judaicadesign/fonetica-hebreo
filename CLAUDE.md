@@ -16,6 +16,7 @@ Principios imprescindibles:
 
 7. Donde ArtScroll imprime `יהוה`, el máster lleva `יי` (`יְיָ`, `לַיְיָ`).
 8. Salmo que el usuario sube en captura: se rehace el máster hebreo con la puntuación, shevá, rafé, meteg y número de pasuk de ArtScroll, y se genera su fonética. Si la lectura está verificada, pasa directo a FINAL sin pedir aprobación; solo se consultan las dudas reales, en una lista.
+10. **Toda captura de ArtScroll que suba el titular se guarda PRIMERO** en Drive, carpeta «JD · Capturas ArtScroll · Tehilim» (id `1Mrq2TDo8azVOyqxYoLZ9JDOB0KPifcxt`), con nombre `Tehilim NNN · versos · archivo original`, y se registra en `jd_editorial_evidence` (Supabase). Se transcribe TODO lo visible: letras, nikud, meteg, rafé **y puntuación**. Un salmo solo es FINAL si su `chapterApprovals` en `jd_master_cells` dice FINAL; un archivo o un repo no es FINAL. (Regla del 18/12/2026: en oct.–dic. se perdieron las imágenes y la puntuación de 8–20.)
 9. Último lote (14/10/2026): `docs/tehilim-artscroll-20261014/` (salmos 11, 14, 16, 63, 76, 83, 84, 130).
 
 Este archivo es una referencia de continuidad, no un cambio al generador ni una autorización para publicar materiales protegidos.
