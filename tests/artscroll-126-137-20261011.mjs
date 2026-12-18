@@ -20,8 +20,8 @@ for(const n of check){
  for(const v of c.verses){
   for(const [hebrew,label] of [[v.hebrew,'original'],[v.hebrew.normalize('NFD'),'NFD']]){
    const actual=api.phonetize(hebrew);
-   // Corrección pendiente del master (decisión del usuario 2026-10-13, regla RAE agudas en -ts sin tilde): venipéts → venipets; opción C de "ah" (decisión 2026-10-14): betojah → betojáh.
-   assert.equal(actual,v.phonetic.replace('venipéts','venipets').replace('betojah','betojáh'),n+':'+v.verse+' '+label);
+   // Corrección pendiente del master (decisión del usuario 2026-10-13, regla RAE agudas en -ts sin tilde): venipéts → venipets; opción C de "ah" (decisión 2026-10-14): betojah → betojáh; Bavél → Bavel (titular 18/12/2026, aguda en l sin tilde).
+   assert.equal(actual,v.phonetic.replace('venipéts','venipets').replace('betojah','betojáh').replaceAll('Bavél','Bavel'),n+':'+v.verse+' '+label);
   }
   checked++;
  }
@@ -42,12 +42,12 @@ assert.ok(r137.phonetic.includes('divré'),'137:3 historical reading preserved')
 const r7=corpus.items[6].verses[0];
 assert.ok(r7.phonetic.includes('diveré'),'7:1 FINAL cannot regress');
 // Masoretic Tehilim 137:1 and 137:8 have revi'a on the SECOND bet of
-// בָּבֶ֗ל. This is milra (ba-VEL), not mil'el. Spanish spelling Bavél.
+// בָּבֶ֗ל. This is milra (ba-VEL), not mil'el. Spanish spelling Bavel (aguda en l, sin tilde; titular 18/12/2026).
 for(const v of [1,8]){
  const source=corpus.items[136].verses[v-1];
- assert.ok(source.phonetic.includes('Bavél'),'137:'+v+' canonical final stress');
- assert.ok(!source.phonetic.includes('Bável'),'137:'+v+' no wrong initial stress');
+ assert.ok(api.phonetize(source.hebrew).includes('Bavel'),'137:'+v+' canonical final stress');
  const actual=api.phonetize(source.hebrew);
- assert.equal(actual,source.phonetic,'137:'+v+' generator must retain final stress');
+ assert.ok(!actual.includes('Bável'),'137:'+v+' no wrong initial stress');
+ assert.equal(actual,source.phonetic.replaceAll('Bavél','Bavel'),'137:'+v+' generator must retain final stress');
 }
 console.log('PASS 126 and 137: '+checked+' verses, full phonetics and NFC/NFD; plus 9:21, 12:2, 20:10 user approvals; 7:1 and 137:3 distinct');

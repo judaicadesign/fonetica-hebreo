@@ -1,4 +1,4 @@
-/** Decisiones del 14/10/2026: meteg de entrada como acento, Bavél, opción C de "ah", jolam faltante, CaYiC. */
+/** Decisiones del 14/10/2026: meteg de entrada como acento, Bavel, opción C de "ah", jolam faltante, CaYiC. */
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
 import {extractEngine} from '../scripts/extract-engine.mjs';
 const stub=`const document={getElementById(){return {value:'rabbinic',addEventListener(){},focus(){},select(){}}},createElement(){return {appendChild(){},addEventListener(){},replaceChildren(){}}}};const window={addEventListener(){}};const navigator={clipboard:{}};const requestAnimationFrame=f=>f();`;
@@ -18,7 +18,7 @@ const cases=[
  ['בְּבָנֶיהָ','Bevaneha'],['בְּבָנֶֽיהָ','Bevaneha'],
  ['מִגְדָּלֶיהָ','Migdaleha'],['בְּנוֹתֶיהָ','Benoteha'],
  ['עָלֶיהָ',"'Aleha"],['בָּנֶיךָ','Baneja'],['בִּנְיָנָהּ','Binyanáh'],
- ['בָּבֶל','Bavél'],['בְּבָבֶל','BeVavél'],['וּבְבָבֶל','UveVavél'],
+ ['בָּבֶל','Bavel'],['בְּבָבֶל','BeVavel'],['וּבְבָבֶל','UveVavel'],
  ['מִצִּיּוֹן','MiTsiyón'],
  ['לְתוֹכָהּ','Letojáh'],['מִטּוּבָהּ','Mituváh'],['מִפִּרְיָהּ','Mipiryáh'],['בִּנְיָנָהּ','Binyanáh'],['לִשְׁמָהּ','Lishmáh'],
  ['הַלְלוּיָהּ','HaleluYah'],['בְּיָהּ','BeYah'],
@@ -52,4 +52,4 @@ for(const [plain,marked] of [
  }
 }
 assert.equal(applyVisualMarks('בִּנְיָנָהּ',{meteg:true}), 'בִּנְיָנָהּ','no añadir meteg a otra terminación');
-console.log('PASS: '+cases.length+' decisiones del 14/10 (meteg de entrada, Bavél, "ah" opción C, jolam faltante, CaYiC)');
+console.log('PASS: '+cases.length+' decisiones del 14/10 (meteg de entrada, Bavel, "ah" opción C, jolam faltante, CaYiC)');
