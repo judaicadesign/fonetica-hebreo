@@ -3,6 +3,8 @@
 @font-face{font-family:"JD Hebreo Katan";src:url("assets/fonts/jd-hebreo-katan-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"JD Hebreo Katan";src:url("assets/fonts/jd-hebreo-katan-700.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{
+  /* 21/12/2026: hebreo con SBL Hebrew (versión JD instalada en la PC: kamats katán y jataf kamats rectos), después FbFrankReal JD; JD Hebreo Katan queda de respaldo en el celular. */
+  --hebrew-font:"SBL Hebrew","FbFrankReal","JD Hebreo Katan","Noto Serif Hebrew","Times New Roman",serif;
   --teal:#007681;
   --teal-dark:#18666B;
   --teal-soft:#E2DACB;
@@ -50,7 +52,7 @@ select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(182,155,118,.14)
 .card-title::after{content:"";height:2px;width:34px;background:var(--gold);display:inline-block;border-radius:2px}
 textarea{width:100%;min-height:clamp(240px,calc(100vh - 500px),430px);border:1px solid var(--line);border-radius:11px;padding:16px;resize:vertical;line-height:1.7;background:var(--white);color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
 textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(38,105,110,.09)}
-#hebrew{direction:rtl;text-align:right;font-size:20px;font-family:"JD Hebreo Katan","Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;line-height:1.85}
+#hebrew{direction:rtl;text-align:right;font-size:40px;font-family:var(--hebrew-font);line-height:1.85}
 #output{direction:ltr;text-align:left;font-size:20px;font-family:"Segoe UI",Arial,sans-serif;line-height:1.85}
 textarea::placeholder{color:var(--placeholder);opacity:1}
 /* Resaltado hebreo ↔ fonética y lista de palabras del Nakdan */
@@ -65,7 +67,7 @@ textarea::placeholder{color:var(--placeholder);opacity:1}
 .nw{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--white);font-weight:400;transform:none}
 .nw:hover{border-color:var(--gold);transform:none}
 .nw.alt{border-color:var(--gold);box-shadow:0 0 0 2px rgba(182,155,118,.22)}
-.nw-he{font-family:"JD Hebreo Katan","Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:20px;line-height:1.35;direction:rtl;color:var(--teal-dark)}
+.nw-he{font-family:var(--hebrew-font);font-size:26px;line-height:1.35;direction:rtl;color:var(--teal-dark)}
 .nw-ph{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;color:var(--muted)}
 
 .toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px;align-items:center}
@@ -80,9 +82,9 @@ button:active{transform:translateY(0)}
 .nakdan-choices{margin-top:10px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);display:none}
 .nakdan-choices.show{display:block}
 .nakdan-choices-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:12px;color:var(--muted)}
-.nakdan-choices-word{font-family:"JD Hebreo Katan","Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:22px;line-height:1.35;color:var(--teal-dark);direction:rtl}
+.nakdan-choices-word{font-family:var(--hebrew-font);font-size:30px;line-height:1.35;color:var(--teal-dark);direction:rtl}
 .nakdan-options{display:flex;flex-wrap:wrap;gap:7px;direction:rtl}
-.nakdan-option{font-family:"JD Hebreo Katan","Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:19px;line-height:1.35;font-weight:500;padding:7px 12px;border-radius:999px;background:var(--white)}
+.nakdan-option{font-family:var(--hebrew-font);font-size:26px;line-height:1.35;font-weight:500;padding:7px 12px;border-radius:999px;background:var(--white)}
 .nakdan-option.selected{border-color:var(--teal);background:rgba(38,105,110,.08)}
 .nakdan-tag{font-family:var(--sans);font-size:12px;color:var(--muted);margin-inline-start:5px}
 .nakdan-other{font-family:var(--sans);font-size:12px;font-weight:700;border-style:dashed}
@@ -97,8 +99,8 @@ button:active{transform:translateY(0)}
 .nk-sec{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 6px}
 .nk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px}
 .nk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;font-weight:400;background:var(--white)}
-.nk-g{font-family:"JD Hebreo Katan","SBL Hebrew","Ezra SIL","Noto Serif Hebrew","Times New Roman",serif;font-size:42px;line-height:1.15;direction:rtl;color:var(--teal-dark)}
-.nk-n{font-size:12px;font-weight:700;color:var(--teal-dark)}
+.nk-g{font-family:var(--hebrew-font);font-size:42px;line-height:1.15;direction:rtl;color:var(--teal-dark)}
+.nk-n{font-size:12px;font-weight:700;line-height:1.2;text-align:center;color:var(--teal-dark)}
 .nk-s{font-size:12px;color:var(--muted);text-align:center;line-height:1.3}
 .nk-tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:10px}
 .nk-help{font-size:12px;color:var(--muted)}
@@ -106,8 +108,8 @@ button:active{transform:translateY(0)}
 /* One large Nakdan surface: preview while comparing, editor while adding a manual reading. */
 .nikud-zoom{display:grid;grid-template-columns:minmax(120px,.45fr) minmax(0,1fr);grid-template-areas:"label word" "help word";align-items:center;gap:2px 18px;margin-top:10px;padding:10px 14px;border:2px solid var(--teal);border-radius:12px;background:var(--white)}
 .nikud-zoom-label{grid-area:label;align-self:end;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.nikud-zoom-word{grid-area:word;display:flex;align-items:center;justify-content:center;min-height:76px;overflow-wrap:anywhere;font-family:"JD Hebreo Katan","SBL Hebrew","Ezra SIL","Noto Serif Hebrew","Times New Roman",serif;font-size:clamp(48px,5vw,68px);font-weight:400;line-height:1.35;color:var(--teal-dark);direction:rtl}
-.nikud-zoom-editor{grid-area:word;width:100%;min-width:0;min-height:76px;padding:0 14px;border:1px solid var(--control-line);border-radius:9px;background:var(--white);font-family:"JD Hebreo Katan","SBL Hebrew","Ezra SIL","Noto Serif Hebrew","Times New Roman",serif;font-size:clamp(48px,5vw,68px);font-weight:400;line-height:1.35;text-align:center;color:var(--teal-dark);direction:rtl;caret-color:var(--gold-text)}
+.nikud-zoom-word{grid-area:word;display:flex;align-items:center;justify-content:center;min-height:76px;overflow-wrap:anywhere;font-family:var(--hebrew-font);font-size:clamp(48px,5vw,68px);font-weight:400;line-height:1.35;color:var(--teal-dark);direction:rtl}
+.nikud-zoom-editor{grid-area:word;width:100%;min-width:0;min-height:76px;padding:0 14px;border:1px solid var(--control-line);border-radius:9px;background:var(--white);font-family:var(--hebrew-font);font-size:clamp(48px,5vw,68px);font-weight:400;line-height:1.35;text-align:center;color:var(--teal-dark);direction:rtl;caret-color:var(--gold-text)}
 .nikud-zoom-help{grid-area:help;align-self:start;font-size:12px;line-height:1.4;color:var(--muted)}
 
 .ok{color:#18666B}.warn{color:#615D55}.err{color:#9A7F61}
@@ -236,7 +238,6 @@ input.nikud-zoom-editor{scroll-margin-block:16px}
 html,textarea{scrollbar-color:#9CA3AF #E7E8E4}
 
 /* ===== Celular (15/12/2026): primero el texto, opciones plegadas, teclado de nikud como barra pegada al teclado. ===== */
-#hebrew{font-family:"JD Hebreo Katan","FbFrankReal","Segoe UI",Arial,"Noto Sans Hebrew",sans-serif}
 .options-box>summary{display:none}
 @media(max-width:800px){
   .header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 14px;padding-bottom:14px}
@@ -280,10 +281,19 @@ html,textarea{scrollbar-color:#9CA3AF #E7E8E4}
 
 /* Celular (16/12/2026): palabra del cursor grande y editable arriba del teclado de nikud. En la PC no se muestra. */
 .word-edit{display:none}
+/* 21/12/2026: también en la PC, la palabra del cursor grande arriba del teclado de nikud. */
+@media(min-width:801px){
+  #nikudPanel.is-open{display:flex;flex-direction:column}
+  #nikudPanel.is-open>.toolbar{order:0}
+  #nikudPanel.is-open>.word-edit:not([hidden]){order:1;display:flex;align-items:center;gap:16px;padding:10px 16px 0}
+  #nikudPanel.is-open>.nikud-kbd{order:2}
+  .word-edit-label{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--muted)}
+  .word-edit-input{flex:1 1 auto;min-width:0;height:100px;padding:0 16px;border:2px solid var(--teal);border-radius:10px;background:var(--white);color:var(--teal-dark);caret-color:var(--teal);text-align:center;font-family:var(--hebrew-font);font-size:64px;line-height:1}
+}
 @media(max-width:800px){
   #nikudPanel.is-open .word-edit:not([hidden]){display:block;padding:8px 10px 2px}
   .word-edit-label{display:block;margin:0 0 3px;font-size:12px;font-weight:700;color:var(--muted)}
-  .word-edit-input{display:block;width:100%;min-width:0;height:72px;padding:0 12px;border:2px solid var(--teal);border-radius:10px;background:var(--white);color:var(--teal-dark);caret-color:var(--teal);text-align:center;font-family:"JD Hebreo Katan","SBL Hebrew","Ezra SIL","Noto Serif Hebrew","Times New Roman",serif;font-size:clamp(40px,11vw,52px);line-height:1}
+  .word-edit-input{display:block;width:100%;min-width:0;height:76px;padding:0 12px;border:2px solid var(--teal);border-radius:10px;background:var(--white);color:var(--teal-dark);caret-color:var(--teal);text-align:center;font-family:var(--hebrew-font);font-size:clamp(44px,12vw,56px);line-height:1}
   body.nikud-keyboard-open .wrap{padding-bottom:320px}
   /* Con la palabra visible, «Cerrar» pasa chico a la línea del título. */
   #nikudPanel.is-open:has(.word-edit:not([hidden]))>.toolbar{position:absolute;top:4px;right:10px;padding:0}
@@ -295,10 +305,13 @@ html,textarea{scrollbar-color:#9CA3AF #E7E8E4}
 /* Auditoría táctil 16/12/2026: sin zoom por doble toque en controles; celular apaisado más compacto. */
 button,a,summary,label,select,input,textarea{touch-action:manipulation}
 @media(max-width:800px) and (max-height:500px){
-  .word-edit-input{height:52px;font-size:36px}
+  .word-edit-input{height:56px;font-size:40px}
   #nikudPanel .nk-grid{grid-template-rows:repeat(2,54px)}
   #nikudPanel .nk{height:54px}
   #nikudPanel .nk-g{font-size:22px}
   #nikudPanel .nk-n{font-size:11px}
   #nikudPanel .nk-tools button{height:116px}
 }
+
+/* Celular: el hebreo un poco más chico que en la PC. */
+@media(max-width:800px){#hebrew{font-size:32px}}
