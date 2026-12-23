@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/ydp7axr.css">
-<link rel="stylesheet" href="editor.css?v=20261221-sbl">
+<link rel="stylesheet" href="editor.css?v=20261223-compacto">
 <script src="jd-embed.js?v=20261007-tools" defer></script>
 </head>
 <body>
@@ -21,7 +21,7 @@
   <div class="brand-copy">
     <div class="eyebrow">Judaica Design</div>
     <h1>Fonética Hebrea</h1>
-    <p class="sub">Pegá hebreo con o sin niqqud. Si ya tiene niqqud, se conserva exactamente como está.<br>Si no lo tiene, se vocaliza automáticamente y se genera la fonética sefaradí.</p>
+    <p class="sub">Pegá hebreo con o sin niqqud. Si ya tiene niqqud, se conserva exactamente como está. Si no lo tiene, se vocaliza automáticamente y se genera la fonética sefaradí.</p>
   </div>
   <img class="logo" alt="Judaica Design" src="assets/logo.png" width="575" height="433">
 </header>
@@ -181,7 +181,7 @@
     <p>No toda aparición de la misma palabra recibe automáticamente mayúscula: depende de su función en el contexto. Todo esto se resuelve <b>por regla, sin listas de palabras</b>:</p>
     <ul>
       <li><b>Siempre:</b> títulos con sufijo «nuestro» (<i>Avinu, Malkenu, Adirenu, Borenu, Goalenu</i>; salvo <i>Avraham avinu</i>), <i>Harajamán, Malká, Mashíaj</i>, <i>El</i> (אֵל con tsere; no <i>el zar</i>), lo sagrado con «Tu» (<i>Shimjá, Mikdasheja, Hejaleja, Kisaja</i>; con ב «en Tu nombre» va en minúscula: <i>beshimjá</i>), <i>Shabat</i>.</li>
-      <li><b>Por contexto</b> (el versículo o párrafo, o el anterior, nombran a Hashem): <i>Yadeja, Paneja, Yemineja, 'Eneja</i>; la 3ª persona <i>Shemó, Kodshó, Kisó, Panav, Yadó, Yeminó, Hejaló</i>; <i>veHu</i>. En los versículos revisados manda la revisión (17:13 <i>fanav</i> = el enemigo; 91:7, 91:8, 121:5 dirigidos a una persona).</li>
+      <li><b>Por contexto</b> (el versículo o párrafo, o el anterior, nombran a Hashem): <i>Yadeja, Paneja, Yemineja, 'Eneja</i>; la 3ª persona <i>Shemó, Kodshó, Kisó, Panav, Yadó, Yeminó, Hejaló</i>; <i>veHu</i>; en el zimún, <i>sheajalnu miSheló</i> («de lo Suyo»). En los versículos revisados manda la revisión (17:13 <i>fanav</i> = el enemigo; 91:7, 91:8, 121:5 dirigidos a una persona).</li>
       <li><b>Solo en fórmula:</b> <i>Mélej</i> (<i>Mélej ha'olam, haMélej hatov, Mélej kol haárets</i>; el rey humano va en minúscula), <i>Shem</i> (<i>Baruj Shem, Shem kodshó, Shem Ad-nai, Shem Elohim</i>; <i>beshem / uvshem</i> y <i>shem Yisrael</i> en minúscula).</li>
       <li><b>Hu</b> suelto, con mayúscula; como cópula tras sustantivo o adjetivo, en minúscula (<i>hu jódesh Adar, gadol vekadosh hu</i>).</li>
       <li><b>Fiestas</b> en frase: <i>Jag Hamatsot, Jag Hashavu'ot, Rosh Hajódesh, Hasheminí Jag Ha'atséret</i>; <i>isrú jag</i> (la ofrenda) en minúscula.</li>
@@ -1481,6 +1481,8 @@ function editorialCaps(text){
   text=text.replace(/\bhu El\b/gi,"Hu El");
   text=text.replace(/(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])et shemí(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi,"et Shemí");
   text=text.replace(/(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])vaaní avarjem(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/gi,"vaAní avarjem");
+  /* Zimún: «sheajalnu miSheló» = «que comimos de lo Suyo» (de Hashem). */
+  text=text.replace(/(ajalnu\s+)mi(shel[oó])(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/giu,(m,a,w)=>a+"mi"+capitalizeFirst(w));
   text=text.replace(/\byaer panav\b/gi,m=>m[0]+"aer Panav"); /* conserva la mayúscula tras punto */
   text=text.replace(/\bElohim\b/g,"Elohim");
   text=text.replace(/\bElohenu\b/g,"Elohenu");

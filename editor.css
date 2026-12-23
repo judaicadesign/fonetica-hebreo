@@ -52,7 +52,7 @@ select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(182,155,118,.14)
 .card-title::after{content:"";height:2px;width:34px;background:var(--gold);display:inline-block;border-radius:2px}
 textarea{width:100%;min-height:clamp(240px,calc(100vh - 500px),430px);border:1px solid var(--line);border-radius:11px;padding:16px;resize:vertical;line-height:1.7;background:var(--white);color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
 textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(38,105,110,.09)}
-#hebrew{direction:rtl;text-align:right;font-size:40px;font-family:var(--hebrew-font);line-height:1.85}
+#hebrew{direction:rtl;text-align:right;font-size:20px;font-family:var(--hebrew-font);line-height:1.85}
 #output{direction:ltr;text-align:left;font-size:20px;font-family:"Segoe UI",Arial,sans-serif;line-height:1.85}
 textarea::placeholder{color:var(--placeholder);opacity:1}
 /* Resaltado hebreo ↔ fonética y lista de palabras del Nakdan */
@@ -67,7 +67,7 @@ textarea::placeholder{color:var(--placeholder);opacity:1}
 .nw{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--white);font-weight:400;transform:none}
 .nw:hover{border-color:var(--gold);transform:none}
 .nw.alt{border-color:var(--gold);box-shadow:0 0 0 2px rgba(182,155,118,.22)}
-.nw-he{font-family:var(--hebrew-font);font-size:26px;line-height:1.35;direction:rtl;color:var(--teal-dark)}
+.nw-he{font-family:var(--hebrew-font);font-size:20px;line-height:1.35;direction:rtl;color:var(--teal-dark)}
 .nw-ph{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;color:var(--muted)}
 
 .toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px;align-items:center}
@@ -82,9 +82,9 @@ button:active{transform:translateY(0)}
 .nakdan-choices{margin-top:10px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);display:none}
 .nakdan-choices.show{display:block}
 .nakdan-choices-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:12px;color:var(--muted)}
-.nakdan-choices-word{font-family:var(--hebrew-font);font-size:30px;line-height:1.35;color:var(--teal-dark);direction:rtl}
+.nakdan-choices-word{font-family:var(--hebrew-font);font-size:22px;line-height:1.35;color:var(--teal-dark);direction:rtl}
 .nakdan-options{display:flex;flex-wrap:wrap;gap:7px;direction:rtl}
-.nakdan-option{font-family:var(--hebrew-font);font-size:26px;line-height:1.35;font-weight:500;padding:7px 12px;border-radius:999px;background:var(--white)}
+.nakdan-option{font-family:var(--hebrew-font);font-size:19px;line-height:1.35;font-weight:500;padding:7px 12px;border-radius:999px;background:var(--white)}
 .nakdan-option.selected{border-color:var(--teal);background:rgba(38,105,110,.08)}
 .nakdan-tag{font-family:var(--sans);font-size:12px;color:var(--muted);margin-inline-start:5px}
 .nakdan-other{font-family:var(--sans);font-size:12px;font-weight:700;border-style:dashed}
@@ -313,5 +313,25 @@ button,a,summary,label,select,input,textarea{touch-action:manipulation}
   #nikudPanel .nk-tools button{height:116px}
 }
 
-/* Celular: el hebreo un poco más chico que en la PC. */
-@media(max-width:800px){#hebrew{font-size:32px}}
+/* PC (23/12/2026): la herramienta entera, botonera incluida, entra en pantalla
+   a 100 % sin desplazarse. Encabezado en una franja, opciones en una línea,
+   controles de 40 px y cuadros de texto que ocupan el alto que queda. */
+@media(min-width:801px){
+  .wrap{padding-top:14px}
+  .header{align-items:center;gap:24px;padding:0 2px 12px}
+  .header .eyebrow{display:none}
+  .header h1{font-size:32px;margin:0 0 2px}
+  .header .sub{font-size:13px;line-height:1.5;max-width:none}
+  .header .logo{width:76px}
+  .profile-row{margin:12px 0 6px;gap:12px 20px}
+  .profile-control{gap:8px}
+  .profile-label{font-size:11px}
+  select{min-height:40px;height:40px;padding:0 34px 0 12px;font-size:14px;line-height:38px}
+  .control-help{margin:0 0 12px;font-size:12px;line-height:1.5}
+  .card{padding:14px 16px}
+  .card-title{font-size:14px;margin:0 0 4px}
+  .field-help{font-size:13px;margin:0 0 8px}
+  textarea{min-height:200px;height:clamp(200px,calc(100vh - 380px),640px)}
+  .toolbar{margin-top:10px}
+  .status{margin-top:6px}
+}
