@@ -133,7 +133,7 @@
       <li><b>Shevá bajo una letra igual a la siguiente</b> = na (<i>halelu</i>).</li>
       <li><b>Shevá tras vocal larga sin acento</b> = na (tsere, jolam, shuruk, kamats largo: <i>umvarejim, veharejavá</i>). Tras vocal breve o acentuada es naj (<i>bigvurá, lifgarim, kirtsonó</i>). El kamats es largo tras un prefijo verbal o de participio (א י ת נ מ): <i>avarejá</i> (אֲבָרְכָה, Tehilim 34:2), <i>yevarejenu, yejarefeni</i>; en inicio de tema puede ser katán (<i>jojmá</i>).</li>
       <li><b>Shevá tras meteg en vocal larga</b> = na (regla 6 del Gaón; ArtScroll imprime rafé): <i>ájelu, náfelu, yósheve, mátsea</i>. No en perfectos con -תִּי/-תָּ, donde el meteg marca la tónica (<i>hojálti</i>), ni en היה/חיה.</li>
-      <li><b>Yod con shevá tras kamats o pataj</b> = diptongo, no suena aparte. <b>La י vocal (diptongo) se escribe i</b>: <i>laila, jai, Sinái, 'alái, hoi, Maimón, oiveja</i>. La י consonante (con vocal propia) se escribe y: <i>Jayim, Yisrael</i>. Excepciones: <i>goy</i> (como se usa en Argentina) y el artículo + יְ, que queda con y: <i>hayshu'á, haysod, hayshar, laysharim</i>.</li>
+      <li><b>Yod con shevá tras kamats o pataj</b> = diptongo, no suena aparte. <b>La י vocal (diptongo) se escribe i</b>: <i>laila, jai, Sinái, 'alái, hoi, Maimón, oiveja</i>. La י consonante (con vocal propia) se escribe y: <i>Jayim, Yisrael</i>. También tras el artículo: <i>haishu'á, haisod, haishar, laisharim</i>. Excepción: <i>goy</i> (como se usa en Argentina).</li>
       <li><b>Shevá tras vav-shuruk</b> (וּ) = muda: <i>uvtuvó, ulrajamim, umvarejim, ulumim</i> (וּלְאֻמִּים). Sin la ו, la shevá inicial suena: <i>leumim</i>. Con meteg en la וּ (ga'ya) la shevá siguiente suena.</li>
       <li><b>Shevá final</b> de palabra = muda (<i>lej</i>, <i>melej</i>).</li>
     </ul>
@@ -422,7 +422,7 @@ function prefixBoundarySheva(a,i){
      "רעחאה".includes(a[i].b) && onlyLightPrefixesBefore(a,i-1)) return true;
   /* Artículo הָ + shevá; y הַ + יְ- como הַיְשׁוּעָה. */
   if(i===1 && prev.b==="ה" && has(prev,N.QAMATS)) return true;
-  /* הַ + יְ (הַיְשׁוּעָה): shevá muda, hayshu'á (decisión 14/10; ArtScroll no imprime rafé). */
+  /* הַ + יְ (הַיְשׁוּעָה): shevá muda, haishu'á (decisión 14/10; ArtScroll no imprime rafé). */
 
   return false;
 }
@@ -1608,7 +1608,7 @@ function runRegressionTests(){
   ["יוֹחַאי","Yojái"],["חָכְמָה","jojmá"],["קְדוּמָה","kedumá"],
     ["בֵּיתְךָ","betejá"],["דַּרְכֶּךָ","darkeja"],["רְצוֹנְךָ","retsonejá"],["אִתָּנוּ","itanu"],["מִצְוֹתֶיךָ","mitsvoteja"],["מֵחֲבֵרֶיךָ","mejavereja"],
     ["יְיָ","Ad-nai"],["יהוה","Ad-nai"],["יְהוָה","Ad-nai"],["אֱלֹהַי","Elohái"],["הַמֶּלֶךְ","haMélej"],
-    ["הַיְשׁוּעָה","hayshu'á"],
+    ["הַיְשׁוּעָה","hayshu'á"]/* nivel palabra; el texto final la escribe haishu'á */,
     ["וְשַׁבְתִּי","veshavtí"],["וְשַֽׁבְתִּי","veshavti"],
     ["שָׁכַבְתִּי","shajavti"],["הֱקִיצוֹתִי","hekitsoti"],["יִסְמְכֵנִי","yismejeni"],["הוֹשִׁיעֵנִי","hoshi'eni"],
     ["יו״ד","Yud"],["ל״ב","Lev"],["וַיְכַל","vaijal"],["וַיְכֻלּוּ","vaijulú"],
@@ -2293,7 +2293,7 @@ function phonetize(text){ return phonetizeDetailed(text).out; }
    El dagesh jazak del artículo suele omitirse en ש ק נ מ ו צ ל ס con shevá; la letra sigue doblada y la shevá es na
    (E-24 ד: הַמְבֹרָךְ = hamevoraj, וְהַמְפֹאָר = vehamefoar). La misma forma escrita es hifil o ה interrogativa,
    con shevá naj (הַמְעַד, הַלְעוֹלָם). El motor no puede distinguirlos: NO cambia la lectura, solo avisa para
-   cotejar con ArtScroll y marcar el rafé en el máster. Fuera: יְ (E-34: hayshu'á, haysod), dos letras iguales (regla ה) y el hifil reconocible
+   cotejar con ArtScroll y marcar el rafé en el máster. Fuera: יְ (E-34: haishu'á, haisod), dos letras iguales (regla ה) y el hifil reconocible
    (jirik male o tsere después: הַצְלִיחָה, הַשְׁלֵךְ). */
 function articleShevaAlerts(text){
   const found=[];
@@ -2393,11 +2393,8 @@ function phonetizeDetailed(text){
       /* Diptongo en medio de palabra (יְ muda tras a/o/u): i, no y — laila, Maimón, Ailón (decisión 14/10).
          Va al final, cuando la tilde ya se decidió con los núcleos reales; la y ante vocal es consonante (Jayim). */
       {
-        /* Excepción: artículo + יְ queda con y (hayshu'á, hayshar, haysod; también fusionado: laysharim, 112:4). */
-        const ca=clusters(m[1]);let art=-1;
-        for(let k=0;k<Math.min(3,ca.length-1);k++){ if("הלבכ".includes(ca[k].b)&&has(ca[k],N.PATAH)&&ca[k+1].b==="י"&&has(ca[k+1],N.SHEVA)&&!/^ליל/u.test(bareLetters(m[1]).slice(k))){art=k;break;} if(!"ובלכמש".includes(ca[k].b))break; }
-        let seen=0;
-        piece=piece.replace(/([aáoóuú])y(?=[bcdfghjklmnpqrstvwxzñ'])/gu,(all,v)=>(art>=0&&seen++===0&&/^[^aeiouáéíóú]*[aeiouáéíóú]*h?a$/iu.test(piece.slice(0,piece.indexOf(all)+1)))?all:v+"i");
+        /* También tras el artículo: haishu'ot, haisod, laisharim (decisión del titular 23/12/2026, reemplaza la excepción con y del 14/10). */
+        piece=piece.replace(/([aáoóuú])y(?=[bcdfghjklmnpqrstvwxzñ'])/gu,"$1i");
       }
       const os0=out.length;
       out+=piece;

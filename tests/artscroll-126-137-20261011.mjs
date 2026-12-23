@@ -20,8 +20,8 @@ for(const n of check){
  for(const v of c.verses){
   for(const [hebrew,label] of [[v.hebrew,'original'],[v.hebrew.normalize('NFD'),'NFD']]){
    const actual=api.phonetize(hebrew);
-   // Corrección pendiente del master (decisión del usuario 2026-10-13, regla RAE agudas en -ts sin tilde): venipéts → venipets; opción C de "ah" (decisión 2026-10-14): betojah → betojáh; Bavél → Bavel (titular 18/12/2026, aguda en l sin tilde).
-   assert.equal(actual,v.phonetic.replace('venipéts','venipets').replace('betojah','betojáh').replaceAll('Bavél','Bavel'),n+':'+v.verse+' '+label);
+   // Corrección pendiente del master (decisión del usuario 2026-10-13, regla RAE agudas en -ts sin tilde): venipéts → venipets; opción C de "ah" (decisión 2026-10-14): betojah → betojáh; Bavél → Bavel (titular 18/12/2026, aguda en l sin tilde); haysod → haisod (titular 23/12/2026, diptongo con i también tras el artículo).
+   assert.equal(actual,v.phonetic.replace('venipéts','venipets').replace('betojah','betojáh').replaceAll('Bavél','Bavel').replace('haysod','haisod'),n+':'+v.verse+' '+label);
   }
   checked++;
  }
