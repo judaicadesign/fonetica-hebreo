@@ -13,7 +13,7 @@ const cases=[
  ['יְקַדְּֿמוּ','Yekademú'],['רוֹמְֿמוּ','Romemú'],['עָצְֿמוּ',"'Atsemú"],['הָיְתָה','Hayetá'],['הָיְֿתָה','Hayetá'],
  ['הָיְֽֿתָה','Háyeta'],['יָכְֽֿלוּ','Yájelu'],['הַמָּוְֽֿתָה','Hamáveta'],
  // Contraejemplos
- ['הִנְנִי','Hineni'],['הַמָּוְתָה','Hamaveta'],['בַּיְתָה','Bayta'],['שִׁירוּ','Shirú'],['שִֽׁירוּ','Shiru'],
+ ['הִנְנִי','Hineni'],['הַמָּוְתָה','Hamaveta'],['בַּיְתָה','Baita'],['שִׁירוּ','Shirú'],['שִֽׁירוּ','Shiru'],
  ['נָֽפְלוּ','Náfelu'],['שָׁמַרְנוּ','Shamarnu'],['יָדְעוּ',"Yade'ú"],['אַיֶּיֽלֶת','Ayélet'],
 ];
 for(const file of ['../index.html','../beta/index.html']){

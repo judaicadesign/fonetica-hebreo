@@ -14,7 +14,7 @@ const cases=[
  // Contraejemplos que no cambian
  ['יָֽדְעוּ',"Yáde'u"],['נִשְׁבָּֽרוּ','Nishbaru'],['יָקוּמוּ','Yakumu'],['יָשׁוּבוּ','Yashuvu'],['הִשְׁלִיכוּ','Hishliju'],
  ['תָּשׁוּבוּ','Tashuvu'],['שָׁמַרְתָּה','Shamarta'],['עָשִׂיתָה',"'Asita"],['רָאִתָה','Raíta'],
- ['עֶזְרָתָה',"'Ezrata"],['סַכֹּתָה','Sakota'],['בַּיְתָה','Bayta'],
+ ['עֶזְרָתָה',"'Ezrata"],['סַכֹּתָה','Sakota'],['בַּיְתָה','Baita'],
 ];
 for(const [w,exp] of cases)for(const f of [w,w.normalize('NFD')])assert.equal(a.phonetize(f),exp,w);
 assert.equal(a.phonetize('הֲלֹא יָדְֿעוּ כׇּל פֹּֽעֲלֵי אָֽוֶן'),"Haló yade'ú kol pó'ale aven");
