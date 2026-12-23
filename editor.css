@@ -52,7 +52,7 @@ select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(182,155,118,.14)
 .card-title::after{content:"";height:2px;width:34px;background:var(--gold);display:inline-block;border-radius:2px}
 textarea{width:100%;min-height:clamp(240px,calc(100vh - 500px),430px);border:1px solid var(--line);border-radius:11px;padding:16px;resize:vertical;line-height:1.7;background:var(--white);color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
 textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(38,105,110,.09)}
-#hebrew{direction:rtl;text-align:right;font-size:20px;font-family:var(--hebrew-font);line-height:1.85}
+#hebrew{direction:rtl;text-align:right;font-size:30px;font-family:var(--hebrew-font);line-height:1.85}
 #output{direction:ltr;text-align:left;font-size:20px;font-family:"Segoe UI",Arial,sans-serif;line-height:1.85}
 textarea::placeholder{color:var(--placeholder);opacity:1}
 /* Resaltado hebreo ↔ fonética y lista de palabras del Nakdan */
@@ -335,3 +335,6 @@ button,a,summary,label,select,input,textarea{touch-action:manipulation}
   .toolbar{margin-top:10px}
   .status{margin-top:6px}
 }
+
+/* Hebreo a 30 px en la PC (23/12/2026: las letras quedan algo más altas que las mayúsculas de la fonética). Celular, 26 px. */
+@media(max-width:800px){#hebrew{font-size:26px}}
