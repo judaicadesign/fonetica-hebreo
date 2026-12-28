@@ -124,3 +124,16 @@ Además וָﬠֶד (Kriat Shemá al Hamitá Sefaradí) tiene una ע precompuest
 La fonética guardada en los másters no se tocó.
 
 **Errores del hebreo nuevos, encontrados por el aviso:** ש sin punto en לְשָלוֹם (Birkat Sefaradí), לָבֵש (Igueret), שֶתַּשְׁכִּיבֵנִי (Kriat Shemá al Hamitá Ashkenazí y Jabad), רֹאשִי (Ashkenazí).
+
+# Cierre · Tanaj, beta y másters (28/12/2026, segundo OK del titular)
+
+**Tanaj completo** (Miqra según la Masorá, paquete npm `morphhb` 2.0.2, no se guarda en el repo): 304.138 palabras, 52.820 formas, leídas sin teamim ni meteg y comparadas con el acento real.
+Cambian 251 formas. La regla de tnuá guedolá queda confirmada por el acento; en contra solo aparecen retrocesos del acento por la palabra siguiente (נָתְנוּ 3 de 41, הָיְתָה 4 de 73).
+Clases viejas que se corrigieron: perfecto en pausa (נִמְלָטְתִּי), participio piel con ר (מְבָרְכֶיךָ), infinitivo e imperativo nifal (הִמָּכְרוֹ, הִשָּׁמְרִי), חָכְמוּ verbo, וּלְמָעְלָה.
+Límite: sustantivos qotl con ר (עָרְלָה, חָרְפּוֹ, דָּרְבָן, צָרְעָתִי) escritos con ָ no se distinguen del piel. Se leen con a, sin rafé, y el aviso los marca. Prueba: `tests/tanaj-clases-20261228.mjs`.
+En los másters suma dos palabras: בְּהִשָּׁפְטוֹ behishafetó (37:33) y לְהִשָּׁמְדָם lehishamedam (92:8). Total: 36.
+
+**Beta:** se genera con `node scripts/sync-beta.mjs`; una prueba falla si queda atrasada.
+
+**Másters corregidos** (ninguno FINAL ni Aprobado; respaldo `jd_backup_20261228_jd_master_cells_pre_errores_forzados`): las erratas de nikud de Igueret, Kriat Shemá al Hamitá y Kidush de Yom Tov, y la fonética de las palabras listadas arriba.
+Sin tocar: Tehilim 25:7 y 25:18 (fonética FINAL: Jatovt, jatovtái) y la celda vieja «Birkat Hamazón · Sefaradí», que el titular no usa (usa «Combinado»).

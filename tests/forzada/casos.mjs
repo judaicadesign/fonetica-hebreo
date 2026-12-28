@@ -41,7 +41,7 @@ export const CASOS={
  ...l('S4','לָרְשָׁעִים = Laresha\'im | בָּרְשָׁעִים = Baresha\'im | לָרְעֵבִים = Lare\'evim | לָרְבִיעִי = Larevi\'í | בָּרְקִיעַ = Barekía\' | שֶׁבָּרְקִיעַ = Shebarekía\' | לָרְוָיָה = Larevayá | בָרְחָבָה = Varejavá | בָּרְכֵנוּ = Barejenu | בָּרְכֵם = Barejem | בָּרְכֵנִי = Barejeni | קָרְבֵנוּ = Karevenu'),
  ...l('S9','וְהָיְתָה = Vehayetá | שֶׁהָיְתָה = Shehayetá'),
  ...l('D1','נָתְנוּ = Natenú | וְנָתְנוּ = Venatenú | שֶׁנָּתְנוּ = Shenatenú | טָמְנוּ = Tamenú | שָׁכְנוּ = Shajenú | זָקְנוּ = Zakenú'),
- ...l('','לִשְׁבָּת = Lishbot | לִכְתָּב = Lijtov | מָתְנוּ = Matnu | צְרָפָתְהוּ = Tserafathu | קָמְנוּ = Kamnu | שָׁבְנוּ = Shavnu | בָּטָחְנוּ = Batajnu | אָמָרְנוּ = Amarnu | נָתַנּוּ = Natanu'),
+ ...l('','לִשְׁבָּת = Lishbot | לִכְתָּב = Lijtov | מָתְנוּ = Matnu | צְרָפָתְהוּ = Tserafathu | וִיבָרְכֶֽנּוּ = Vivarejenu | יִקָּרְבֶנּוּ = Yikarevenu | קָמְנוּ = Kamnu | שָׁבְנוּ = Shavnu | בָּטָחְנוּ = Batajnu | אָמָרְנוּ = Amarnu | נָתַנּוּ = Natanu'),
  ...l('D2','יִלָּכְדוּ = Yilajedú | וְיִכָּלְמוּ = Veyikalemú | יִזָּכְרוּ = Yizajerú | יִכָּנְסוּ = Yikanesú | וַיִּצָּמְדוּ = Vayitsamedú | יֵחָלְצוּן = Yejaletsún | וַיִּתְעָרְבוּ = Vayit\'arevú | יִתְבָּרְכוּ = Yitbarejú'),
  ...l('D4','וִיבָרְכֵנוּ = Vivarejenu | וִיקָרְבֵנוּ = Vikarevenu'),
 ],

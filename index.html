@@ -400,7 +400,8 @@ function shevaVocalized(a,i){
   if(v===i-1&&c.b!=="י"&&has(before,N.QAMATS)&&!before.sourceMarks?.includes("\u05BD")&&!accents.length&&!isLexicalMilel(word)&&!isQamatzQatan(a,v,word)){
     const x=a[i+1],y=a[i+2];
     /* a) ר no lleva dagesh y alarga la vocal anterior: artículo o preposición (לָרְשָׁעִים, בָּרְקִיעַ) y piel (בָּרְכֵנוּ, וִיקָרְבֵנוּ). */
-    if(c.b==="ר"&&vowel(x)&&!has(x,N.DAGESH)&&!isShuruk(x)&&!isHolamMale(x)&&ending!=="תי"&&ending!=="ת")return true;
+    if(c.b==="ר"&&!qotlResh(a,v)&&vowel(x)&&!has(x,N.DAGESH)&&!isShuruk(x)&&!isHolamMale(x)&&!(ending==="תי"&&!has(x,N.TSERE))&&ending!=="ת")return true;
+    if(isNifalHe(a,v)&&(vowel(x)||(y&&(isHolamMale(y)||isShuruk(y))))&&!has(x,N.DAGESH))return true;
     if(y&&isShuruk(y)&&!vowel(x)){
       /* b) plural verbal ־ָCְCוּ(ן) (וְיִלָּכְדוּ, יֵחָלְצוּן, וַיִּתְעָרְבוּ). ־נוּ es «nosotros» en pausa (בָּטָחְנוּ), sílaba tónica: muda; igual ־ָתְהוּ (צְרָפָתְהוּ, sufijo «a él»). */
       if(!"נה".includes(x.b)&&(a.length===i+3||(a.length===i+4&&a[i+3].b==="ן"&&!vowel(a[i+3]))))return true;
@@ -1027,7 +1028,11 @@ function isQamatzQatan(a,i,word){
   if(c.b==="כ" && i===a.length-2 && a[i+1].b==="ל" && !vowel(a[i+1]) && onlyLightPrefixesBefore(a,i)) return true;
   /* Perfecto estativo con sufijo, CְCָCְתּ־ (יְכָלְתִּיו, Tehilim 13:5): qamats katan = yejoltiv. El perfecto regular lleva pataj (שְׁמַרְתִּיו). */
   /* La ו conjuntiva no cuenta: וְשָׁבְתָּ, וְקָמְתָּ (verbo hueco en pausa) son tónicas, gadol. */
-  if(i>0&&a[i-1].b!=="ו"&&has(a[i-1],N.SHEVA)&&has(a[i+1]||{m:[]},N.SHEVA)&&a[i+2]?.b==="ת"&&has(a[i+2],N.DAGESH))return true;
+  if(i>0&&a[i-1].b!=="ו"&&has(a[i-1],N.SHEVA)&&has(a[i+1]||{m:[]},N.SHEVA)&&a[i+2]?.b==="ת"&&has(a[i+2],N.DAGESH)){
+    /* Perfecto en pausa con prefijo (נִמְלָטְתִּי, נִכְבָּדְתָּ, אֶגְאָלְתִּי): sílaba tónica, gadol. קְטָרְתִּי (mi incienso) sigue katán. */
+    const p=a[i-2],end=i+3===a.length||(i+4===a.length&&"יה".includes(a[i+3].b)&&!vowel(a[i+3]));
+    if(!(end&&p&&(has(p,N.PATAH)||("נאהת".includes(p.b)&&(has(p,N.HIRIQ)||has(p,N.SEGOL)||has(p,N.TSERE)||has(p,N.QAMATS_QATAN))))))return true;
+  }
   /* Preposición ל/ב/כ/מ + CָCְCָה = sustantivo, no perfecto 3ª f.: qamats katan (לְשָׂבְעָה = lesov'á). */
   if(i>=1&&"לבכמ".includes(a[i-1].b)&&(has(a[i-1],N.SHEVA)||has(a[i-1],N.HIRIQ))&&onlyLightPrefixesBefore(a,i)&&
      has(a[i+1]||{m:[]},N.SHEVA)&&a[i+2]&&has(a[i+2],N.QAMATS)&&a[i+3]?.b==="ה"&&i+3===a.length-1&&
@@ -1039,9 +1044,11 @@ function isQamatzQatan(a,i,word){
   /* Vav conversiva de verbo hueco, וַיָּקׇם / וַתָּקׇם / וַיָּשׇׁב: acento retraído, katán. Tehilim 1–150: 1 de 1, sin falsos. */
   if(i>=2&&i===a.length-2&&a[i-2].b==="ו"&&has(a[i-2],N.PATAH)&&"יתאנ".includes(a[i-1].b)&&has(a[i-1],N.DAGESH)&&has(a[i-1],N.QAMATS)&&!vowel(a[i+1])&&!isShuruk(a[i+1])&&!"הא".includes(a[i+1].b))return true;
   /* Sustantivo qotl en plural con sufijo, CָCְCֵי־ / CָCְCֶי־: katán (חׇדְשֵׁיכֶם, מׇתְנֶיהָ, אׇזְנֵינוּ). Tehilim 1–150: 4 de 4, sin falsos. */
-  if(has(a[i+1]||{m:[]},N.SHEVA)&&a[i+2]&&(has(a[i+2],N.TSERE)||has(a[i+2],N.SEGOL))&&a[i+3]?.b==="י"&&!vowel(a[i+3])&&!isShuruk(a[i+3]))return true;
+  /* Fuera: participio piel con ר, מְבָרְכֶיךָ / מְשָׁרְתֵי (gadol + shevá na). */
+  if(!(a[i+1]?.b==="ר"&&a[i-1]?.b==="מ"&&has(a[i-1],N.SHEVA))&&has(a[i+1]||{m:[]},N.SHEVA)&&a[i+2]&&(has(a[i+2],N.TSERE)||has(a[i+2],N.SEGOL))&&a[i+3]?.b==="י"&&!vowel(a[i+3])&&!isShuruk(a[i+3]))return true;
   if(closedUnstressedQamats(a,i)) return true;
   const stem=a.slice(i,i+3).map(x=>x.b).join("");
+  if(i+4===a.length&&isShuruk(a[i+3]))return false; /* חָכְמוּ, קָדְשׁוּ: verbo, gadol + shevá na */
   return QAMATZ_QATAN_ROOTS.has(stem)&&has(a[i+1],N.SHEVA)&&onlyLightPrefixesBefore(a,i);
 }
 /* Kamats común + shevá muda en sílaba átona = katán (28/12/2026). La palabra tiene que mostrar que la sílaba está cerrada:
@@ -1050,8 +1057,14 @@ function isQamatzQatan(a,i,word){
    B) terminación de sustantivo o de infinitivo/imperativo con sufijo (עָשְׁרוֹ, עָצְמִי, תָּכְנִית, יָקְטָן, זָכְרֵנִי, דָּבְרֶךָ).
    Fuera de B: ר en el medio (piel sin dagesh, shevá na: בָּרְכִי, לְבָרְכוֹ), dos letras iguales (shevá na: חָנְנֵנִי) y -ָתְנִי (כִּסָּתְנִי, tónico).
    Los que siguen ambiguos por escrito (עָרְלָה sustantivo / יָלְדָה verbo) no se deducen: el máster lleva ׇ. */
+/* הִ/הֵ + kamats = infinitivo o imperativo nifal (הִמָּכְרוֹ, הִשָּׁמְרִי, הֵרָגְעִי): kamats gadol + shevá na. El artículo nunca lleva jirik ni tseré. */
+function isNifalHe(a,i){ const h=a[i-1]; return !!h&&h.b==="ה"&&(has(h,N.HIRIQ)||has(h,N.TSERE)); }
+/* Sustantivos qotl con ר (עׇרְלָה, חׇרְפּוֹ, דׇּרְבָן, צׇרְעָתִי): con ָ la forma no los distingue del piel (שָׁרְתָם). Se avisa y no se inventa shevá na. */
+const QOTL_RESH=new Set(["ערל","חרפ","דרב","צרע"]);
+const qotlResh=(a,i)=>QOTL_RESH.has(a.slice(i,i+3).map(x=>x.b.replace("ף","פ")).join(""))&&!(a[i+3]&&isShuruk(a[i+3]));
 function closedUnstressedQamats(a,i){
   const s1=a[i+1], x=a[i+2], L=a.length;
+  if(isNifalHe(a,i)) return false;
   if(!s1||!x||!has(s1,N.SHEVA)||s1.b==="י"||s1.sourceMarks?.includes("\u05BF")) return false;
   if("בגדכפת".includes(x.b)&&has(x,N.DAGESH)){
     const pausal=x.b==="ת"&&(i+3===L||(i+4===L&&"יה".includes(a[i+3].b)&&!vowel(a[i+3]))); /* también -תָּה (כּוֹנָנְתָּה) */
@@ -1277,6 +1290,7 @@ function isLexicalMilel(word){
   if(a.length>1 && "ולבמהשכ".includes(a[0].b)){
     const stem=clustersText(a.slice(1));
     if(LEXICAL_MILEL.has(stressKey(stem))) return true;
+    if(a[0].b==="ו"&&a.length>2&&"לבכמהש".includes(a[1].b)&&LEXICAL_MILEL.has(stressKey(clustersText(a.slice(2))))) return true; /* וּלְמַעְלָה */
   }
   return false;
 }
@@ -2402,6 +2416,7 @@ function readingAlertType(word){
     if(closes&&c.b==="כ"&&nx.b==="ל"&&onlyLightPrefixesBefore(a,i))found.add("ambigua"); /* כָּֽל */
     if(closes&&!meteg&&i>=2&&a[i-2].b==="ל"&&has(a[i-2],N.HIRIQ)&&has(a[i-1],N.SHEVA)&&!"בגדכפת".includes(c.b)&&
        a.slice(0,i-2).every(x=>"וה".includes(x.b)))found.add("ambigua"); /* לִזְמָן */
+    if(!meteg&&has(nx,N.SHEVA)&&!nx.sourceMarks?.includes("\u05BF")&&nx.b==="ר"&&qotlResh(a,i))found.add("ambigua"); /* עָרְלָתָם */
     if(!meteg&&i===L-4&&has(nx,N.SHEVA)&&!nx.sourceMarks?.includes("\u05BF")&&nx.b!=="י"&&has(a[i+2],N.QAMATS)&&!has(a[i+2],N.DAGESH)&&
        a[L-1].b==="ה"&&!a[L-1].m.length&&onlyLightPrefixesBefore(a,i)&&!isLexicalMilel(word)&&!isLexicalMilel(clustersText(a.slice(i))))found.add("ambigua"); /* עָרְלָה / יָלְדָה */
   });
