@@ -54,6 +54,8 @@ textarea{width:100%;min-height:clamp(240px,calc(100vh - 500px),430px);border:1px
 textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(38,105,110,.09)}
 #hebrew{direction:rtl;text-align:right;font-size:30px;font-family:var(--hebrew-font);line-height:1.85}
 #output{direction:ltr;text-align:left;font-size:20px;font-family:"Segoe UI",Arial,sans-serif;line-height:1.85}
+/* Lado a lado: el mismo alto de renglón en los dos cuadros, para que cada línea de fonética quede a la altura de la hebrea. */
+@media(min-width:801px){#hebrew,#output{line-height:56px}}
 textarea::placeholder{color:var(--placeholder);opacity:1}
 /* Resaltado hebreo ↔ fonética y lista de palabras del Nakdan */
 .hl-wrap{position:relative;background:var(--white);border-radius:11px}
@@ -144,6 +146,8 @@ details.rules[open] summary::before{content:"–"}
 :root{--notice-ok:#18666B;--notice-warn:#615D55;--notice-error:#9A7F61}
 body{caret-color:var(--teal)}
 ::selection{background:var(--gold-soft);color:var(--ink)}
+/* Lo seleccionado para copiar se distingue del resaltado arena que marca la palabra equivalente. */
+textarea::selection{background:var(--teal);color:var(--white)}
 button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .skip-link{position:absolute;top:8px;left:16px;z-index:10;padding:12px;background:var(--white);color:var(--teal);transform:translateY(-160%)}
 .skip-link:focus{transform:none}

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/ydp7axr.css">
-<link rel="stylesheet" href="editor.css?v=20261223-hebreo30">
+<link rel="stylesheet" href="editor.css?v=20261228-renglones">
 <script src="jd-embed.js?v=20261007-tools" defer></script>
 </head>
 <body>
@@ -149,6 +149,8 @@
 
     <h3>Kamats katán</h3>
     <p>Kamats gadol = a. Kamats katán = o. Cuando el texto utiliza explícitamente el carácter Unicode U+05C7, debe reconocerse como tal. Raíces con kamats katán sin marca se reconocen por estructura (<i>חָכְמָה = jojmá, קָדְשְׁךָ = kodshejá, אָזְנַיִם = oznáyim</i>), con o sin prefijos.</p>
+    <p><b>Regla general:</b> kamats ante shevá muda es katán (o) solo si la sílaba <b>no</b> lleva el acento: <i>קָרְבָּן = korbán, תָּכְנִית = tojnit</i>; con acento es gadol (a): <i>לָיְלָה = laila, לְמָֽעְלָה = lema'la</i>. Ante shevá na siempre es gadol: <i>יָֽלְֿדָה, בָּֽרְֿכִי</i>. Si la escritura no alcanza para decidir (<i>עָרְלָה</i>), el máster lleva ׇ.</p>
+    <p><b>Ante jataf kamats decide el signo escrito:</b> Ashkenaz, Jabad y Sfard <i>וּבְטׇהֳרָה = uvtohorá</i>; Sefaradí <i>וּבְטָהֳרָה = uvtahorá</i>.</p>
 
     <h3>Signos de puntuación y paseq</h3>
     <p>Las comas, puntos, punto y coma y dos puntos del hebreo se copian tal cual a la fonética. El <b>paseq</b> (׀) es una rayita vertical entre dos palabras: marca una pausa muy breve, no agrega ningún sonido y por ahora no aparece en la fonética.</p>
@@ -382,7 +384,7 @@ function shevaVocalized(a,i){
   const ending=bareLetters(word).slice(i+1);
   /* Regla 6 del Gaón: meteg en vocal larga + shevá = shevá na (ArtScroll 6 de 6: אָֽכְלוּ, נָֽפְלוּ, יֹֽשְׁבֵי, מָֽצְאָה,
      נָֽשְׂאוּ, מִגַּעֲרָֽתְךָ). No en perfectos con sufijo תּ (הוֹחָֽלְתִּי: el meteg marca la tónica) ni en היה / חיה. */
-  const metegNa=before.sourceMarks?.includes("ֽ")&&!accents.length&&c.b!=="י"&&
+  const metegNa=before.sourceMarks?.includes("ֽ")&&!accents.length&&c.b!=="י"&&!isLexicalMilel(word)&& /* לְמָֽעְלָה: el meteg marca la tónica */
     (long||(has(before,N.QAMATS)&&!has(before,N.QAMATS_QATAN)&&!isQamatzQatan(a,v,word)))&&
     !(a[i+1]?.b==="ת"&&has(a[i+1],N.DAGESH))&&!/^[ותיאנ]?(?:יהי|יחי)/u.test(bareLetters(word));
   if(metegNa)return true;
@@ -981,6 +983,14 @@ function isQamatzQatan(a,i,word){
   const c=a[i];
   if(!has(c,N.QAMATS) && !has(c,N.QAMATS_QATAN)) return false;
   if(has(c,N.QAMATS_QATAN)) return true;
+  /* Regla general (28/12/2026): el kamats es katán solo en sílaba cerrada SIN acento. El meteg sobre el propio kamats marca
+     la tónica: gadol, aunque siga shevá muda (לְמָֽעְלָה = lema'la, הִרְשָֽׁעְתִּי). El katán con meteg se escribe con su signo (ׇֽ). */
+  if(c.sourceMarks?.includes("\u05BD")) return false;
+  /* Kamats ante jataf kamats: Ashkenaz, Jabad y Sfard = o; Sefaradí = a. Decide el signo escrito (טׇהֳרָה tohorá / טָהֳרָה tahorá),
+     no la concordancia del corpus. */
+  if(has(a[i+1],N.HATAF_QAMATS)) return false;
+  /* Arameo עָלַם / עָלְמָא: kamats gadol en toda la familia (עָלְמֵי עָלְמַיָּא = 'almé 'almayá, Kadish). */
+  if(a.slice(i,i+3).map(x=>x.b).join("")==="עלמ"&&has(a[i+1],N.SHEVA)) return false;
   // El kamats katán explícito del corpus revisado sigue siendo O al copiarlo como kamats común.
   if(REVIEWED_QAMATS_QATAN.get(norm(word).replace(/\u05C7/g,"\u05B8"))?.has(i)) return true;
   if(QAMATZ_QATAN_FORMS.has(norm(word))) return has(a[i+1],N.SHEVA) || (i===a.length-2 && a[i+1].b!=="ה" && !vowel(a[i+1]));
@@ -1003,8 +1013,32 @@ function isQamatzQatan(a,i,word){
   if(i>=2&&i===a.length-2&&a[i-2].b==="ו"&&has(a[i-2],N.PATAH)&&"יתאנ".includes(a[i-1].b)&&has(a[i-1],N.DAGESH)&&has(a[i-1],N.QAMATS)&&!vowel(a[i+1])&&!isShuruk(a[i+1])&&!"הא".includes(a[i+1].b))return true;
   /* Sustantivo qotl en plural con sufijo, CָCְCֵי־ / CָCְCֶי־: katán (חׇדְשֵׁיכֶם, מׇתְנֶיהָ, אׇזְנֵינוּ). Tehilim 1–150: 4 de 4, sin falsos. */
   if(has(a[i+1]||{m:[]},N.SHEVA)&&a[i+2]&&(has(a[i+2],N.TSERE)||has(a[i+2],N.SEGOL))&&a[i+3]?.b==="י"&&!vowel(a[i+3])&&!isShuruk(a[i+3]))return true;
+  if(closedUnstressedQamats(a,i)) return true;
   const stem=a.slice(i,i+3).map(x=>x.b).join("");
   return QAMATZ_QATAN_ROOTS.has(stem)&&has(a[i+1],N.SHEVA)&&onlyLightPrefixesBefore(a,i);
+}
+/* Kamats común + shevá muda en sílaba átona = katán (28/12/2026). La palabra tiene que mostrar que la sílaba está cerrada:
+   A) ב ג ד כ פ ת con dagesh después de la shevá (קָרְבָּן, אָרְכּוֹ, שָׁכְבְּךָ). El dagesh leve solo aparece tras shevá muda.
+      Fuera: perfecto en pausa, -תָּ / -תִּי / -תְּ (שָׁמָרְתָּ), que es tónico.
+   B) terminación de sustantivo o de infinitivo/imperativo con sufijo (עָשְׁרוֹ, עָצְמִי, תָּכְנִית, יָקְטָן, זָכְרֵנִי, דָּבְרֶךָ).
+   Fuera de B: ר en el medio (piel sin dagesh, shevá na: בָּרְכִי, לְבָרְכוֹ), dos letras iguales (shevá na: חָנְנֵנִי) y -ָתְנִי (כִּסָּתְנִי, tónico).
+   Los que siguen ambiguos por escrito (עָרְלָה sustantivo / יָלְדָה verbo) no se deducen: el máster lleva ׇ. */
+function closedUnstressedQamats(a,i){
+  const s1=a[i+1], x=a[i+2], L=a.length;
+  if(!s1||!x||!has(s1,N.SHEVA)||s1.b==="י"||s1.sourceMarks?.includes("\u05BF")) return false;
+  if("בגדכפת".includes(x.b)&&has(x,N.DAGESH)){
+    const pausal=x.b==="ת"&&(i+3===L||(i+4===L&&"יה".includes(a[i+3].b)&&!vowel(a[i+3]))); /* también -תָּה (כּוֹנָנְתָּה) */
+    return !pausal;
+  }
+  if(!onlyLightPrefixesBefore(a,i)||s1.b==="ר"||s1.b===x.b||(i>0&&s1.b==="ת"&&x.b==="נ")) return false;
+  const y=a[i+3], last=i+4===L;
+  if(!y) return false;
+  if(last&&isHolamMale(y)&&!vowel(x)) return true;                                    /* -וֹ */
+  if(has(x,N.HIRIQ)&&y.b==="י"&&!vowel(y)&&(last||(i+5===L&&a[i+4].b==="ת"))) return true; /* -ִי, -ִית */
+  if(last&&has(x,N.QAMATS)&&(y.b==="ם"||y.b==="ן"||(y.b==="ה"&&has(y,N.DAGESH)))) return true; /* -ָם -ָן -ָהּ */
+  if(has(x,N.SEGOL)&&last&&y.b==="ך"&&has(y,N.QAMATS)) return true;                   /* -ֶךָ */
+  if(has(x,N.TSERE)&&((last&&(y.b==="ם"||y.b==="ך"))||(i+5===L&&((y.b==="נ"&&has(y,N.HIRIQ)&&a[i+4].b==="י")||(y.b==="ה"&&isShuruk(a[i+4])))))) return true; /* -ֵם -ֵךְ -ֵנִי -ֵהוּ */
+  return false;
 }
 const QAMATZ_QATAN_ROOTS = new Set(["חכמ","קדש","עני","שרש","חפש","אזנ"]);
 
@@ -1206,7 +1240,7 @@ function stressKey(s){ return norm(s).replace(/\u05BC/g,""); }
 const LEXICAL_MILEL = new Set([
   "נַעַר","סֶלָה","שֶׁמֶן","מֶלֶךְ","הַמֶּלֶךְ","פְּאֵרֶךָ",
   "יַחַד","יָחַד","תַּחַת","רָגַע","כַּעַס","חֵלֵכָה",
-  "מַעַן","פֹעַל",
+  "מַעַן","פֹעַל","מַעְלָה","מָעְלָה",
   "נוּדִי","פַסּוּ","פָחַד","יֵשַׁע","שֹׁחַד"
 ].map(stressKey));
 
@@ -2914,8 +2948,36 @@ function syncTextareaHeights(a,b){
   observer.observe(b);
 }
 /* Comparación hebreo ↔ fonética: scroll bidireccional sincronizado.
-   Se sincroniza por posición relativa para conservar juntos los
-   mismos pasajes aun cuando RTL/LTR envuelvan alguna línea distinto. */
+   Se sincroniza renglón a renglón (el mismo versículo arriba en los dos), aunque uno ocupe más
+   líneas que el otro; si no hay la misma cantidad de renglones, por posición relativa. */
+function lineTops(hl){
+  const v=hl.ta.value, w=hl.ta.clientWidth;
+  if(hl.tops&&hl.topsKey===v&&hl.topsWidth===w)return hl.tops;
+  const starts=[0]; for(let i=v.indexOf("\n");i>=0;i=v.indexOf("\n",i+1))starts.push(i+1);
+  const range=document.createRange(), base=hl.back.getBoundingClientRect().top-hl.back.scrollTop;
+  const walker=document.createTreeWalker(hl.back,NodeFilter.SHOW_TEXT);
+  let node=walker.nextNode(), offset=0; const tops=[];
+  const row=parseFloat(getComputedStyle(hl.ta).lineHeight)||30;
+  for(const st of starts){
+    while(node&&st>=offset+node.length){offset+=node.length;node=walker.nextNode();}
+    let top=null;
+    if(node&&v[st]!=="\n"){range.setStart(node,st-offset);range.setEnd(node,st-offset+1);const q=range.getClientRects()[0];if(q)top=q.top-base;}
+    tops.push(top===null?(tops.length?tops[tops.length-1]+row:0):top);
+  }
+  const first=tops[0]; for(let i=0;i<tops.length;i++)tops[i]-=first;
+  tops.push(tops[tops.length-1]+row);
+  hl.tops=tops; hl.topsKey=v; hl.topsWidth=w;
+  return tops;
+}
+function lineSyncTarget(from,to){
+  if(!hlHeb||!hlOut)return null;
+  const F=lineTops(from===hlHeb.ta?hlHeb:hlOut), T=lineTops(to===hlHeb.ta?hlHeb:hlOut);
+  if(F.length!==T.length||F.length<3)return null;
+  const y=from.scrollTop; let lo=0,hi=F.length-2;
+  while(lo<hi){const mid=(lo+hi+1)>>1; if(F[mid]<=y)lo=mid; else hi=mid-1;}
+  const span=F[lo+1]-F[lo];
+  return T[lo]+(span>0?Math.min(1,(y-F[lo])/span):0)*(T[lo+1]-T[lo]);
+}
 function syncScrollPair(a,b){
   let lock=false;
   const sync=(from,to)=>{
@@ -2923,7 +2985,7 @@ function syncScrollPair(a,b){
     lock=true;
     const fromMax=Math.max(1,from.scrollHeight-from.clientHeight);
     const toMax=Math.max(0,to.scrollHeight-to.clientHeight);
-    const target=(from.scrollTop/fromMax)*toMax;
+    const target=lineSyncTarget(from,to)??(from.scrollTop/fromMax)*toMax;
     if(Math.abs(to.scrollTop-target)>=1)to.scrollTop=target;
     requestAnimationFrame(()=>{lock=false;});
   };

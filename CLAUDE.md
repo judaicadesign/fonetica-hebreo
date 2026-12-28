@@ -19,6 +19,8 @@ Principios imprescindibles:
 10. **Toda captura de ArtScroll que suba el titular se guarda PRIMERO** en Drive, carpeta «JD · Capturas ArtScroll · Tehilim» (id `1Mrq2TDo8azVOyqxYoLZ9JDOB0KPifcxt`), con nombre `Tehilim NNN · versos · archivo original`, y se registra en `jd_editorial_evidence` (Supabase). Se transcribe TODO lo visible: letras, nikud, meteg, rafé **y puntuación**. Un salmo solo es FINAL si su `chapterApprovals` en `jd_master_cells` dice FINAL; un archivo o un repo no es FINAL. (Regla del 18/12/2026: en oct.–dic. se perdieron las imágenes y la puntuación de 8–20.)
 9. Último lote (14/10/2026): `docs/tehilim-artscroll-20261014/` (salmos 11, 14, 16, 63, 76, 83, 84, 130).
 
+11. **Kamats ante jataf kamats (28/12/2026, titular):** Ashkenaz, Jabad y Sfard se leen con o y el máster lleva `ׇ` (`וּבְטׇהֳרָה` = uvtohorá); Sefaradí se lee con a y lleva `ָ` (`וּבְטָהֳרָה` = uvtahorá). Tehilim (General) lleva `ׇ`. El generador no elige nusaj: decide el signo escrito. Kamats ante shevá muda = o solo en sílaba sin acento (`closedUnstressedQamats` en `index.html`).
+
 Este archivo es una referencia de continuidad, no un cambio al generador ni una autorización para publicar materiales protegidos.
 
 ## Traspaso actualizado — 06/11/2026

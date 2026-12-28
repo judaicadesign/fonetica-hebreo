@@ -275,3 +275,17 @@ test('Brand color hierarchy and neutral gray editor scrollbars', async ({page}) 
   const scrollbar = await page.locator('#hebrew').evaluate(element => getComputedStyle(element).scrollbarColor);
   expect(scrollbar).toBe('rgb(156, 163, 175) rgb(231, 232, 228)');
 });
+
+test('Renglones a la misma altura y selección distinguible del resaltado', async ({page}) => {
+  await page.setViewportSize({width: 1366, height: 900});
+  await page.goto('/');
+  await page.locator('#hebrew').fill('קָרְבָּן\nתָּכְנִית\nתׇּכְנִית\nחָכְמָתָם');
+  await expect(page.locator('#output')).toHaveValue('Korbán\nTojnit\nTojnit\nJojmatam');
+  const r = await page.evaluate(() => {
+    const f = id => { const e = document.querySelector(id), c = getComputedStyle(e); return [c.lineHeight, c.paddingTop, e.getBoundingClientRect().top]; };
+    const o = document.querySelector('#output');
+    return {h: f('#hebrew'), o: f('#output'), sel: getComputedStyle(o, '::selection').backgroundColor, base: getComputedStyle(document.body, '::selection').backgroundColor};
+  });
+  expect(r.h).toEqual(r.o);
+  expect(r.sel).not.toBe(r.base);
+});
