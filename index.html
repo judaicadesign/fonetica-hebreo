@@ -2948,8 +2948,36 @@ function syncTextareaHeights(a,b){
   observer.observe(b);
 }
 /* Comparación hebreo ↔ fonética: scroll bidireccional sincronizado.
-   Se sincroniza por posición relativa para conservar juntos los
-   mismos pasajes aun cuando RTL/LTR envuelvan alguna línea distinto. */
+   Se sincroniza renglón a renglón (el mismo versículo arriba en los dos), aunque uno ocupe más
+   líneas que el otro; si no hay la misma cantidad de renglones, por posición relativa. */
+function lineTops(hl){
+  const v=hl.ta.value, w=hl.ta.clientWidth;
+  if(hl.tops&&hl.topsKey===v&&hl.topsWidth===w)return hl.tops;
+  const starts=[0]; for(let i=v.indexOf("\n");i>=0;i=v.indexOf("\n",i+1))starts.push(i+1);
+  const range=document.createRange(), base=hl.back.getBoundingClientRect().top-hl.back.scrollTop;
+  const walker=document.createTreeWalker(hl.back,NodeFilter.SHOW_TEXT);
+  let node=walker.nextNode(), offset=0; const tops=[];
+  const row=parseFloat(getComputedStyle(hl.ta).lineHeight)||30;
+  for(const st of starts){
+    while(node&&st>=offset+node.length){offset+=node.length;node=walker.nextNode();}
+    let top=null;
+    if(node&&v[st]!=="\n"){range.setStart(node,st-offset);range.setEnd(node,st-offset+1);const q=range.getClientRects()[0];if(q)top=q.top-base;}
+    tops.push(top===null?(tops.length?tops[tops.length-1]+row:0):top);
+  }
+  const first=tops[0]; for(let i=0;i<tops.length;i++)tops[i]-=first;
+  tops.push(tops[tops.length-1]+row);
+  hl.tops=tops; hl.topsKey=v; hl.topsWidth=w;
+  return tops;
+}
+function lineSyncTarget(from,to){
+  if(!hlHeb||!hlOut)return null;
+  const F=lineTops(from===hlHeb.ta?hlHeb:hlOut), T=lineTops(to===hlHeb.ta?hlHeb:hlOut);
+  if(F.length!==T.length||F.length<3)return null;
+  const y=from.scrollTop; let lo=0,hi=F.length-2;
+  while(lo<hi){const mid=(lo+hi+1)>>1; if(F[mid]<=y)lo=mid; else hi=mid-1;}
+  const span=F[lo+1]-F[lo];
+  return T[lo]+(span>0?Math.min(1,(y-F[lo])/span):0)*(T[lo+1]-T[lo]);
+}
 function syncScrollPair(a,b){
   let lock=false;
   const sync=(from,to)=>{
@@ -2957,7 +2985,7 @@ function syncScrollPair(a,b){
     lock=true;
     const fromMax=Math.max(1,from.scrollHeight-from.clientHeight);
     const toMax=Math.max(0,to.scrollHeight-to.clientHeight);
-    const target=(from.scrollTop/fromMax)*toMax;
+    const target=lineSyncTarget(from,to)??(from.scrollTop/fromMax)*toMax;
     if(Math.abs(to.scrollTop-target)>=1)to.scrollTop=target;
     requestAnimationFrame(()=>{lock=false;});
   };
