@@ -155,5 +155,5 @@ De las 37 marcas de rafé en que el motor y los FINAL no coincidían, 29 se pudi
 
 - **15 son error del máster FINAL.** Sobra el rafé: 4:5 אִמְרוּ, 7:1 דִּבְרֵי, 7:3 יִטְרֹף, 7:9 שׇׁפְטֵֽנִי, 7:10 וּכְלָיוֹת, 9:3 וְאֶעֶלְצָה, 10:10 יִדְכֶּה, 17:8 שׇׁמְרֵֽנִי, 18:2 אֶרְחׇמְךָ, 18:41 וּמְשַׂנְאַי. Falta el rafé: 5:5 יְגֻֽרְֿךָ (también el meteg), 5:6 הוֹלְֿלִים, 7:5 צוֹרְֿרִי, 7:7 צוֹרְֿרָי, 7:13 וַיְכוֹנְֿנֶֽהָ. Además, 30:4 lleva kamats gadol con meteg (מִיָּֽרְֿדִי), no katán. **Sin aplicar: esperan OK.**
 - **14 eran error del motor.** Corregidas 9: עָתְקָה, participios con הַמְ/לַמְ (הַמְיַחֲלִים), kubuts con meteg (יֻֽכְלוּ), מֵרְאוֹת, y מִיָּֽרְדִי con el signo correcto. Quedan 5 sin regla segura: מִמְֿתִים (17:14, dos veces), הַלְֿעוֹלָם (85:6), לַשְֿׁפַנִּים (104:18), וְיֹֽשְׁבֵי (24:1, sin rafé; en 69:13 la misma palabra sí lo lleva).
-- Rafé, con las 16 palabras ya corregidas en la referencia: 505 bien, 4 faltan, 8 sobran (98,4 % y 99,2 %). No es a ciegas.
+- Rafé, con las 16 palabras ya corregidas en la referencia: 505 bien, 4 faltan, 7 sobran (98,6 % y 99,2 %). No es a ciegas.
 - Prueba: `tests/artscroll-capturas-20261228.mjs`.

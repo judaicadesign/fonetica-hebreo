@@ -343,9 +343,9 @@ function shevaVocalized(a,i){
      has(a[i+1],N.PATAH)&&has(a[i+2],N.DAGESH)&&
      (has(a[i+2],N.TSERE)||has(a[i+2],N.SEGOL)))return true;
   /* Artículo o preposición con pataj + participio en מְ: la מ pierde el dagesh, la shevá sigue siendo na
-     (ArtScroll: הַמְיַחֲלִים 31:25, הַמְבַשְּׂרוֹת 68:12, לַמְנַחֲמִים 69:21, הַמְקָרֶה 104:3). El hifil הַמְעַד (69:24) no. */
+     (ArtScroll: הַמְיַחֲלִים 31:25, הַמְבַשְּׂרוֹת 68:12, לַמְנַחֲמִים 69:21, הַמְקָרֶה 104:3). Ni el hifil הַמְעַד (69:24) ni ante ע: הַמְעַטְּרֵכִי (103:4, sin rafé en la מ). */
   if(c.b==="מ"&&(i===1||(i===2&&a[0].b==="ו"))&&"הבכל".includes(a[i-1].b)&&has(a[i-1],N.PATAH)&&a.length>i+3&&
-     ((has(a[i+1],N.PATAH)&&(has(a[i+2],N.DAGESH)||(!!vowel(a[i+2])&&"אהחע".includes(a[i+2].b))))||
+     ((has(a[i+1],N.PATAH)&&a[i+1].b!=="ע"&&(has(a[i+2],N.DAGESH)||(!!vowel(a[i+2])&&"אהחע".includes(a[i+2].b))))||
       (has(a[i+1],N.QAMATS)&&"ראע".includes(a[i+2].b))))return true;
   const prev=a[i-1],word=clustersText(a);
   /* הָיְתָה con cualquier prefijo: hayetá, vehayetá (28/12/2026). */
