@@ -137,3 +137,15 @@ En los másters suma dos palabras: בְּהִשָּׁפְטוֹ behishafetó (37
 
 **Másters corregidos** (ninguno FINAL ni Aprobado; respaldo `jd_backup_20261228_jd_master_cells_pre_errores_forzados`): las erratas de nikud de Igueret, Kriat Shemá al Hamitá y Kidush de Yom Tov, y la fonética de las palabras listadas arriba.
 Sin tocar: Tehilim 25:7 y 25:18 (fonética FINAL: Jatovt, jatovtái) y la celda vieja «Birkat Hamazón · Sefaradí», que el titular no usa (usa «Combinado»).
+
+# Precisión de las marcas (28/12/2026)
+Medido con `tools/evaluar-marcas.mjs` (saca la marca, la pone el motor y compara). En los 54 salmos FINAL, cotejados con ArtScroll:
+
+| Marca | Bien | Faltan | Sobran | Precisión | Cobertura |
+| --- | --- | --- | --- | --- | --- |
+| Rafé | 489 | 25 | 12 | 97,6 % | 95,1 % |
+| Meteg | 1.093 | 282 | 65 | 94,4 % | 79,5 % |
+
+No es una medición a ciegas: varios de esos salmos se usaron para armar las reglas. La prueba limpia es cada captura nueva, medida antes de tocar el motor.
+Los 22 rafé agregados a salmos no FINAL son propuesta del motor (lista en la nota del máster).
+Arreglos que salieron de la medición: כֹּרְתֵי (50:5), אִנָּצְלָה (69:15), אֲנָֽחְנוּ (103:14), שְׁטָפָֽתְנִי / אֲכָלָֽתְנִי (69:3, 69:10), הִרְשָֽׁעְנוּ. La raíz ערל se lee con katán (Tanaj: 15 de 16 palabras).

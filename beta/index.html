@@ -396,6 +396,10 @@ function shevaVocalized(a,i){
   const metegNa=before.sourceMarks?.includes("ֽ")&&!accents.length&&c.b!=="י"&&!isLexicalMilel(word)&& /* לְמָֽעְלָה: el meteg marca la tónica */
     (long||(has(before,N.QAMATS)&&!has(before,N.QAMATS_QATAN)&&!isQamatzQatan(a,v,word)))&&
     !(a[i+1]?.b==="ת"&&has(a[i+1],N.DAGESH))&&!/^[ותיאנ]?(?:יהי|יחי)/u.test(bareLetters(word));
+  /* El meteg marca la tónica, shevá muda: «nosotros» ־ָֽCְנוּ (אֲנָֽחְנוּ, קָֽמְנוּ) y sufijo ־ָֽתְנִי (שְׁטָפָֽתְנִי). ArtScroll 69:3, 69:10, 103:14: sin rafé.
+     נָֽתְנוּ, טָֽמְנוּ, שָֽׁכְנוּ, זָֽקְנוּ (נ de la raíz) siguen con shevá na. */
+  const ownNun=/^ו?(?:כש|לכש|מש|ש)?(?:נת|טמ|שכ|זק)נו$/u.test(bareLetters(word));
+  if(metegNa&&has(before,N.QAMATS)&&((ending==="נו"&&isShuruk(a[a.length-1])&&!vowel(a[i+1])&&!ownNun)||(c.b==="ת"&&ending==="ני"&&has(a[i+1],N.HIRIQ))))return false;
   if(metegNa)return true;
   /* Tnuá guedolá: kamats gadol átono + shevá = shevá na (titular, 28/12/2026). La palabra tiene que mostrar que la sílaba no es la tónica: */
   if(v===i-1&&c.b!=="י"&&has(before,N.QAMATS)&&!before.sourceMarks?.includes("\u05BD")&&!accents.length&&!isLexicalMilel(word)&&!isQamatzQatan(a,v,word)){
@@ -403,14 +407,16 @@ function shevaVocalized(a,i){
     /* a) ר no lleva dagesh y alarga la vocal anterior: artículo o preposición (לָרְשָׁעִים, בָּרְקִיעַ) y piel (בָּרְכֵנוּ, וִיקָרְבֵנוּ). */
     if(c.b==="ר"&&!qotlResh(a,v)&&vowel(x)&&!has(x,N.DAGESH)&&!isShuruk(x)&&!isHolamMale(x)&&!(ending==="תי"&&!has(x,N.TSERE))&&ending!=="ת")return true;
     if(isNifalHe(a,v)&&(vowel(x)||(y&&(isHolamMale(y)||isShuruk(y))))&&!has(x,N.DAGESH))return true;
+    /* Nifal cohortativo: אִנָּצְלָה, נִמָּלְטָה (ArtScroll 69:15, rafé). */
+    if(v>0&&"אנ".includes(a[v-1].b)&&has(a[v-1],N.HIRIQ)&&has(before,N.DAGESH)&&has(x,N.QAMATS)&&y?.b==="ה"&&!y.m.length&&a.length===i+3)return true;
     if(y&&isShuruk(y)&&!vowel(x)){
       /* b) plural verbal ־ָCְCוּ(ן) (וְיִלָּכְדוּ, יֵחָלְצוּן, וַיִּתְעָרְבוּ). ־נוּ es «nosotros» en pausa (בָּטָחְנוּ), sílaba tónica: muda; igual ־ָתְהוּ (צְרָפָתְהוּ, sufijo «a él»). */
       if(!"נה".includes(x.b)&&(a.length===i+3||(a.length===i+4&&a[i+3].b==="ן"&&!vowel(a[i+3]))))return true;
       /* c) salvo que la נ sea de la raíz: נָתְנוּ, טָמְנוּ, שָׁכְנוּ, זָקְנוּ (ellos). Lista cerrada: la forma sola no distingue קָמְנוּ (nosotros). */
-      if(a.length===i+3&&/^(?:ו?(?:כש|לכש|מש|ש)?)(?:נת|טמ|שכ|זק)נו$/u.test(bareLetters(word)))return true;
+      if(a.length===i+3&&ownNun)return true;
     }
   }
-  const knownStressed=ending==="תי"||ending==="נו"||isLexicalMilel(word)||
+  const knownStressed=(ending==="תי"&&!has(a[i+1],N.TSERE))||ending==="נו"||isLexicalMilel(word)||
     (before.sourceMarks?.includes("\u05BD")&&!accents.length&&!laterAccent);
   return (long||qalPlural||pielParticiple||hitpaelPlural||prefixedQamats)&&!knownStressed;
 }
@@ -1060,8 +1066,8 @@ function isQamatzQatan(a,i,word){
    Los que siguen ambiguos por escrito (עָרְלָה sustantivo / יָלְדָה verbo) no se deducen: el máster lleva ׇ. */
 /* הִ/הֵ + kamats = infinitivo o imperativo nifal (הִמָּכְרוֹ, הִשָּׁמְרִי, הֵרָגְעִי): kamats gadol + shevá na. El artículo nunca lleva jirik ni tseré. */
 function isNifalHe(a,i){ const h=a[i-1]; return !!h&&h.b==="ה"&&(has(h,N.HIRIQ)||has(h,N.TSERE)); }
-/* Sustantivos qotl con ר (עׇרְלָה, חׇרְפּוֹ, דׇּרְבָן, צׇרְעָתִי): con ָ la forma no los distingue del piel (שָׁרְתָם). Se avisa y no se inventa shevá na. */
-const QOTL_RESH=new Set(["ערל","חרפ","דרב","צרע"]);
+/* Sustantivos qotl con ר (חׇרְפּוֹ, דׇּרְבָן, צׇרְעָתִי): con ָ la forma no los distingue del piel (שָׁרְתָם). Se avisa y no se inventa shevá na. */
+const QOTL_RESH=new Set(["חרפ","דרב","צרע"]);
 const qotlResh=(a,i)=>QOTL_RESH.has(a.slice(i,i+3).map(x=>x.b.replace("ף","פ")).join(""))&&!(a[i+3]&&isShuruk(a[i+3]));
 function closedUnstressedQamats(a,i){
   const s1=a[i+1], x=a[i+2], L=a.length;
@@ -1081,7 +1087,7 @@ function closedUnstressedQamats(a,i){
   if(has(x,N.TSERE)&&((last&&(y.b==="ם"||y.b==="ך"))||(i+5===L&&((y.b==="נ"&&has(y,N.HIRIQ)&&a[i+4].b==="י")||(y.b==="ה"&&isShuruk(a[i+4])))))) return true; /* -ֵם -ֵךְ -ֵנִי -ֵהוּ */
   return false;
 }
-const QAMATZ_QATAN_ROOTS = new Set(["חכמ","קדש","עני","שרש","חפש","אזנ"]);
+const QAMATZ_QATAN_ROOTS = new Set(["חכמ","קדש","עני","שרש","חפש","אזנ","ערל"]);
 
 function rawTranslit(word, confirmedStress, details=false, vocalSheva=[], heldSilentSheva=[]){
   const n=norm(word);
@@ -2417,9 +2423,9 @@ function readingAlertType(word){
     if(closes&&c.b==="כ"&&nx.b==="ל"&&onlyLightPrefixesBefore(a,i))found.add("ambigua"); /* כָּֽל */
     if(closes&&!meteg&&i>=2&&a[i-2].b==="ל"&&has(a[i-2],N.HIRIQ)&&has(a[i-1],N.SHEVA)&&!"בגדכפת".includes(c.b)&&
        a.slice(0,i-2).every(x=>"וה".includes(x.b)))found.add("ambigua"); /* לִזְמָן */
-    if(!meteg&&has(nx,N.SHEVA)&&!nx.sourceMarks?.includes("\u05BF")&&nx.b==="ר"&&qotlResh(a,i))found.add("ambigua"); /* עָרְלָתָם */
+    if(!meteg&&has(nx,N.SHEVA)&&!nx.sourceMarks?.includes("\u05BF")&&nx.b==="ר"&&qotlResh(a,i))found.add("ambigua"); /* חָרְפָם */
     if(!meteg&&i===L-4&&has(nx,N.SHEVA)&&!nx.sourceMarks?.includes("\u05BF")&&nx.b!=="י"&&has(a[i+2],N.QAMATS)&&!has(a[i+2],N.DAGESH)&&
-       a[L-1].b==="ה"&&!a[L-1].m.length&&onlyLightPrefixesBefore(a,i)&&!isLexicalMilel(word)&&!isLexicalMilel(clustersText(a.slice(i))))found.add("ambigua"); /* עָרְלָה / יָלְדָה */
+       a[L-1].b==="ה"&&!a[L-1].m.length&&onlyLightPrefixesBefore(a,i)&&!isLexicalMilel(word)&&!isLexicalMilel(clustersText(a.slice(i))))found.add("ambigua"); /* עָצְמָה / יָלְדָה */
   });
   if(!found.size&&articleShevaAlerts(word).length)return "articulo";
   return ["sin","shin","nikud","katan","ambigua"].find(t=>found.has(t))||"";
