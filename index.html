@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/ydp7axr.css">
-<link rel="stylesheet" href="editor.css?v=20261228-renglones">
+<link rel="stylesheet" href="editor.css?v=20261228b">
 <script src="jd-embed.js?v=20261007-tools" defer></script>
 </head>
 <body>
@@ -85,6 +85,7 @@
     <div class="toolbar right">
       <button id="copy" type="button" disabled>Copiar fonética</button>
     </div>
+    <div id="readingAlerts" class="reading-alerts" role="region" aria-label="Avisos para revisar el hebreo" hidden></div>
     <div id="motorStatus" class="status" role="status" aria-live="polite" aria-atomic="true">Motor listo.</div>
     <div id="phoneticCopyNotice" class="copy-notice" role="status" aria-live="polite" aria-atomic="true"></div>
   </section>
@@ -250,7 +251,10 @@ function norm(s){
   // Also strip zero-width joiner/non-joiner (U+200D/U+200C): invisible
   // formatting characters some sources insert (e.g. the double-pointed
   // Yerushalayim, pataj+jirik together) that shouldn't affect matching.
-  return s.normalize("NFD").replace(CANT_RE,"").replace(/[\u05BD\u05BF]/g,"").replace(/[\u200C\u200D\u034F]/g,"").normalize("NFC");
+  // Jolam sobre la consonante anterior a una vav sin vocal (שָׁלֹום, חַטֹּאות): la vav es muda; se lee igual que וֹ (28/12/2026).
+  return s.normalize("NFD").replace(CANT_RE,"").replace(/[\u05BD\u05BF]/g,"").replace(/[\u200C\u200D\u034F]/g,"")
+    .replace(/\u05B9([\u05B0-\u05BC\u05C1\u05C2\u05C7]*)(?:\u05D5(?![\u0591-\u05C7])|(\u05D0)\u05D5(?=[\u05D0-\u05EA]))/gu,(m,rest,alef)=>rest+(alef||"")+"\u05D5\u05B9")
+    .normalize("NFC");
 }
 
 function clusters(word){
@@ -295,7 +299,9 @@ function isHolamMale(c){
 function isConsonantalVavDagesh(a,i){
   return !!(a && i>=0 && i+1<a.length &&
     a[i].b==="ו" && has(a[i],N.DAGESH) && !vowel(a[i]) &&
-    a[i+1].b==="ו" && isHolamMale(a[i+1]));
+    a[i+1].b==="ו" && (isHolamMale(a[i+1]) ||
+    /* Tras vocal y ante otra וּ también es consonante: צִוּוּי = tsivúi, קִוּוּ = kivú. */
+    (isShuruk(a[i+1]) && i>0 && !!vowel(a[i-1]))));
 }
 
 /* In the lexical/morphological sequence צְוֹ, the vav is a
@@ -337,6 +343,8 @@ function shevaVocalized(a,i){
      has(a[i+1],N.PATAH)&&has(a[i+2],N.DAGESH)&&
      (has(a[i+2],N.TSERE)||has(a[i+2],N.SEGOL)))return true;
   const prev=a[i-1],word=clustersText(a);
+  /* הָיְתָה con cualquier prefijo: hayetá, vehayetá (28/12/2026). */
+  if(c.b==="י"&&has(prev,N.QAMATS)&&/^[ושכהלמב]*היתה$/u.test(bareLetters(word)))return true;
   // Minimal lexical syllable data: an Aramaic loan. (סִיסְרָא sigue la regla: ArtScroll 83:10 imprime rafé, Sisera.)
   if(bareLetters(word)==="אושפיזין"&&i===2)return false;
   // Conjunctive shuruk is a prefix, not the lexical long-vowel case.
@@ -388,6 +396,18 @@ function shevaVocalized(a,i){
     (long||(has(before,N.QAMATS)&&!has(before,N.QAMATS_QATAN)&&!isQamatzQatan(a,v,word)))&&
     !(a[i+1]?.b==="ת"&&has(a[i+1],N.DAGESH))&&!/^[ותיאנ]?(?:יהי|יחי)/u.test(bareLetters(word));
   if(metegNa)return true;
+  /* Tnuá guedolá: kamats gadol átono + shevá = shevá na (titular, 28/12/2026). La palabra tiene que mostrar que la sílaba no es la tónica: */
+  if(v===i-1&&c.b!=="י"&&has(before,N.QAMATS)&&!before.sourceMarks?.includes("\u05BD")&&!accents.length&&!isLexicalMilel(word)&&!isQamatzQatan(a,v,word)){
+    const x=a[i+1],y=a[i+2];
+    /* a) ר no lleva dagesh y alarga la vocal anterior: artículo o preposición (לָרְשָׁעִים, בָּרְקִיעַ) y piel (בָּרְכֵנוּ, וִיקָרְבֵנוּ). */
+    if(c.b==="ר"&&vowel(x)&&!has(x,N.DAGESH)&&!isShuruk(x)&&!isHolamMale(x)&&ending!=="תי"&&ending!=="ת")return true;
+    if(y&&isShuruk(y)&&!vowel(x)){
+      /* b) plural verbal ־ָCְCוּ(ן) (וְיִלָּכְדוּ, יֵחָלְצוּן, וַיִּתְעָרְבוּ). ־נוּ es «nosotros» en pausa (בָּטָחְנוּ), sílaba tónica: muda; igual ־ָתְהוּ (צְרָפָתְהוּ, sufijo «a él»). */
+      if(!"נה".includes(x.b)&&(a.length===i+3||(a.length===i+4&&a[i+3].b==="ן"&&!vowel(a[i+3]))))return true;
+      /* c) salvo que la נ sea de la raíz: נָתְנוּ, טָמְנוּ, שָׁכְנוּ, זָקְנוּ (ellos). Lista cerrada: la forma sola no distingue קָמְנוּ (nosotros). */
+      if(a.length===i+3&&/^(?:ו?(?:כש|לכש|מש|ש)?)(?:נת|טמ|שכ|זק)נו$/u.test(bareLetters(word)))return true;
+    }
+  }
   const knownStressed=ending==="תי"||ending==="נו"||isLexicalMilel(word)||
     (before.sourceMarks?.includes("\u05BD")&&!accents.length&&!laterAccent);
   return (long||qalPlural||pielParticiple||hitpaelPlural||prefixedQamats)&&!knownStressed;
@@ -404,7 +424,9 @@ function lightPrefix(c){
 function onlyLightPrefixesBefore(a,k){
   if(k===0)return true;
   if(k===1)return lightPrefix(a[0]);
-  if(k===2)return (a[0].b==="ו"&&lightPrefix(a[0])&&lightPrefix(a[1]))||(a[0].b==="ש"&&lightPrefix(a[1]))||(a[0].b==="כ"&&a[1].b==="ש"&&lightPrefix(a[0])&&lightPrefix(a[1]));
+  if(k===2)return (a[0].b==="ו"&&lightPrefix(a[0])&&lightPrefix(a[1]))||(a[0].b==="ש"&&lightPrefix(a[1]))||("כמ".includes(a[0].b)&&a[1].b==="ש"&&lightPrefix(a[0])&&lightPrefix(a[1]));
+  /* Cadenas reales de tres y cuatro prefijos: וְשֶׁבְּ, וּכְשֶׁ, לִכְשֶׁ, מִשֶּׁבְּ, וּלִכְשֶׁ (28/12/2026). */
+  if(k<=5)return a.slice(0,k).every(lightPrefix)&&/^ו?(?:כש|לכש|מש|ש)[הבכלמ]?$/u.test(a.slice(0,k).map(c=>c.b).join(""));
   return false;
 }
 
@@ -587,7 +609,8 @@ function stressAccent(a, out, nuclei, originalWord, confirmedStress){
     tilde española.
   */
   if(L>=2 && a[L-1].b==="ו" && isShuruk(a[L-1]) &&
-     a[L-2].b==="מ" && !vowel(a[L-2])){
+     a[L-2].b==="מ" && !vowel(a[L-2]) &&
+     !(L>=4 && has(a[L-3],N.SHEVA) && has(a[L-4],N.QAMATS))){ /* וְיִכָּלְמוּ: shevá na, milrá */
     target = Math.max(0,nuclei.length-2);
   }
 
@@ -996,19 +1019,23 @@ function isQamatzQatan(a,i,word){
   if(QAMATZ_QATAN_FORMS.has(norm(word))) return has(a[i+1],N.SHEVA) || (i===a.length-2 && a[i+1].b!=="ה" && !vowel(a[i+1]));
   /* Raíces con qamats katan (CָCְC- cerrada y átona): חָכְמָה, קָדְשׁוֹ, עָנְיִי… con o sin prefijos. */
   /* Imperativo + sufijo "nos" (זָכְרֵנוּ, פָּקְדֵנוּ, גָּמְלֵנוּ): qamats katan. El plural verbal en וּ (זָכְרוּ) es qamats gadol + shevá na. */
-  if(has(a[i+1]||{m:[]},N.SHEVA) && a[i+2] && has(a[i+2],N.TSERE) && a[i+3]&&a[i+3].b==="נ" && a[i+4]&&isShuruk(a[i+4]) && i+4===a.length-1 && onlyLightPrefixesBefore(a,i)) return true;
+  if(has(a[i+1]||{m:[]},N.SHEVA) && a[i+2] && has(a[i+2],N.TSERE) && a[i+3]&&a[i+3].b==="נ" && a[i+4]&&isShuruk(a[i+4]) && i+4===a.length-1 && a[i+1].b!=="ר" && onlyLightPrefixesBefore(a,i)) return true; /* con ר es piel: בָּרְכֵנוּ = barejenu */
   /* Geminado חנן + sufijo -ֵּנוּ / -ֵּנִי: la qamats queda en sílaba cerrada por la consonante doble y átona → katan
      (חָנֵּנוּ = jonenu, חָנֵּנִי = joneni, יְחָנֵּנוּ = yejonenu). */
   if(a[i+1]&&a[i+1].b==="נ"&&has(a[i+1],N.DAGESH)&&has(a[i+1],N.TSERE)&&a[i+2]?.b==="נ"&&i+3===a.length-1&&(isShuruk(a[i+3])||(a[i+3].b==="י"&&!vowel(a[i+3])))) return true;
   /* כָּל / כָל ("todo", con o sin prefijos): qamats katan, ָ = o (lejol, vejol, shebejol, mikol). */
   if(c.b==="כ" && i===a.length-2 && a[i+1].b==="ל" && !vowel(a[i+1]) && onlyLightPrefixesBefore(a,i)) return true;
   /* Perfecto estativo con sufijo, CְCָCְתּ־ (יְכָלְתִּיו, Tehilim 13:5): qamats katan = yejoltiv. El perfecto regular lleva pataj (שְׁמַרְתִּיו). */
-  if(i>0&&has(a[i-1],N.SHEVA)&&has(a[i+1]||{m:[]},N.SHEVA)&&a[i+2]?.b==="ת"&&has(a[i+2],N.DAGESH))return true;
+  /* La ו conjuntiva no cuenta: וְשָׁבְתָּ, וְקָמְתָּ (verbo hueco en pausa) son tónicas, gadol. */
+  if(i>0&&a[i-1].b!=="ו"&&has(a[i-1],N.SHEVA)&&has(a[i+1]||{m:[]},N.SHEVA)&&a[i+2]?.b==="ת"&&has(a[i+2],N.DAGESH))return true;
   /* Preposición ל/ב/כ/מ + CָCְCָה = sustantivo, no perfecto 3ª f.: qamats katan (לְשָׂבְעָה = lesov'á). */
   if(i>=1&&"לבכמ".includes(a[i-1].b)&&(has(a[i-1],N.SHEVA)||has(a[i-1],N.HIRIQ))&&onlyLightPrefixesBefore(a,i)&&
-     has(a[i+1]||{m:[]},N.SHEVA)&&a[i+2]&&has(a[i+2],N.QAMATS)&&a[i+3]?.b==="ה"&&i+3===a.length-1)return true;
-  /* Infinitivo constructo qal con ל, לִCְCָC final (jolam abreviado): katán. לִשְׁבׇּת = lishbot, לִשְׁאׇל. Tehilim 1–150: 1 de 1, sin falsos. Decisión del titular 05/11/2026. */
-  if(i>=2&&i===a.length-2&&a[i-2].b==="ל"&&has(a[i-2],N.HIRIQ)&&has(a[i-1],N.SHEVA)&&!vowel(a[i+1])&&!isShuruk(a[i+1])&&!"האעח".includes(a[i+1].b)&&a.slice(0,i-2).every(x=>"וה".includes(x.b)))return true;
+     has(a[i+1]||{m:[]},N.SHEVA)&&a[i+2]&&has(a[i+2],N.QAMATS)&&a[i+3]?.b==="ה"&&i+3===a.length-1&&
+     a[i+1].b!=="י"&&!isLexicalMilel(clustersText(a.slice(i))))return true; /* fuera: לְלָיְלָה, לְמָעְלָה */
+  /* Infinitivo constructo qal con ל, לִCְCָC (jolam abreviado): katán solo si la 2ª radical es ב ג ד כ פ ת CON dagesh (לִשְׁבָּת = lishbot).
+     Sin dagesh es sustantivo (לִכְתָב, לִסְפָר). Si no es begadkefat la forma no decide (לִזְמָן, לִקְרָב): se lee el signo escrito y avisa
+     readingAlerts. Con ׇ explícito siempre es o (לִשְׁאׇל). Titular, 05/11 y 28/12/2026. */
+  if(i>=2&&i===a.length-2&&a[i-2].b==="ל"&&has(a[i-2],N.HIRIQ)&&has(a[i-1],N.SHEVA)&&!vowel(a[i+1])&&!isShuruk(a[i+1])&&!"האעח".includes(a[i+1].b)&&a.slice(0,i-2).every(x=>"וה".includes(x.b))&&"בגדכפת".includes(c.b)&&has(c,N.DAGESH))return true;
   /* Vav conversiva de verbo hueco, וַיָּקׇם / וַתָּקׇם / וַיָּשׇׁב: acento retraído, katán. Tehilim 1–150: 1 de 1, sin falsos. */
   if(i>=2&&i===a.length-2&&a[i-2].b==="ו"&&has(a[i-2],N.PATAH)&&"יתאנ".includes(a[i-1].b)&&has(a[i-1],N.DAGESH)&&has(a[i-1],N.QAMATS)&&!vowel(a[i+1])&&!isShuruk(a[i+1])&&!"הא".includes(a[i+1].b))return true;
   /* Sustantivo qotl en plural con sufijo, CָCְCֵי־ / CָCְCֶי־: katán (חׇדְשֵׁיכֶם, מׇתְנֶיהָ, אׇזְנֵינוּ). Tehilim 1–150: 4 de 4, sin falsos. */
@@ -2344,7 +2371,57 @@ function articleShevaAlerts(text){
   return [...new Set(found)];
 }
 /* Devuelve la fonética y la correspondencia palabra a palabra hebreo ↔ fonética (items: {hs,he,os,oe}). */
+/* Avisos para revisar el hebreo (28/12/2026). No cambian la lectura: que la fonética salga bien no prueba que el hebreo esté bien.
+   Un aviso por palabra, el más grave. Devuelve {palabra,tipo,texto,veces,hs,he}. */
+const READING_ALERT_TEXT={
+  sin:"El punto de la sin está puesto como jolam: se lee «o» de más.",
+  shin:"A la ש le falta el punto: leí sh.",
+  nikud:"Hay una letra sin nikud: la fonética sale incompleta.",
+  katan:"Leí katán, pero está escrito gadol: revisá el hebreo. «Copiar hebreo» lo escribe con kamats katán.",
+  ambigua:"El kamats puede ser katán (o) o gadol (a) y la forma no decide: leí a. Revisá el hebreo.",
+  articulo:"Shevá tras הַ sin rafé: puede ser na (e) o naj. Cotejá con ArtScroll."
+};
+function readingAlertType(word){
+  if(!/[\u05B0-\u05BB\u05C7]/u.test(word.normalize("NFD")))return "";
+  const bare=bareLetters(word); if(/(?:יהוה|יי)$/u.test(bare))return "";
+  const a=clusters(word), L=a.length, vowels=c=>c.m.filter(x=>/[\u05B0-\u05BB\u05C7]/u.test(x)).length;
+  const issachar=bare.endsWith("יששכר"), found=new Set();
+  a.forEach((c,i)=>{
+    const nx=a[i+1], pv=a[i-1], mater=nx?.b==="ו"&&(isShuruk(nx)||isHolamMale(nx));
+    if(c.b==="ש"&&!issachar&&!has(c,"\u05C1")&&!has(c,N.SIN))found.add(has(c,N.HOLAM)&&(vowels(c)>1||i===L-1)?"sin":"shin");
+    if(!vowels(c)&&nx&&!mater&&!isShuruk(c)&&!issachar){
+      const quiescent=nx.b==="א"&&a[i+2]?.b==="ו"&&!nx.m.length; /* יְראוּ (34:10) */
+      if(i===0?!(nx.b==="ו"&&nx.m.length)&&!(quiescent&&isHolamMale(a[2])):!"אהוי".includes(c.b)&&!quiescent)found.add("nikud");
+      else if(i>0&&c.b==="ו"&&!c.m.length&&nx.b!=="ו"&&!(pv.b==="ה"&&nx.b==="א"))found.add("nikud");
+    }
+    if(!nx&&c.b==="ו"&&!c.m.length&&pv?.b==="א"&&!pv.m.length)found.add("nikud"); /* בֹּאו */
+    if(!has(c,N.QAMATS))return;
+    if(isQamatzQatan(a,i,word)){found.add("katan");return;}
+    const meteg=c.sourceMarks?.includes("\u05BD");
+    const closes=i===L-2&&!vowel(nx)&&!isShuruk(nx)&&!"האעחוי".includes(nx.b);
+    if(closes&&c.b==="כ"&&nx.b==="ל"&&onlyLightPrefixesBefore(a,i))found.add("ambigua"); /* כָּֽל */
+    if(closes&&!meteg&&i>=2&&a[i-2].b==="ל"&&has(a[i-2],N.HIRIQ)&&has(a[i-1],N.SHEVA)&&!"בגדכפת".includes(c.b)&&
+       a.slice(0,i-2).every(x=>"וה".includes(x.b)))found.add("ambigua"); /* לִזְמָן */
+    if(!meteg&&i===L-4&&has(nx,N.SHEVA)&&!nx.sourceMarks?.includes("\u05BF")&&nx.b!=="י"&&has(a[i+2],N.QAMATS)&&!has(a[i+2],N.DAGESH)&&
+       a[L-1].b==="ה"&&!a[L-1].m.length&&onlyLightPrefixesBefore(a,i)&&!isLexicalMilel(word)&&!isLexicalMilel(clustersText(a.slice(i))))found.add("ambigua"); /* עָרְלָה / יָלְדָה */
+  });
+  if(!found.size&&articleShevaAlerts(word).length)return "articulo";
+  return ["sin","shin","nikud","katan","ambigua"].find(t=>found.has(t))||"";
+}
+function readingAlerts(text){
+  const seen=new Map();
+  for(const m of String(text).matchAll(/[\u05D0-\u05EA\u0591-\u05BD\u05BF-\u05C7\u200C\u200D\u034F]+/gu)){
+    const palabra=m[0].normalize("NFC");
+    if(seen.has(palabra)){const x=seen.get(palabra);if(x)x.veces++;continue;}
+    const tipo=readingAlertType(m[0]);
+    seen.set(palabra,tipo?{palabra,tipo,texto:READING_ALERT_TEXT[tipo],veces:1,hs:m.index,he:m.index+m[0].length}:null);
+  }
+  return [...seen.values()].filter(Boolean);
+}
+/* Letras precompuestas (U+FB1D–FB4F: שׁ, בּ, וֹ en un solo carácter): se separan en letra + marcas. */
+function decomposePresentation(text){ return String(text).replace(/[\uFB1D-\uFB28\uFB2A-\uFB4F]/gu,c=>c.normalize("NFKD")); }
 function phonetizeDetailed(text){
+  text=decomposePresentation(text);
   /* Sof pasuq (׃) = punto; paseq (׀) = pausa sin sonido: no aparece en la fonética (decisión 26/10). Mismo largo: las posiciones no cambian. */
   let s=text.replace(/\u05BE/g,"-").replace(/\u05C3/g,".").replace(/\u05C0/g," ");
   /* Guersh\u00E1yim dentro de una palabra CON nikud (nombre de letra: \u05E9\u05B4\u05C1\u05D9\u05F4\u05DF): no se pronuncia y no corta la palabra.
@@ -3019,6 +3096,21 @@ function pointDivineAbbrev(text){
     return ("במ".includes(p)?"וּ":"וְ")+AFTER_VAV[p]+"יְיָ";
   });
 }
+/* Lista visible de avisos: tocar una palabra la selecciona en el hebreo. */
+function renderReadingAlerts(alerts){
+  const box=$("readingAlerts"); if(!box)return;
+  box.replaceChildren(); box.hidden=!alerts.length; if(!alerts.length)return;
+  const title=document.createElement("p"); title.className="reading-alerts-title";
+  title.textContent="Revisá el hebreo · "+alerts.length+(alerts.length===1?" palabra":" palabras"); box.appendChild(title);
+  const list=document.createElement("ul"); box.appendChild(list);
+  for(const x of alerts){
+    const li=document.createElement("li"), b=document.createElement("button"), t=document.createElement("span");
+    b.type="button"; b.className="reading-alert-word"; b.lang="he"; b.dir="rtl"; b.textContent=x.palabra; b.title="Ver en el hebreo";
+    b.addEventListener("click",()=>{ const h=$("hebrew"); h.focus(); h.setSelectionRange(x.hs,x.he); pairFromHebrew(true); });
+    t.textContent=(x.veces>1?"("+x.veces+" veces) ":"")+x.texto;
+    li.appendChild(b); li.appendChild(t); list.appendChild(li);
+  }
+}
 function automaticNikudEnabled(){return $("autoNikud")?.checked!==false;}
 function hasUnpointedWords(text){
   const [probe]=stashLabels(text);
@@ -3026,13 +3118,13 @@ function hasUnpointedWords(text){
 }
 async function run(){
   invalidateRun();
-  const id=runId,h=$("hebrew"),rawInput=h.value,input=pointDivineAbbrev(rawInput);
+  const id=runId,h=$("hebrew"),rawInput=h.value,input=pointDivineAbbrev(decomposePresentation(rawInput));
   if(input!==rawInput){snapHebrew();h.value=input;}
   const ns=$("nakdanStatus"),ms=$("motorStatus");
   const skipNakdan=noNakdanOnce; noNakdanOnce=false;
   if(!input.trim()){
     $("output").value="";lastRenderedHebrew="";lastWordState=[];lastNakdanChoices=[];hideNakdanChoices();
-    ns.textContent="Listo.";ns.className="status";ms.textContent="Motor listo.";ms.className="status";return;
+    ns.textContent="Listo.";ns.className="status";ms.textContent="Motor listo.";ms.className="status";renderReadingAlerts([]);return;
   }
 
   const currentState=reconcileWordState(lastRenderedHebrew,lastWordState,input);
@@ -3082,9 +3174,10 @@ async function run(){
   /* Alternativa tras barra con letras sueltas sin nikud (כְּלִי/ם): el sufijo no alcanza para leerla (sefarim, modé/modá). Decisión 02/12/2026. */
   const looseSuffix=warn&&/\/[א-ת]+(?![֑-ׇא-ת])/u.test(text);
   ms.textContent=looseSuffix?"Fonética parcial: tras la barra escribí la palabra completa con nikud (כְּלִי/כֵּלִים), no solo el sufijo.":warn?"Fonética parcial: hay palabras sin nikud; revisalas antes de copiar.":pending?"Se conservaron "+pending+" lectura(s) guardada(s) que requieren cotejo de shevá con ArtScroll.":"Fonética generada (Sefaradí).";
-  const shevaArt=articleShevaAlerts(text);
-  if(shevaArt.length)ms.textContent+=" Shevá tras הַ sin rafé (cotejá con ArtScroll): "+shevaArt.join(", ")+".";
-  ms.className="status "+((warn||pending||shevaArt.length)?"warn":"ok");
+  const alerts=readingAlerts(text);
+  renderReadingAlerts(alerts);
+  if(alerts.length)ms.textContent+=" Hay "+alerts.length+(alerts.length===1?" palabra":" palabras")+" para revisar en el hebreo.";
+  ms.className="status "+((warn||pending||alerts.length)?"warn":"ok");
 }
 $("nikudBtn").addEventListener("click",()=>showNikudKeyboard());
 $("hebrew").addEventListener("focus",()=>{nikudTarget=$("hebrew");});
@@ -3184,7 +3277,7 @@ $("showRafe").addEventListener("change",()=>run());
 $("nakdanGenre").addEventListener("change",()=>run());
 $("autoNikud").addEventListener("change",()=>run());
 
-$("clear").addEventListener("click",()=>{snapHebrew();invalidateRun();lastNakdanChoices=[];lastWordState=[];lastRenderedHebrew="";hideNakdanChoices();$("hebrew").value="";$("output").value="";$("nakdanStatus").textContent="Listo.";$("nakdanStatus").className="status";$("motorStatus").textContent="Motor listo.";$("motorStatus").className="status";$("hebrew").focus();});
+$("clear").addEventListener("click",()=>{snapHebrew();invalidateRun();lastNakdanChoices=[];lastWordState=[];lastRenderedHebrew="";hideNakdanChoices();renderReadingAlerts([]);$("hebrew").value="";$("output").value="";$("nakdanStatus").textContent="Listo.";$("nakdanStatus").className="status";$("motorStatus").textContent="Motor listo.";$("motorStatus").className="status";$("hebrew").focus();});
 
 /* ============================================================
    Deshacer / rehacer del texto hebreo (Ctrl+Z, Ctrl+Y)

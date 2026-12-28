@@ -1,5 +1,5 @@
 // Batería para FORZAR errores del generador (28/12/2026). Cada caso: [causa, hebreo, esperado].
-// causa '' = tiene que salir bien (contraejemplo o regla vigente). 'S#' = error seguro. 'D#' = dudoso, espera decisión del titular.
+// causa '' = contraejemplo o regla vigente. 'S#' = error seguro corregido. 'D#' = era dudoso; decidido por el titular el 28/12/2026.
 // Los valores esperados salen de la gramática o de decisiones ya registradas; NO de haber visto ArtScroll.
 const l=(c,s)=>s.trim().split(/\s*\|\s*/).map(x=>{const k=x.lastIndexOf(' = ');return [c,x.slice(0,k),x.slice(k+3)];});
 export const CAUSAS={
@@ -15,7 +15,7 @@ export const CAUSAS={
  S10:'Katán bien leído en la palabra sola, perdido con tres prefijos',
  D1:'CָCְנוּ con nun de la raíz (נתן, טמן, שכן, זקן)',
  D2:'Nifal plural יִCָּCְCוּ',
- D3:'כָּל con meteg',
+ D3:'כָּֽל con meteg: gadol, se lee a (titular, 28/12/2026)',
  D4:'וִיבָרְכֵנוּ / וִיקָרְבֵנוּ y el máster sin rafé',
 };
 export const CASOS={
@@ -28,7 +28,7 @@ export const CASOS={
  ...l('S6','לְלָיְלָה = Lelaila | מִלָּיְלָה = Milaila | בְּלָיְלָה = Belaila | לְמָעְלָה = Lema\'la | מִמָּעְלָה = Mima\'la'),
  ...l('S7','וְקָמְתָּ = Vekamta | וְשָׁבְתָּ = Veshavta | וְשָׂמְתָּ = Vesamta | וְקָמְתִּי = Vekamti'),
  ...l('S10','וּכְשֶׁחָכְמָה = Ujshejojmá | מִשֶּׁחָכְמָה = Mishejojmá | וְשֶׁבְּחָכְמָה = Veshebejojmá | וְשֶׁבְּקָדְשׁוֹ = Veshebekodshó'),
- ...l('D3','כָּֽל = Kol | וְכָֽל = Vejol'),
+ ...l('D3','כָּֽל = Kal | וְכָֽל = Vejal'),
 ],
 'b. jolam y shuruk':[
  ...l('S1','לִכְתֹּוֽב = Lijtov | לִכְתֹּוב = Lijtov | שָׁלֹוֽם = Shalom | שָׁלֹום = Shalom | טֹוֽב = Tov | טֹוב = Tov | אָבֹות = Avot | כֹּוחַ = Kóaj | יָבֹוא = Yavó | אֹור = Or | אֹורָה = Orá | תֹּורָה = Torá | קָדֹושׁ = Kadosh | מֹושִׁיעַ = Moshía\' | יֹושֵׁב = Yoshev | יֹושְׁבֵי = Yoshevé | גֹּוי = Goy | גֹּויִם = Goyim | אֹוי = Oi | הֹולֵךְ = Holej | חֹומֹות = Jomot | צְבָאֹות = Tsevaot | גָּבֹוהַּ = Gavóah | רֹועֶה = Ro\'é | רֹועִי = Ro\'í | עֹושֶׂה = \'Osé | שֹׁופָר = Shofar | חַטֹּאות = Jatot | לֹוט = Lot'),
@@ -41,8 +41,8 @@ export const CASOS={
  ...l('S4','לָרְשָׁעִים = Laresha\'im | בָּרְשָׁעִים = Baresha\'im | לָרְעֵבִים = Lare\'evim | לָרְבִיעִי = Larevi\'í | בָּרְקִיעַ = Barekía\' | שֶׁבָּרְקִיעַ = Shebarekía\' | לָרְוָיָה = Larevayá | בָרְחָבָה = Varejavá | בָּרְכֵנוּ = Barejenu | בָּרְכֵם = Barejem | בָּרְכֵנִי = Barejeni | קָרְבֵנוּ = Karevenu'),
  ...l('S9','וְהָיְתָה = Vehayetá | שֶׁהָיְתָה = Shehayetá'),
  ...l('D1','נָתְנוּ = Natenú | וְנָתְנוּ = Venatenú | שֶׁנָּתְנוּ = Shenatenú | טָמְנוּ = Tamenú | שָׁכְנוּ = Shajenú | זָקְנוּ = Zakenú'),
- ...l('','קָמְנוּ = Kamnu | שָׁבְנוּ = Shavnu | בָּטָחְנוּ = Batajnu | אָמָרְנוּ = Amarnu | נָתַנּוּ = Natanu'),
- ...l('D2','יִלָּכְדוּ = Yilajedú | וְיִכָּלְמוּ = Veyikalemú | יִזָּכְרוּ = Yizajerú | יִכָּנְסוּ = Yikanesú | וַיִּצָּמְדוּ = Vayitsamedú | יֵחָלְצוּן = Yejaletsún'),
+ ...l('','לִשְׁבָּת = Lishbot | לִכְתָּב = Lijtov | מָתְנוּ = Matnu | צְרָפָתְהוּ = Tserafathu | קָמְנוּ = Kamnu | שָׁבְנוּ = Shavnu | בָּטָחְנוּ = Batajnu | אָמָרְנוּ = Amarnu | נָתַנּוּ = Natanu'),
+ ...l('D2','יִלָּכְדוּ = Yilajedú | וְיִכָּלְמוּ = Veyikalemú | יִזָּכְרוּ = Yizajerú | יִכָּנְסוּ = Yikanesú | וַיִּצָּמְדוּ = Vayitsamedú | יֵחָלְצוּן = Yejaletsún | וַיִּתְעָרְבוּ = Vayit\'arevú | יִתְבָּרְכוּ = Yitbarejú'),
  ...l('D4','וִיבָרְכֵנוּ = Vivarejenu | וִיקָרְבֵנוּ = Vikarevenu'),
 ],
 'c. Unicode raro':[

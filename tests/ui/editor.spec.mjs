@@ -289,3 +289,24 @@ test('Renglones a la misma altura y selección distinguible del resaltado', asyn
   expect(r.h).toEqual(r.o);
   expect(r.sel).not.toBe(r.base);
 });
+
+test('Avisos para revisar el hebreo: se ven, seleccionan la palabra y desaparecen al corregir', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('checkbox', {name: 'Nikud automático', exact: true}).uncheck();
+  const box = page.locator('#readingAlerts');
+  await expect(box).toBeHidden();
+  await page.locator('#hebrew').fill('רְצֵה וְהַחֲלִיצֵנוּ לִשְׁבָּת לִזְמָן ערֶף');
+  await expect(box).toBeVisible();
+  await expect(box.locator('li')).toHaveCount(3);
+  await expect(box).toContainText('Leí katán, pero está escrito gadol: revisá el hebreo');
+  await expect(page.locator('#motorStatus')).toContainText('Hay 3 palabras para revisar');
+  await box.getByRole('button', {name: 'לִשְׁבָּת', exact: true}).click();
+  expect(await page.locator('#hebrew').evaluate(h => h.value.slice(h.selectionStart, h.selectionEnd))).toBe('לִשְׁבָּת');
+  await page.locator('#hebrew').fill('לִשְׁבׇּת');
+  await expect(page.locator('#output')).toHaveValue('Lishbot');
+  await expect(box).toBeHidden();
+  await page.locator('#hebrew').fill('לִזְמָן');
+  await expect(box).toBeVisible();
+  await page.getByRole('button', {name: 'Limpiar', exact: true}).click();
+  await expect(box).toBeHidden();
+});

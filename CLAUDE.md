@@ -20,6 +20,7 @@ Principios imprescindibles:
 9. Último lote (14/10/2026): `docs/tehilim-artscroll-20261014/` (salmos 11, 14, 16, 63, 76, 83, 84, 130).
 
 11. **Kamats ante jataf kamats (28/12/2026, titular):** Ashkenaz, Jabad y Sfard se leen con o y el máster lleva `ׇ` (`וּבְטׇהֳרָה` = uvtohorá); Sefaradí se lee con a y lleva `ָ` (`וּבְטָהֳרָה` = uvtahorá). Tehilim (General) lleva `ׇ`. El generador no elige nusaj: decide el signo escrito. Kamats ante shevá muda = o solo en sílaba sin acento (`closedUnstressedQamats` en `index.html`).
+12. **Tnuá guedolá (28/12/2026, titular):** kamats gadol átono + shevá = shevá na, con rafé (`וְיִלָּכְֿדוּ`, `טָמְֿנוּ`, `וִיבָרְֿכֵֽנוּ`). `כָּֽל` con meteg se lee «Kal». Alcance y excepciones: [informe](docs/INFORME_FORZAR_ERRORES_20261228.md). Que la fonética salga bien no prueba que el hebreo esté bien: mirar la lista «Revisá el hebreo».
 
 Este archivo es una referencia de continuidad, no un cambio al generador ni una autorización para publicar materiales protegidos.
 

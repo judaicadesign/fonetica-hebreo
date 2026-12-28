@@ -84,3 +84,43 @@ En los másters no queda ningún kamats gadol que el motor lea «o».
 ## Ramas sin unir que tocan `index.html`
 - PR 9 (06/11): reglas de kamats y perfecto consecutivo, anterior a las decisiones del 28/12. No unir tal cual.
 - PR 25 (17/12): sasón y Bavel; `main` ya tiene la versión del 18/12.
+
+# Etapa 3 · Lo que se corrigió (28/12/2026, con OK del titular)
+
+Decisiones: 1 sí · 2 sin lista, se lee «a» y avisa · 3 כָּֽל con meteg sigue siendo «Kal» (corrige mi recomendación) · 4 Natenú, Tamenú · 5 Veyilajedú · 6 se actualizan tres pruebas ·
+7 avisos visibles · 8 Ashkenaz = pronunciación ashkenazí, postergado.
+
+**Regla de tnuá guedolá** (`shevaVocalized`): kamats gadol átono + shevá = shevá na, y por eso lleva rafé automático. Como el texto no trae acento, solo se aplica donde la forma muestra que la sílaba no es tónica:
+a) ר con shevá (sin dagesh posible); b) plural verbal ־ָCְCוּ(ן); c) נתנו, טמנו, שכנו, זקנו (raíz terminada en נ, lista cerrada).
+Quedan mudas: ־נוּ «nosotros» (קָמְנוּ, בָּטָחְנוּ), ־תִּי y ־תְהוּ (צְרָפָתְהוּ, 105:19).
+
+**Avisos** (`readingAlerts`, lista «Revisá el hebreo»): katán escrito gadol, forma ambigua, letra sin nikud, ש sin punto, punto de sin puesto como jolam, y הַ + shevá. No cambian la lectura.
+
+**Comparación de todos los másters** (copia del 28/12): 45.770 palabras, cambian 34, 22 formas.
+| Palabra | Antes → ahora | Veces | Máster |
+| --- | --- | --- | --- |
+| וִיבָרְכֵנוּ | vivarjenu → vivarejenu | 1 | Birkat Hamazón Sefaradí |
+| וִיקָרְבֵנוּ | vikarvenu → vikarevenu | 1 | Birkat Hamazón Sefaradí |
+| וְנָתְנוּ | venatnu → venatenú | 6 | Kriat Shemá al Hamitá y de bolsillo (los tres nusaj) |
+| בָּרְכֵם | Barjem → Barejem | 2 | Kriat Shemá al Hamitá Jabad, Sefaradí |
+| חַטֹּאות / חַטֹּאותָי | Jatovt → Jatot / jatovtái → jatotái | 1 + 1 | Tehilim 25:7, 25:18 |
+| וְיִכָּלְמוּ | veyikalmu → veyikalemú | 3 | Tehilim 35:4, 40:15, 70:3 |
+| טָמְנוּ | tamnu → tamenú | 3 | Tehilim 35:7, 140:6, 142:4 |
+| נָתְנוּ | Natnu → Natenú | 2 | Tehilim 79:2, 119:110 |
+| קִֽוּוּ | kíuu → kivu | 2 | Tehilim 56:7, 119:95 |
+| וַיִּתְאַֽוּוּ | Vayitáuu → Vayitavu | 1 | Tehilim 106:14 |
+| וְיִלָּכְדוּ | veyilajdú → veyilajedú | 1 | Tehilim 59:13 |
+| יֵחָלְצוּן | yejaltsún → yejaletsún | 2 | Tehilim 60:7, 108:7 |
+| וַיִּצָּמְדוּ | Vayitsamdú → Vayitsamedú | 1 | Tehilim 106:28 |
+| וַיִּתְעָרְבוּ | Vayit'arvú → Vayit'arevú | 1 | Tehilim 106:35 |
+| וַיִּכָּנְעוּ | vayikan'ú → vayikane'ú | 1 | Tehilim 106:42 |
+| לָרְוָיָה | larvayá → larevayá | 1 | Tehilim 66:12 |
+| לָרְשָׁפִים | larshafim → lareshafim | 1 | Tehilim 78:48 |
+| בָרְחָבָה | varjavá → varejavá | 1 | Tehilim 119:45 |
+| צֹאונֵֽנוּ | tsovnenu → tsonenu | 1 | Tehilim 144:13 |
+| לָרְעֵבִים | lar'evim → lare'evim | 1 | Tehilim 146:7 |
+
+Además וָﬠֶד (Kriat Shemá al Hamitá Sefaradí) tiene una ע precompuesta, U+FB20: antes «Vaﬠd», ahora «Va'ed». Es la «marca suelta» del informe de la etapa 1, mal diagnosticada.
+La fonética guardada en los másters no se tocó.
+
+**Errores del hebreo nuevos, encontrados por el aviso:** ש sin punto en לְשָלוֹם (Birkat Sefaradí), לָבֵש (Igueret), שֶתַּשְׁכִּיבֵנִי (Kriat Shemá al Hamitá Ashkenazí y Jabad), רֹאשִי (Ashkenazí).

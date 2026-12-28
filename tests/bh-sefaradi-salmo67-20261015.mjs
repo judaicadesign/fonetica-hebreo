@@ -7,10 +7,12 @@ const r=evaluate(fs.readFileSync(new URL('./fixtures/bh-sefaradi-bircat-shelomo-
 /* Única diferencia aceptada, a confirmar en el libro: «יָקִים לָנוּ» (Sucot) sin meteg en el máster; en el resto, לָֽנוּ. */
 /* 10/11/2026: וְשָׂבָ֑עְתָּ (Devarim 8:10, atnaj) lleva méteg en la ב por decisión del titular; la copia del máster del 14/10
    no lo tiene. Diferencia esperada hasta que se apruebe el cambio en el máster. */
-const known=new Set(['meteg לָנוּ','meteg וְשָׂבָעְתָּ']);
+/* 28/12/2026 (titular): ר con shevá tras kamats gadol átono es shevá na: vivarejenu, vikarevenu. El máster Sefaradí todavía no tiene
+   esos dos rafé (los de Jabad y Combinado sí). Diferencia esperada hasta que se apruebe el cambio en el máster. */
+const known=new Set(['meteg לָנוּ','meteg וְשָׂבָעְתָּ','rafe וִיבָרְכֵֽנוּ','rafe וִיקָרְבֵֽנוּ']);
 const unexpected=r.errors.filter(e=>!known.has(e.mark+' '+e.word));
 assert.deepEqual(unexpected,[],'BH sefaradí: marcas distintas del máster');
-assert.equal(r.meteg.expected,258);assert.equal(r.rafe.expected,53);assert.equal(r.rafe.missing+r.rafe.extra,0);
+assert.equal(r.meteg.expected,258);assert.equal(r.rafe.expected,53);assert.equal(r.rafe.missing,0);assert.equal(r.rafe.extra,2);
 const stub=`const document={getElementById(){return {value:'rabbinic',addEventListener(){},focus(){},select(){}}},createElement(){return {appendChild(){},addEventListener(){},replaceChildren(){}}}};const window={addEventListener(){}};const navigator={clipboard:{}};const requestAnimationFrame=f=>f();`;
 const a=vm.runInNewContext(stub+extractEngine(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'))+';({applyVisualMarks,phonetize});');
 const ps67='לַמְנַצֵּחַ בִּנְגִינֹת מִזְמוֹר שִׁיר. אֱלֹהִים יְחׇנֵּנוּ וִיבָרְכֵנוּ יָאֵר פָּנָיו אִתָּנוּ סֶלָה. לָדַעַת בָּאָרֶץ דַּרְכֶּךָ בְּכׇל גּוֹיִם יְשׁוּעָתֶךָ. יוֹדוּךָ עַמִּים אֱלֹהִים יוֹדוּךָ עַמִּים כֻּלָּם. אֶרֶץ נָתְנָה יְבוּלָהּ יְבָרְכֵנוּ אֱלֹהִים אֱלֹהֵינוּ. יְבָרְכֵנוּ אֱלֹהִים וְיִירְאוּ אוֹתוֹ כׇּל אַפְסֵי אָרֶץ.';
