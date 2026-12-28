@@ -342,6 +342,11 @@ function shevaVocalized(a,i){
   if(i===1&&c.b==="מ"&&"הבכל".includes(a[0].b)&&has(a[0],N.PATAH)&&
      has(a[i+1],N.PATAH)&&has(a[i+2],N.DAGESH)&&
      (has(a[i+2],N.TSERE)||has(a[i+2],N.SEGOL)))return true;
+  /* Artículo o preposición con pataj + participio en מְ: la מ pierde el dagesh, la shevá sigue siendo na
+     (ArtScroll: הַמְיַחֲלִים 31:25, הַמְבַשְּׂרוֹת 68:12, לַמְנַחֲמִים 69:21, הַמְקָרֶה 104:3). El hifil הַמְעַד (69:24) no. */
+  if(c.b==="מ"&&(i===1||(i===2&&a[0].b==="ו"))&&"הבכל".includes(a[i-1].b)&&has(a[i-1],N.PATAH)&&a.length>i+3&&
+     ((has(a[i+1],N.PATAH)&&(has(a[i+2],N.DAGESH)||(!!vowel(a[i+2])&&"אהחע".includes(a[i+2].b))))||
+      (has(a[i+1],N.QAMATS)&&"ראע".includes(a[i+2].b))))return true;
   const prev=a[i-1],word=clustersText(a);
   /* הָיְתָה con cualquier prefijo: hayetá, vehayetá (28/12/2026). */
   if(c.b==="י"&&has(prev,N.QAMATS)&&/^[ושכהלמב]*היתה$/u.test(bareLetters(word)))return true;
@@ -369,9 +374,7 @@ function shevaVocalized(a,i){
   /* יְ tras qamats es diptongo (לָיְלָה = layla), no shevá na. */
   const qalPlural=v===i-1&&c.b!=="י"&&!isLexicalMilel(word)&&onlyLightPrefixesBefore(a,v)&&has(before,N.QAMATS)&&!has(before,N.QAMATS_QATAN)&&!isQamatzQatan(a,v,word)&&
     ((a.length===i+3&&isShuruk(a[i+2]))||            /* 3ª pl.: CָCְCוּ (וְקָבְעוּ) */
-     (a.length===i+3&&has(a[i+1],N.QAMATS)&&a[i+2].b==="ה"&&!a[i+2].m.length&&
-      /* Sin rafé en ArtScroll (6:8, 120:6): estativos עָתְקָה, שָׁכְנָה → shevá muda. */
-      !/^[ו]?(?:עתקה|שכנה)$/u.test(bareLetters(word)))); /* 3ª f. CָCְCָה (שָׁפְרָה, דָּבְקָה): ArtScroll 8 de 8 con rafé; los sustantivos con qamats katan (חָכְמָה) quedan fuera por isQamatzQatan */
+     (a.length===i+3&&has(a[i+1],N.QAMATS)&&a[i+2].b==="ה"&&!a[i+2].m.length)); /* עָתְקָה (6:8) y שָׁכְנָה (120:6) también llevan rafé: captura leída el 28/12/2026. */ /* 3ª f. CָCְCָה (שָׁפְרָה, דָּבְקָה): ArtScroll 8 de 8 con rafé; los sustantivos con qamats katan (חָכְמָה) quedan fuera por isQamatzQatan */
   /* ArtScroll (rafe): qamats largo + shevá na también con prefijo y en estos patrones:
      Pi'el participio con alargamiento compensatorio (מְבָרְכִים) y 3ª pl. Hitpa'el/Nitpa'el (נִתְבָּרְכוּ, הִתְפָּרְדוּ). */
   const pielParticiple=i>=2&&v===i-1&&has(before,N.QAMATS)&&!has(before,N.DAGESH)&&"רעחאה".includes(c.b)&&
@@ -392,6 +395,8 @@ function shevaVocalized(a,i){
   const ending=bareLetters(word).slice(i+1);
   /* Regla 6 del Gaón: meteg en vocal larga + shevá = shevá na (ArtScroll 6 de 6: אָֽכְלוּ, נָֽפְלוּ, יֹֽשְׁבֵי, מָֽצְאָה,
      נָֽשְׂאוּ, מִגַּעֲרָֽתְךָ). No en perfectos con sufijo תּ (הוֹחָֽלְתִּי: el meteg marca la tónica) ni en היה / חיה. */
+  /* Kubuts + meteg = vocal larga escrita sin vav: יֻֽכְלוּ (ArtScroll 18:39), יְגֻֽרְךָ (5:5). */
+  if(has(before,N.QUBUTS)&&before.sourceMarks?.includes("\u05BD")&&!accents.length&&!has(a[i+1],N.DAGESH)&&ending!=="נה")return true;
   const metegNa=before.sourceMarks?.includes("ֽ")&&!accents.length&&c.b!=="י"&&!isLexicalMilel(word)&& /* לְמָֽעְלָה: el meteg marca la tónica */
     (long||(has(before,N.QAMATS)&&!has(before,N.QAMATS_QATAN)&&!isQamatzQatan(a,v,word)))&&
     !(a[i+1]?.b==="ת"&&has(a[i+1],N.DAGESH))&&!/^[ותיאנ]?(?:יהי|יחי)/u.test(bareLetters(word));
@@ -2078,7 +2083,7 @@ function rafePositions(word){
     /* Artículo con pataj (לַ, בַּ, כַּ, הַ) sobre מְ que perdió el dagesh: si el motor lee shevá na, lleva rafé
        como en ArtScroll (לַמְנַצֵּחַ, 8 de 8 en salmos verificados). Con יְ ArtScroll no imprime rafé
        (הַיְסוֹד, הַיְשׁוּעָה, הַיְשׁוּעוֹת, הַיְשַׁר): ahí se mantiene sin rafé. */
-    const articleMem=has(prev,N.PATAH)&&a[i].b==="מ";
+    const articleMem=(has(prev,N.PATAH)&&a[i].b==="מ")||(prev.b==="מ"&&has(prev,N.TSERE)&&a[i].b==="ר"); /* מֵרְאוֹת: ArtScroll 69:24 */
     const prefixInit=(i===1&&lightPrefix(prev)&&!has(prev,N.QAMATS)&&!articleMem)||
       (i===2&&a[0].b==="ו"&&lightPrefix(a[0])&&lightPrefix(prev)&&!has(prev,N.QAMATS)&&!articleMem);
     if(prefixInit&&!has(a[i],N.DAGESH)&&nx.b!==a[i].b&&!has(prev,N.SHEVA))continue;
