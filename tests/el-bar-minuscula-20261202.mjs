@@ -12,6 +12,6 @@ for(const [h,f] of [
  ['לְכׇל־בַּר יִשְׂרָאֵל','Lejol-bar Yisrael'],
  ['יְהִי פִסַּת בַּר בָּאָֽרֶץ','Yehí fisat bar baárets'],
  ['כִּי הוּא אֵל זָן','Ki Hu El zan'],
- ['יְיָ אֵל אֱמֶת','Ad-nai El émet'],
+ ['יְיָ אֵל אֱמֶת','Ad-nai El emet'],
 ]){const out=a.phonetize(h);assert.equal(out,f,h);}
 console.log('PASS: אֵל / בַּר sin excepción; dios ajeno y bar en minúscula, El de Hashem con mayúscula');

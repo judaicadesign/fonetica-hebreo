@@ -3,7 +3,7 @@
 ## Qué cambió en el motor
 1. **Tehilim:** con 3 o más palabras seguidas, el motor reconoce el pasuk y pone el meteg donde lo indican los teamim del Códice de Leningrado (tabla `VERSE_ACCENT`, sin texto, generada con `tools/acento_tehilim/generar.py`). La fonética usa ese mismo acento, también cuando la palabra es aguda. El meteg escrito por el usuario manda siempre.
 2. **Otros textos:** `stressLaw` reúne leyes de acento por terminación (מִמֶּנִּי, הֵנָּה, וַיָּבֹאוּ, עָלַיִךְ, בָּהֶם, בְּרִיתִי, רוּחֲךָ, הַבַּיִת, הַמְּדִינָה, הַשָּׁמַיְמָה, וַיִּבֶן). No es una lista de palabras; los casos ambiguos quedan afuera y anotados en el código.
-3. Nunca se pone meteg sobre un jataf (אֱמֶת). La grafía «émet» no cambia.
+3. Nunca se pone meteg sobre un jataf (אֱמֶת). La palabra es aguda: «emet» (45 de 45 formas con prefijo en el Tanaj). Antes salía «émet» por una excepción del motor; se retiró con OK del titular.
 4. **Prioridad del acento:** meteg escrito → pasuk → lista de cotejos de octubre → leyes. Antes la lista de octubre ganaba siempre.
 
 ## Medición
@@ -13,7 +13,7 @@ Meteg en los 55 salmos FINAL (el motor recibe el hebreo sin marcas y se compara 
 | --- | --- | --- | --- | --- | --- |
 | 05/11/2026 | 1.127 | 312 | 35 | 97,0 % | 78,3 % |
 | Antes de hoy | 1.141 | 302 | 29 | 97,5 % | 79,1 % |
-| Ahora | 1.421 | 22 | 2 | 99,9 % | 98,5 % |
+| Ahora | 1.420 | 23 | 2 | 99,9 % | 98,4 % |
 
 (La fila del 05/11 se midió contra el máster sin corregir el salmo 2.) No es del todo a ciegas: algunas reglas se ajustaron mirando estos salmos. Los teamim son una fuente independiente.
 Rafé: 511 bien, 5 faltan, 5 sobran.
@@ -23,8 +23,8 @@ Fonética generada contra la fonética FINAL, 6.301 palabras, sin contar mayúsc
 Por qué antes fallaba 1 de cada 5: el 93 % que se informó al entrenar contaba todas las palabras, incluidas las que no llevan meteg; el árbol decidía por palabra suelta, y ArtScroll marca el acento de ese pasuk; y el control «el meteg no cambia la fonética» frenaba 234 de 301 marcas porque la fonética también tenía mal el acento.
 
 ## ¿Es correcta la regla «sin meteg = aguda»?
-Es la forma de imprimir de ArtScroll, no una preferencia de JD. Contra los teamim del Códice, en los salmos FINAL: 2.963 palabras de dos o más vocales sin meteg y con acento conocido; 2.961 son agudas y 2 son graves (145 más, sin dato).
-Las 2 excepciones, vistas en foto sin meteg: 2:8 נַחֲלָתֶךָ «najalateja» y 9:5 עָשִׂיתָ «'asita». Se dejan como están.
+La declara ArtScroll en su Sidur, «Gramática Hebrea» (foto del titular, 31/12/2026): el acento va por lo general en la última sílaba y, en caso contrario, se indica con un méseg; la shevá na lleva una línea encima, salvo en la primera letra. Contra los teamim del Códice, en los salmos FINAL: 2.963 palabras de dos o más vocales sin meteg y con acento conocido; 2.961 son agudas y 2 son graves (145 más, sin dato).
+Las 2 excepciones, vistas en foto sin meteg: 2:8 נַחֲלָתֶךָ «najalateja» y 9:5 עָשִׂיתָ «'asita». El Tehilim de Kehot (fotos del titular) confirma que son graves: en 2:8 el taam está en la ת y en 9:5 la fonética dice «ASÍTA». El hebreo queda como lo imprime ArtScroll.
 
 ## Errores corregidos en la fonética FINAL
 33 palabras agudas escritas como graves. El hebreo FINAL no lleva meteg.
@@ -45,328 +45,86 @@ Las aprobaciones de los 55 salmos coinciden con el texto. Salmos 91, 112, 120 y 
 - `psalm-14-live-audit`: el repositorio judaica-design-system sigue con el salmo 14 viejo; en tres palabras (14:4, 14:5) se compara con el FINAL.
 
 ## Decisiones anteriores que ninguna ley nueva pisa
-- «émet» (02/12/2026), «Tihyená» suelta, «HaKoraj» (06/11) y «majar» (11/10).
+- «Tihyená» suelta, «HaKoraj» (06/11) y «majar» (11/10).
 - «vera'evú»: וְרָעֵבוּ sin meteg. Con meteg, וְרָעֵֽבוּ, «vera'evu». Los másters de Birkat tienen las dos formas.
 
 ## Límites
-- 22 metegs FINAL que el motor no pone: יְרוּשָׁלַֽם, y palabras con maqaf, doble marca o acento distinto del Códice.
+- 23 metegs FINAL que el motor no pone: יְרוּשָׁלַֽם, y palabras con maqaf, doble marca o acento distinto del Códice.
 - Vav conversiva (וְאָמַרְתָּ) fuera de Tehilim: depende del contexto, no se decide.
-- Salmos no FINAL y otros textos: la fonética guardada no se regeneró.
+- Otros textos (Eshet Jail, Kriat Shemá, Igueret, etc.): la fonética guardada no se regeneró; la lista está al final.
+- Dejí con otro signo antes del final (מֵ֭אֹ֣יְבַי 119:98): el otro signo no dice con seguridad dónde va el acento. ArtScroll lo imprimió como meteg en 76:7 y no en 137:7; decide la regla general.
 
-## Palabras de los másters que cambian al regenerar
-447 apariciones, 312 formas, sobre 45.831 palabras, contra el motor publicado antes. La fonética guardada de los textos que no son FINAL no se tocó.
+## Salmos no FINAL: predicción del motor (31/12/2026)
+Los 95 salmos no FINAL tienen el meteg, el rafé y la fonética del motor. Es una propuesta, no un cotejo con ArtScroll. Respaldo `jd_backup_20261231_*_pre_marcas_motor`.
+- No son del motor: 107:14-34 (captura de ArtScroll) y 10 palabras donde se conservó la marca anterior (34:11, 42:7, 52:7, 58:10, 61:5, 81:8, 90:2, 105:41, 119:69, 122:6).
+- La predicción quedó congelada en `jd_state_backups`, clave `jd_prediccion_motor_tehilim_20261231`.
+- Al subir una captura: 1) transcribirla; 2) medir con `node tools/evaluar-marcas.mjs captura.txt --contra=prediccion.txt --detalle`; 3) recién después corregir el máster y el motor.
 
-| Veces | Hebreo | Antes | Ahora | Dónde |
-| --- | --- | --- | --- | --- |
-| 7 | בָּהֶם | báhem | bahem | Tehilim; Kriat Shemá al Hamitá · Jabad; Kriat Shemá al Hamitá · Ashkenazí |
-| 7 | לָמוֹ | lamó | lamo | Tehilim |
-| 6 | אֲלֵהֶם | aléhem | alehem | Kriat Shemá al Hamitá · Jabad; Kriat Shemá de bolsillo · Jabad; Kriat Shemá al Hamitá · Sefaradí; Kriat Shemá al Hamitá · Ashkenazí; Kriat Shemá de bolsillo · Sefaradí; Kriat Shemá de bolsillo · Ashkenazí |
-| 6 | אָנִי | aní | ani | Tehilim |
-| 6 | בָּכֶם | bájem | bajem | Kriat Shemá al Hamitá · Jabad; Kriat Shemá de bolsillo · Jabad; Kriat Shemá al Hamitá · Sefaradí; Kriat Shemá al Hamitá · Ashkenazí; Kriat Shemá de bolsillo · Sefaradí; Kriat Shemá de bolsillo · Ashkenazí |
-| 6 | חוּשָׁה | jushá | jusha | Tehilim |
-| 6 | יְרַנֵּנוּ | yeranenú | yeranenu | Perek Shirá · General; Tehilim |
-| 5 | הֶאָח | héaj | heaj | Tehilim |
-| 5 | כְּשַׂמֵּחֲךָ | kesamejaja | kesamejajá | Sheva Berajot · Jabad; Sheva Berajot · Sfard; Sheva Berajot · Sefaradí; Sheva Berajot · Ashkenazí; Sheva Berajot · Ashkenazí + Sefaradí |
-| 5 | לֶעָנִי | le'ani | le'aní | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí; Tehilim |
-| 5 | עֵינִי | 'eni | 'ení | Tehilim |
-| 4 | וִיהַלְֿלוּהָ | vihaleluhá | vihaleluha | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| 4 | וַיְאַשְּֿׁרוּהָ | vaiasheruhá | vaiasheruha | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| 4 | וַתָּקׇם | Vatakom | Vatákom | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| 4 | לַכְּֿנַעֲנִי | lakena'ani | lakena'aní | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| 4 | פִּיהָ | Pihá | Piha | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| 4 | רוּמָה | Rumá | Ruma | Tehilim |
-| 4 | תֶּחֱטָאוּ | tejetaú | tejetau | Kriat Shemá al Hamitá · Ashkenazí |
-| 3 | בַּכֵּסֶה | bakesé | bakese | Kidush del día · Shabat y fiestas · Sfard; Kidush del día · Shabat y fiestas · Jabad + Sefaradí; Kidush del día · Shabat y fiestas · Ashkenazí + Sefaradí |
-| 3 | וְנִוָּשֵׁעָה | venivashe'á | venivashe'a | Tehilim |
-| 3 | וְעָנִי | ve'ani | ve'aní | Tehilim |
-| 3 | וַיָּנַח | vayanaj | vayánaj | Kidush del día · Shabat y fiestas · Sfard; Kidush del día · Shabat y fiestas · Jabad + Sefaradí; Kidush del día · Shabat y fiestas · Ashkenazí + Sefaradí |
-| 3 | כִּסְאֲךָ | Kisaja | Kisajá | Tehilim |
-| 3 | לָמָּה | Lamá | Lama | Tehilim |
-| 3 | מִזְבַּחֲךָ | mizbajaja | mizbajajá | Tehilim; Kriat Shemá al Hamitá · Jabad |
-| 3 | נָאוָה | nava | navá | Perek Shirá · General; Tehilim |
-| 3 | קֹרַח | Koraj | Kóraj | Birkat Hamazón · Jabad; Tehilim |
-| 2 | בְרִיתִי | veriti | verití | Tehilim |
-| 2 | דָּעַת | da'at | dá'at | Perek Shirá · General; Tehilim |
-| 2 | הִשְׁתַּחֲווּ | hishtajavu | hishtajavú | Tehilim |
-| 2 | הָבָה | Havá | Hava | Tehilim |
-| 2 | וְהִשְׁתַּחֲווּ | vehishtajavu | vehishtajavú | Tehilim |
-| 2 | וְחַטָּאתִי | vejatati | vejatatí | Tehilim; Kriat Shemá al Hamitá · Jabad |
-| 2 | וְעֹשֶׂה | ve'osé | ve'ose | Birkat Hamazón · Jabad; Birkat Hamazón · Sfard |
-| 2 | וְשַׂמְתִּי | Vesamti | Vesamtí | Tehilim |
-| 2 | וִיסוֹבְֿבוּ | visovevú | visóvevu | Tehilim |
-| 2 | וַעֲרָפֶל | va'aráfel | va'arafel | Tehilim |
-| 2 | וּמֵחַטָּאתִי | umejatati | umejatatí | Tehilim; Kriat Shemá al Hamitá · Jabad |
-| 2 | זְרוֹעֲךָ | zero'aja | zero'ajá | Tehilim |
-| 2 | חַטָּאתִי | jatati | jatatí | Tehilim |
-| 2 | חָטָאנוּ | jatanú | jatanu | Kriat Shemá al Hamitá · Jabad |
-| 2 | יְדַבֵּרוּ | yedaberú | yedaberu | Tehilim |
-| 2 | יְהַלֵּכוּ | yehalejú | yehaleju | Perek Shirá · General; Tehilim |
-| 2 | יֶהֱמוּ | yehemu | yehemú | Tehilim |
-| 2 | יָעַר | ya'ar | yá'ar | Tehilim |
-| 2 | יֹאבֵדוּ | yovedú | yovedu | Tehilim |
-| 2 | יֹאמְֿרוּ | Yomerú | Yómeru | Tehilim |
-| 2 | לְעָנִי | le'ani | le'aní | Perek Shirá · General; Tehilim |
-| 2 | לָמָּה | lamá | lama | Tehilim |
-| 2 | מְלֶאכֶת | melejet | meléjet | Hadlakat Nerot · Sfard; Hadlakat Nerot · Ashkenazí |
-| 2 | מֵהֶם | méhem | mehem | Tehilim |
-| 2 | מֵעֲוֺנִי | me'avoni | me'avoní | Tehilim |
-| 2 | מוֹצֵא | motsé | motse | Perek Shirá · General; Tehilim |
-| 2 | נִבְהֲלוּ | nivhalu | nivhalú | Tehilim |
-| 2 | נִדְמוּ | nidmu | nidmú | Tehilim |
-| 2 | נֶאֶמְנוּ | neemnu | neemnú | Tehilim |
-| 2 | נַחֲמוּ | najamu | najamú | Perek Shirá · General |
-| 2 | עֹשֵׂה | 'osé | 'ose | Tehilim |
-| 2 | עוּרָה | 'Urá | 'Ura | Tehilim |
-| 2 | פֹּעֲלֵי | po'alé | pó'ale | Tehilim |
-| 2 | צֹעַן | Tso'án | Tso'an | Tehilim |
-| 2 | קָרָאוּ | karaú | karau | Tehilim |
-| 2 | רוּחֲךָ | rujaja | rujajá | Tehilim |
-| 2 | שִׁבְתִּי | shivti | shivtí | Tehilim |
-| 2 | שִׁירוּ | Shirú | Shiru | Tehilim |
-| 2 | שָּׁחַר | shajar | shájar | Tehilim |
-| 2 | שָׁבַע | shavá' | shava' | Tehilim; Kriat Shemá al Hamitá · Jabad |
-| 2 | שָׁמָרוּ | shamarú | shamaru | Tehilim |
-| 2 | תְמוּתָה | temuta | temutá | Tehilim |
-| 2 | תָּגֵלְֿנָה | taguelená | taguélena | Tehilim; Kriat Shemá al Hamitá · Jabad |
-| 1 | אֱיָלוּתִי | eyaluti | eyalutí | Tehilim |
-| 1 | אֱלֹהָיִךְ | Elohayij | Eloháyij | Kriat Shemá al Hamitá · Ashkenazí |
-| 1 | אֲזַמֵּרָה | azamerá | azamera | Tehilim |
-| 1 | אִוִּתִיהָ | ivitihá | ivitiha | Tehilim |
-| 1 | אִמְרוּ | imerú | imrú | Tehilim |
-| 1 | אֵבוֹשָׁה | evoshá | evosha | Tehilim |
-| 1 | אֵיתָם | étam | etam | Tehilim |
-| 1 | אֶעְלֹזָה | e'lozá | e'loza | Tehilim |
-| 1 | אֶצֹּרָה | etsorá | etsora | Tehilim |
-| 1 | אָבֹא | avó | avo | Tehilim |
-| 1 | אָכְֿלָה | ajelá | ájela | Tehilim |
-| 1 | אָלָה | Ala | Alá | Tehilim |
-| 1 | אָנָּה | ana | aná | Tehilim |
-| 1 | אָנָּה | Ana | Aná | Tehilim |
-| 1 | אָנָה | Ana | Aná | Tehilim |
-| 1 | אֹהֲבָיִךְ | ohavayij | ohaváyij | Tehilim |
-| 1 | אׇזְנִי | ozni | ozní | Tehilim |
-| 1 | אוֹדִיעֲךָ | odi'aja | odi'ajá | Tehilim |
-| 1 | אוֹדֶה | odé | ode | Tehilim |
-| 1 | אוֹכִיחֲךָ | ojijaja | ojijajá | Tehilim |
-| 1 | בְּאַרְמְֿנוֹתָיִךְ | bearmenotayij | bearmenotáyij | Tehilim |
-| 1 | בְּבָרוּתִי | bevaruti | bevarutí | Tehilim |
-| 1 | בְּרִדְתִּי | beridti | beridtí | Tehilim |
-| 1 | בְּרִיתִי | beriti | berití | Tehilim |
-| 1 | בְקַשְׁתִּי | vekashti | vekashtí | Tehilim |
-| 1 | בֵּיתִי | beti | betí | Tehilim |
-| 1 | בַּלֹּתִי | baloti | balotí | Tehilim |
-| 1 | בַּעֲוֺנִי | ba'avoni | ba'avoní | Tehilim |
-| 1 | בָּאנוּ | banú | banu | Tehilim |
-| 1 | בָּצַע | batsá' | batsa' | Tehilim |
-| 1 | בֹּאוּ | boú | bou | Perek Shirá · General |
-| 1 | בֹּאוּ | Boú | Bou | Tehilim |
-| 1 | בֹּגְֿדֵי | boguedé | bóguede | Perek Shirá · General |
-| 1 | בוֹשׁוּ | voshú | voshu | Tehilim |
-| 1 | דִּבְרֵי | diveré | divré | Tehilim |
-| 1 | דָרָשׁוּ | darashú | darashu | Tehilim |
-| 1 | דּוֹמִּי | domí | domi | Tehilim |
-| 1 | הִשְׁתַּחֲווּ | Hishtajavu | Hishtajavú | Tehilim |
-| 1 | הֵיטִיבָה | hetivá | hetiva | Perek Shirá · General |
-| 1 | הֵפֵרוּ | heferú | heferu | Perek Shirá · General |
-| 1 | הַסְּֿלִיחָה | haselija | haselijá | Tehilim |
-| 1 | הַצְדִּיקוּ | hatsdikú | hatsdiku | Tehilim |
-| 1 | הַצְלִיחָה | hatslija | hatslijá | Tehilim |
-| 1 | הַצִּילוּ | hatsilú | hatsilu | Tehilim |
-| 1 | הַשְּׁכִינָה | hashejina | hashejiná | Igueret HaRamban · General |
-| 1 | הַשִּׁירָה | hashira | hashirá | Tehilim |
-| 1 | הַשָּׁחַת | hashajat | hashájat | Tehilim |
-| 1 | הָיְֿתָה | Hayetá | Háyeta | Tehilim |
-| 1 | הָיְֿתָה | hayetá | háyeta | Tehilim |
-| 1 | הָיָה | hayá | haya | Tehilim |
-| 1 | הָיוּ | hayú | hayu | Tehilim |
-| 1 | הָלָכוּ | halajú | halaju | Tehilim |
-| 1 | הָמוּ | Hamu | Hamú | Tehilim |
-| 1 | הָקִיצָה | hakitsá | hakitsa | Perek Shirá · General |
-| 1 | הָרִיעוּ | hari'ú | hari'u | Perek Shirá · General |
-| 1 | הוֹדִיעוּ | hodi'ú | hodi'u | Perek Shirá · General |
-| 1 | הוֹדוּ | hodú | hodu | Tehilim |
-| 1 | הוֹשִׁיעָה | hoshi'a | hoshi'á | Tehilim |
-| 1 | הוּלָּלוּ | hulalú | hulalu | Tehilim |
-| 1 | וְאֶעֶלְצָה | vee'eletsá | vee'eltsá | Tehilim |
-| 1 | וְאֶשְׁכֹּנָה | veeshkoná | veeshkona | Tehilim |
-| 1 | וְגִילוּ | veguilú | veguilu | Tehilim |
-| 1 | וְגוּרוּ | vegurú | veguru | Tehilim |
-| 1 | וְהִשְׁתַּחֲוִי | vehishtajaví | vehishtájavi | Tehilim |
-| 1 | וְהֵמָּה | vehemá | vehema | Tehilim |
-| 1 | וְהוֹסַפְתִּי | vehosafti | vehosaftí | Tehilim |
-| 1 | וְזַמֵּרוּ | vezamerú | vezameru | Tehilim |
-| 1 | וְיִסָּחֲךָ | veyisajaja | veyisajajá | Tehilim |
-| 1 | וְיִשְׂמָחוּ | veyismajú | veyismaju | Tehilim |
-| 1 | וְיֶשְׁעֲךָ | veyesh'aja | veyesh'ajá | Tehilim |
-| 1 | וְיַחֲלֹפוּ | veyajalofú | veyajalofu | Tehilim |
-| 1 | וְיָשֻׁבוּ | Veyashuvú | Veyashuvu | Tehilim |
-| 1 | וְיֹאבְֿדוּ | veyóvedu | veyovedú | Tehilim |
-| 1 | וְיֹשְֿׁבֵי | veyoshevé | veyósheve | Perek Shirá · General |
-| 1 | וְכַתּוֹתִי | Vejatoti | Vejatotí | Tehilim |
-| 1 | וְנִכְרָעָה | venijra'á | venijra'a | Perek Shirá · General |
-| 1 | וְנִקְרָאֲךָ | venikraaja | venikraajá | Perek Shirá · General |
-| 1 | וְסָלַחְתָּ | vesalajta | vesalajtá | Tehilim |
-| 1 | וְעֵדֹתִי | ve'edoti | ve'edotí | Tehilim |
-| 1 | וְעֹשֶׂה | Ve'osé | Ve'ose | Birkat Hamazón · Sefaradí |
-| 1 | וְקוּמָה | vekumá | vekuma | Tehilim |
-| 1 | וְתוֹכַחְתִּי | vetojajti | vetojajtí | Tehilim |
-| 1 | וִינַשְּֿׂאֲךָ | vinaseaja | vinaseajá | Igueret HaRamban · General |
-| 1 | וַאֲזַמֵּרָה | vaazamerá | vaazamera | Tehilim |
-| 1 | וַיִּֽבֶן | Vayivén | Vayiven | Tehilim |
-| 1 | וַיִּחַר | Vayijar | Vayíjar | Tehilim |
-| 1 | וַיִּצָּמְֿדוּ | Vayitsamedú | Vayitsámedu | Tehilim |
-| 1 | וַיֵּרָגְנוּ | Vayeragnu | Vayeragnú | Tehilim |
-| 1 | וַיַּגִּידוּ | vayaguidú | vayaguidu | Tehilim |
-| 1 | וַיַּכְעִיסוּ | Vayaj'isú | Vayaj'isu | Tehilim |
-| 1 | וַיַּקְצִיפוּ | Vayaktsifú | Vayaktsifu | Tehilim |
-| 1 | וַיָּצִיצוּ | vayatsitsú | vayatsitsu | Tehilim |
-| 1 | וַיֹּאמְֿרוּ | Vayomerú | Vayómeru | Tehilim |
-| 1 | וַיּוֹכַח | vayojaj | vayójaj | Tehilim |
-| 1 | וַיּוֹרֶד | vayored | vayóred | Tehilim |
-| 1 | וַיּוֹשֶׁב | Vayoshev | Vayóshev | Tehilim |
-| 1 | וַנָּעֻפָה | vana'ufá | vana'ufa | Tehilim |
-| 1 | וַעֲוֺנִי | va'avoni | va'avoní | Tehilim |
-| 1 | וַתְּֿפַלְּֿטֵמוֹ | vatefaletemó | vatefaletemo | Tehilim |
-| 1 | וַתְּֿשֹׁקְֿקֶהָ | vateshokekehá | vateshokekeha | Tehilim |
-| 1 | וַתִּטָּעֶהָ | vatita'ehá | vatita'eha | Tehilim |
-| 1 | וָאֶתְקוֹטָטָה | vaetkotatá | vaetkotata | Tehilim |
-| 1 | וּבְרִיתִי | uvriti | uvrití | Tehilim |
-| 1 | וּבִטְנִי | uvitni | uvitní | Tehilim |
-| 1 | וּבׇשְׁתִּי | uvoshti | uvoshtí | Tehilim |
-| 1 | וּזְרוֹעֲךָ | uzro'aja | uzro'ajá | Tehilim |
-| 1 | וּכְלָיוֹת | ujelayot | ujlayot | Tehilim |
-| 1 | וּלְמֵזַח | ulmezaj | ulmézaj | Tehilim |
-| 1 | וּמְשַׂנְאַי | umsaneái | umsanái | Tehilim |
-| 1 | וּפָקַדְתִּי | Ufakadti | Ufakadtí | Tehilim |
-| 1 | וּתְנוּ | utnu | utnú | Tehilim |
-| 1 | זַמֵּרוּ | zamerú | zameru | Tehilim |
-| 1 | זַמֹּתִי | zamoti | zamotí | Tehilim |
-| 1 | זָרוּ | zarú | zaru | Tehilim |
-| 1 | חַטָּאתִי | Jatati | Jatatí | Tehilim |
-| 1 | חָזוּ | jazú | jazu | Perek Shirá · General |
-| 1 | חָטְֿאוּ | jateú | játeu | Tehilim |
-| 1 | חוֹסֵי | josé | jose | Kriat Shemá al Hamitá · Ashkenazí |
-| 1 | חוּשָׁה | Jushá | Jusha | Tehilim |
-| 1 | טַעֲמוּ | Ta'amu | Ta'amú | Tehilim |
-| 1 | טָמְֿנוּ | tamenú | támenu | Tehilim |
-| 1 | יְדֵכֶם | yedéjem | yedejem | Tehilim |
-| 1 | יְכַחֲשׁוּ | yejajashú | yejájashu | Tehilim |
-| 1 | יְלַחֵכוּ | yelajejú | yelajeju | Tehilim |
-| 1 | יְנֻגָּעוּ | yenuga'ú | yenuga'u | Tehilim |
-| 1 | יְסַפֵּרוּ | yesaperú | yesaperu | Tehilim |
-| 1 | יְרַצֵּחוּ | yeratsejú | yeratseju | Tehilim |
-| 1 | יְשַׁוֵּעוּ | yeshave'ú | yeshave'u | Perek Shirá · General |
-| 1 | יִדְכֶּה | Yideké | Yidké | Tehilim |
-| 1 | יִטְרֹף | yiterof | yitrof | Tehilim |
-| 1 | יִירָאוּ | yiraú | yirau | Tehilim |
-| 1 | יִירָשׁוּ | yirashú | yirashu | Tehilim |
-| 1 | יִכָּרֵתוּ | yikaretú | yikaretu | Tehilim |
-| 1 | יִנְצֹרוּ | yintsorú | yintsoru | Tehilim |
-| 1 | יִקְרָאֲךָ | yikraaja | yikraajá | Igueret HaRamban · General |
-| 1 | יִשְׁמֹרוּ | yishmorú | yishmoru | Tehilim |
-| 1 | יִשְׂבָּעוּ | yisba'ú | yisba'u | Tehilim |
-| 1 | יִשְׂחָקוּ | yisjakú | yisjaku | Tehilim |
-| 1 | יִתְהַלָּלוּ | yithalalú | yithalalu | Tehilim |
-| 1 | יִתְמֹלָלוּ | yitmolalú | yitmolalu | Tehilim |
-| 1 | יִתְעַנּוּ | yit'anu | yit'anú | Tehilim |
-| 1 | יֵבֹשׁוּ | yevoshú | yevoshu | Tehilim |
-| 1 | יֵבֹשׁוּ | Yevoshú | Yevoshu | Tehilim |
-| 1 | יֶהֱמוּ | Yehemu | Yehemú | Tehilim |
-| 1 | יֶחְפָּרוּ | yejparú | yejparu | Tehilim |
-| 1 | יַבִּיטוּ | yabitú | yabitu | Igueret HaRamban · General |
-| 1 | יַגִּידוּ | yaguidú | yaguidu | Tehilim |
-| 1 | יַגִּיעוּ | yagui'ú | yagui'u | Tehilim |
-| 1 | יַחְגְּֿרֶהָ | yajguerehá | yajguereha | Tehilim |
-| 1 | יַעֲלֹזוּ | ya'alozú | ya'alozu | Tehilim |
-| 1 | יַפְרִיחוּ | yafrijú | yafriju | Tehilim |
-| 1 | יַקְרִיבוּ | yakrivú | yakrivu | Tehilim |
-| 1 | יַרְשִׁיעוּ | yarshi'ú | yarshi'u | Tehilim |
-| 1 | יָעֲצוּ | ya'atsu | ya'atsú | Tehilim |
-| 1 | יוֹרְֿדֵי | yoredé | yórede | Tehilim |
-| 1 | יוּכָלוּ | yujalú | yujalu | Tehilim |
-| 1 | כְּנָעַן | Kena'án | Kena'an | Tehilim |
-| 1 | כַּאֲבֶל | kaável | kaavel | Tehilim |
-| 1 | כַּצִּנָּה | katsina | katsiná | Tehilim |
-| 1 | כָּלוּ | kalú | kalu | Tehilim |
-| 1 | כָּרוּ | Karú | Karu | Tehilim |
-| 1 | כּוֹכְֿבֵי | kojevé | kójeve | Tehilim |
-| 1 | לְאִוַּלְתִּי | leivalti | leivaltí | Tehilim |
-| 1 | לְבוּשִׁי | levushí | levushi | Tehilim |
-| 1 | לְיִשְׁרֵי | leyisheré | leyishré | Tehilim |
-| 1 | לִקְרָאתִי | likrati | likratí | Tehilim |
-| 1 | לַעֲוֺנִי | la'avoni | la'avoní | Tehilim |
-| 1 | לָּמוֹ | lamó | lamo | Tehilim |
-| 1 | לָשֹׂבַע | lasová' | lasova' | Tehilim |
-| 1 | מְחִתָּה | mejita | mejitá | Tehilim |
-| 1 | מְלׇשְׁנִי | Meloshni | Meloshní | Tehilim |
-| 1 | מְשָׁחֲךָ | meshajaja | meshajajá | Tehilim |
-| 1 | מִטָּתִי | mitati | mitatí | Tehilim |
-| 1 | מִיָּעַר | miya'ar | miyá'ar | Tehilim |
-| 1 | מִמֹּעֲצוֹתֵיהֶם | mimo'atsotéhem | mimo'atsotehem | Tehilim |
-| 1 | מִסָּעַר | misa'ar | misá'ar | Tehilim |
-| 1 | מֵאֹיְֿבַי | Meoyevái | Meóyevai | Tehilim |
-| 1 | מַחֲסִי | majasí | májasi | Tehilim |
-| 1 | מָטָה | matá | mata | Tehilim |
-| 1 | מָצְֿאָה | matseá | mátsea | Perek Shirá · General |
-| 1 | מָצָאוּ | matsaú | matsau | Tehilim |
-| 1 | מוֹסְֿדֵי | mosedé | mósede | Tehilim |
-| 1 | מוֹצָאֵי | motsaé | motsae | Tehilim |
-| 1 | נְכוֹנָה | nejona | nejoná | Tehilim |
-| 1 | נִאֲצוּ | niatsu | niatsú | Tehilim |
-| 1 | נִירָא | nirá | nira | Tehilim |
-| 1 | נִסְתָּרָה | nistará | nistara | Tehilim |
-| 1 | נִשְׁבָּרָה | nishbará | nishbara | Tehilim |
-| 1 | נֵצַח | netsaj | nétsaj | Tehilim |
-| 1 | נַחְלָה | najlá | najla | Tehilim |
-| 1 | נָאָצוּ | naatsú | naatsu | Tehilim |
-| 1 | נָמוּ | namu | namú | Tehilim |
-| 1 | סוּרוּ | Surú | Suru | Tehilim |
-| 1 | עֲוֺנִי | 'avoni | 'avoní | Tehilim |
-| 1 | עִנּוּ | 'Inu | 'Inú | Tehilim |
-| 1 | עֵינִי | 'Eni | 'Ení | Tehilim |
-| 1 | עֵינֵי | 'Ené | 'Ene | Tehilim |
-| 1 | עָבָרוּ | 'avarú | 'avaru | Tehilim |
-| 1 | עָלָיְכִי | 'alaijí | 'alaiji | Tehilim |
-| 1 | עָמָדוּ | 'amadú | 'amadu | Tehilim |
-| 1 | עוּרָה | 'urá | 'ura | Tehilim |
-| 1 | פִּיהָ | pihá | piha | Tehilim |
-| 1 | פִּלְאֲךָ | pilaja | pilajá | Tehilim |
-| 1 | פִּקּוּדֵי | pikudé | pikude | Tehilim |
-| 1 | פָּחֲדוּ | pajadú | pájadu | Tehilim |
-| 1 | פָּחַד | pájad | pajad | Tehilim |
-| 1 | פָּנוּ | panu | panú | Tehilim |
-| 1 | צְרָפָתְהוּ | tserafathu | tserafátehu | Tehilim |
-| 1 | צֹנֶה | Tsone | Tsoné | Tehilim |
-| 1 | קַרְנִי | karni | karní | Tehilim |
-| 1 | רָבּוּ | rabú | rabu | Kriat Shemá al Hamitá · Ashkenazí |
-| 1 | רָחָקוּ | rajakú | rajaku | Tehilim |
-| 1 | רָמוּ | ramu | ramú | Tehilim |
-| 1 | רׇדְפִי | rodfí | rodfi | Tehilim |
-| 1 | שִׁירוּ | shirú | shiru | Perek Shirá · General |
-| 1 | שִׁיתָה | Shita | Shitá | Tehilim |
-| 1 | שִׂיחוּ | sijú | siju | Perek Shirá · General |
-| 1 | שֶׁתִּקְרָאֶנָּה | shetikraená | shetikraena | Igueret HaRamban · General |
-| 1 | שַׁתִּי | shati | shatí | Tehilim |
-| 1 | שָׁחַת | shajat | shájat | Tehilim |
-| 1 | שָׁמַע | shamá' | shama' | Perek Shirá · General |
-| 1 | שָׁתוּ | shatú | shatu | Tehilim |
-| 1 | שָׂבְֿעָה | save'á | sáve'a | Tehilim |
-| 1 | שָׂדָי | sadai | sadái | Tehilim |
-| 1 | שֹׂנַאֲךָ | sonaaja | sonaajá | Perek Shirá · General |
-| 1 | שׁוּבוּ | shuvú | shuvu | Tehilim |
-| 1 | שׇׁמְרֵֽנִי | shomereni | shomreni | Tehilim |
-| 1 | שׇׁמְרֵֽנִי | Shomereni | Shomreni | Tehilim |
-| 1 | שׇׁפְטֵֽנִי | shofeteni | shofteni | Tehilim |
-| 1 | תְּכִינֶהָ | tejinehá | tejineha | Tehilim |
-| 1 | תְּרוֹמַמְנָה | teromamná | teromamna | Tehilim |
-| 1 | תְמִימֵי | temimé | temime | Tehilim |
-| 1 | תִּפֹּלוּ | tipolú | tipolu | Tehilim |
-| 1 | תִּשָּׁבַרְנָה | tishavarná | tishavarna | Tehilim |
-| 1 | תִבְכֶּינָה | tivkená | tivkena | Tehilim |
-| 1 | תִשְׁמָעוּ | tishma'ú | tishma'u | Tehilim |
-| 1 | תַּחְגֹּרְֿנָה | tajgorená | tajgórena | Tehilim |
-| 1 | תַּעֲבֹרְֿנָה | ta'avorená | ta'avórena | Tehilim |
-| 1 | תַּשְׂכִּילוּ | taskilú | taskilu | Tehilim |
-| 1 | תָּעוּ | ta'u | ta'ú | Tehilim |
-| 1 | תָּעוּ | Ta'u | Ta'ú | Tehilim |
-| 1 | תּוֹחַלְתִּי | tojalti | tojaltí | Tehilim |
+### Meteg y rafé cambiados en el hebreo (270 palabras)
+21:12 יוּכָלוּ → יוּכָֽלוּ · 21:14 רוּמָה → רֽוּמָה · 22:5 וַתְּֿפַלְּֿטֵמוֹ → וַתְּֿפַלְּֿטֵֽמוֹ · 22:6 בוֹשׁוּ → בֽוֹשׁוּ · 22:16 וּלְשֽׁוֹנִי → וּלְשׁוֹנִי · 22:20 חוּשָׁה → חֽוּשָׁה · 22:24 וְגוּרוּ → וְגֽוּרוּ · 32:6 יַגִּיעוּ → יַגִּֽיעוּ · 32:9 בְּמֶתֶג → בְּמֶֽתֶג · 32:11 וְגִילוּ → וְגִֽילוּ · 33:3 שִׁירוּ → שִֽׁירוּ · 33:18 לַמְיַחֲלִים → לַמְֿיַחֲלִים · 33:21 בָטָחְנוּ → בָטָֽחְנוּ · 34:3 וְיִשְׂמָחוּ → וְיִשְׂמָֽחוּ · 34:6 יֶחְפָּרוּ → יֶחְפָּֽרוּ · 34:21 נִשְׁבָּרָה → נִשְׁבָּֽרָה · 35:2 וְקוּמָה → וְקֽוּמָה · 35:3 אָנִי → אָֽנִי · 35:7 טָמְֿנוּ → טָֽמְֿנוּ · 35:13 לְבוּשִׁי → לְבֽוּשִׁי · 35:14 כְּרֵעַ → כְּרֵֽעַ · 35:15 דָמּוּ → דָֽמּוּ · 35:28 וּלְשֽׁוֹנִי → וּלְשׁוֹנִי · 36:13 יָכְֽֿלוּ → יָֽכְֿלוּ · 37:15 תִּשָּׁבַרְנָה → תִּשָּׁבַֽרְנָה · 37:19 יֵבֹשׁוּ → יֵבֹֽשׁוּ · 37:19 יִשְׂבָּעוּ → יִשְׂבָּֽעוּ · 37:20 כָּלוּ → כָּֽלוּ · 37:22 יִכָּרֵתוּ → יִכָּרֵֽתוּ · 37:34 וִירוֹמִמְךָ → וִירוֹמִֽמְךָ · 37:38 נִכְרָתָה → נִכְרָֽתָה · 37:40 מֵרְשָׁעִים → מֵרְֿשָׁעִים · 38:4 חַטָּֽאתִי → חַטָּאתִי · 38:6 אִוַּֽלְתִּי → אִוַּלְתִּי · 38:10 נִסְתָּרָה → נִסְתָּֽרָה · 38:11 אִֽתִּי → אִתִּי · 38:12 עָמָדוּ → עָמָֽדוּ · 38:13 הַֽוּוֹת → הַוּוֹת · 38:19 מֵחַטָּֽאתִי → מֵחַטָּאתִי · 38:23 חוּשָׁה → חֽוּשָׁה · 39:4 בִּלְשֽׁוֹנִי → בִּלְשׁוֹנִי · 39:5 אָנִי → אָֽנִי · 40:13 עֲזָבָנִי → עֲזָבָֽנִי · 40:14 חוּשָׁה → חֽוּשָׁה · 40:16 הֶֽאָח → הֶאָח · 42:1 קֹרַח → קֹֽרַח · 42:4 הָיְֿתָה → הָֽיְֿתָה · 42:8 עָבָרוּ → עָבָֽרוּ · 42:10 לָמָּה → לָֽמָּה · 43:2 לָמָּה → לָֽמָּה · 44:9 הִלַּלְנוּ → הִלַּֽלְנוּ · 44:11 לָמוֹ → לָֽמוֹ · 44:16 כִּסָּתְנִי → כִּסָּֽתְנִי · 44:24 עוּרָה → עֽוּרָה · 44:25 לָמָּה → לָֽמָּה · 45:2 אָנִי → אָֽנִי · 45:5 אֱֽמֶת → אֱמֶת · 45:12 וְהִשְׁתַּחֲוִי → וְהִשְׁתַּֽחֲוִי · 46:3 נִירָא → נִֽירָא · 47:7 זַמֵּרוּ → זַמֵּֽרוּ · 48:1 קֹרַח → קֹֽרַח · 49:7 יִתְהַלָּלוּ → יִתְהַלָּֽלוּ · 49:10 הַשָּׁחַת → הַשָּֽׁחַת · 49:20 נֵצַח → נֵֽצַח · 51:2 שָׁבַע → שָֽׁבַע · 51:8 אֱֽמֶת → אֱמֶת · 51:10 תָּגֵלְֿנָה → תָּגֵֽלְֿנָה · 52:8 יִשְׂחָקוּ → יִשְׂחָֽקוּ · 52:10 בְחֶסֶד → בְחֶֽסֶד · 53:2 עֹשֵׂה → עֹֽשֵׂה · 53:4 עֹשֵׂה → עֹֽשֵׂה · 53:5 פֹּעֲלֵי → פֹּֽעֲלֵי · 53:5 קָרָאוּ → קָרָֽאוּ · 53:6 פָּחֲדוּ → פָּֽחֲדוּ · 53:6 פַחַד → פַֽחַד · 53:6 הָיָה → הָֽיָה · 54:8 אוֹדֶה → אֽוֹדֶה · 55:7 וְאֶשְׁכֹּנָה → וְאֶשְׁכֹּֽנָה · 55:9 מִסָּעַר → מִסָּֽעַר · 55:12 מֵרְחֹבָהּ → מֵרְֿחֹבָהּ · 55:12 הַֽוּוֹת → הַוּוֹת · 56:7 קִֽוּוּ → קִוּוּ · 57:6 רוּמָה → רֽוּמָה · 57:8 וַאֲזַמֵּרָה → וַאֲזַמֵּֽרָה · 57:9 עוּרָה → עֽוּרָה · 57:9 שָּׁחַר → שָּֽׁחַר · 57:12 רוּמָה → רֽוּמָה · 59:5 עוּרָה → עֽוּרָה · 59:7 וִיסוֹבְֿבוּ → וִיסֽוֹבְֿבוּ · 59:13 יְסַפֵּרוּ → יְסַפֵּֽרוּ · 59:15 וְיָשֻׁבוּ → וְיָשֻֽׁבוּ · 59:15 וִיסוֹבְֿבוּ → וִיסֽוֹבְֿבוּ · 60:4 מָטָה → מָֽטָה · 60:8 אֶעְלֹזָה → אֶעְלֹֽזָה · 60:13 הָבָה → הָֽבָה · 62:6 דּוֹמִּי → דּֽוֹמִּי · 62:12 שְׁתַּיִם → שְׁתַּֽיִם · 64:5 יִירָאוּ → יִירָֽאוּ · 64:6 לָּמוֹ → לָּֽמוֹ · 64:10 וַיַּגִּידוּ → וַיַּגִּֽידוּ · 65:9 מוֹצָאֵי → מוֹצָֽאֵי · 65:9 וַיִּֽירְֿאוּ → וַיִּירְֿאוּ · 65:10 וַתְּֿשֹׁקְֿקֶהָ → וַתְּֿשֹׁקְֿקֶֽהָ · 65:10 תְּכִינֶהָ → תְּכִינֶֽהָ · 65:13 תַּחְגֹּרְֿנָה → תַּחְגֹּֽרְֿנָה · 66:12 בָּאנוּ → בָּֽאנוּ · 66:20 מֵאִֽתִּי → מֵאִתִּי · 70:2 חוּשָׁה → חֽוּשָׁה · 70:4 הֶֽאָח → הֶאָח · 70:6 חוּשָׁה → חֽוּשָׁה · 71:1 אֵבוֹשָׁה → אֵבֽוֹשָׁה · 71:7 מַחֲסִי → מַֽחֲסִי · 72:9 יְלַחֵכוּ → יְלַחֵֽכוּ · 72:10 יַקְרִיבוּ → יַקְרִֽיבוּ · 73:5 יְנֻגָּעוּ → יְנֻגָּֽעוּ · 73:6 לָמוֹ → לָֽמוֹ · 73:8 יְדַבֵּרוּ → יְדַבֵּֽרוּ · 73:10 לָמוֹ → לָֽמוֹ · 75:11 תְּרוֹמַמְנָה → תְּרוֹמַֽמְנָה · 78:7 יִנְצֹרוּ → יִנְצֹֽרוּ · 78:12 צֹעַן → צֹֽעַן · 78:16 וַיּוֹרֶד → וַיּֽוֹרֶד · 78:24 לָמוֹ → לָֽמוֹ · 78:25 לָשֹׂבַע → לָשֹֽׂבַע · 78:30 זָרוּ → זָֽרוּ · 78:32 חָטְֿאוּ → חָֽטְֿאוּ · 78:43 צֹעַן → צֹֽעַן · 78:56 שָׁמָרוּ → שָׁמָֽרוּ · 78:63 אָכְֿלָה → אָֽכְֿלָה · 78:63 הוּלָּלוּ → הוּלָּֽלוּ · 78:64 תִבְכֶּינָה → תִבְכֶּֽינָה · 78:65 מִיָּיִן → מִיָּֽיִן · 78:66 לָמוֹ → לָֽמוֹ · 79:6 קָרָאוּ → קָרָֽאוּ · 80:4 וְנִוָּשֵׁעָה → וְנִוָּשֵֽׁעָה · 80:7 לָמוֹ → לָֽמוֹ · 80:8 וְנִוָּשֵׁעָה → וְנִוָּשֵֽׁעָה · 80:9 וַתִּטָּעֶהָ → וַתִּטָּעֶֽהָ · 80:13 לָמָּה → לָֽמָּה · 80:14 מִיָּעַר → מִיָּֽעַר · 80:17 יֹאבֵדוּ → יֹאבֵֽדוּ · 80:20 וְנִוָּשֵׁעָה → וְנִוָּשֵֽׁעָה · 81:6 עֵֽדוּת → עֵדוּת · 81:7 תַּעֲבֹרְֿנָה → תַּעֲבֹֽרְֿנָה · 81:14 יְהַלֵּכוּ → יְהַלֵּֽכוּ · 81:16 יְכַחֲשׁוּ → יְכַֽחֲשׁוּ · 82:3 הַצְדִּיקוּ → הַצְדִּֽיקוּ · 82:4 הַצִּילוּ → הַצִּֽילוּ · 82:5 מוֹסְֿדֵי → מֽוֹסְֿדֵי · 82:7 תִּפֹּלוּ → תִּפֹּֽלוּ · 86:1 אָנִי → אָֽנִי · 86:15 וֶאֱֽמֶת → וֶאֱמֶת · 88:5 יוֹרְֿדֵי → יֽוֹרְֿדֵי · 88:16 אָפוּנָה → אָפֽוּנָה · 88:17 צִמְּֿתוּתֻנִי → צִמְּֿתוּתֻֽנִי · 89:13 יְרַנֵּנוּ → יְרַנֵּֽנוּ · 89:20 דִּבַּרְתָּ → דִּבַּֽרְתָּ · 89:20 בְחָֽזוֹן → בְחָזוֹן · 89:28 אָנִי → אָֽנִי · 89:32 יִשְׁמֹרוּ → יִשְׁמֹֽרוּ · 90:3 שׁוּבוּ → שֽׁוּבוּ · 90:7 נִבְהָלְנוּ → נִבְהָֽלְנוּ · 90:10 וַנָּעֻפָה → וַנָּעֻֽפָה · 92:8 וַיָּצִיצוּ → וַיָּצִֽיצוּ · 92:14 יַפְרִיחוּ → יַפְרִֽיחוּ · 94:3 יַעֲלֹזוּ → יַעֲלֹֽזוּ · 94:5 יְעַֽנּוּ → יְעַנּוּ · 94:6 יְרַצֵּחוּ → יְרַצֵּֽחוּ · 94:8 תַּשְׂכִּילוּ → תַּשְׂכִּֽילוּ · 94:10 דָּעַת → דָּֽעַת · 94:13 שָׁחַת → שָֽׁחַת · 94:17 שָׁכְנָה → שָׁכְֿנָה · 94:20 הַֽוּוֹת → הַוּוֹת · 94:21 יַרְשִׁיעוּ → יַרְשִֽׁיעוּ · 95:6 בֹּאוּ → בֹּֽאוּ · 95:7 תִשְׁמָעוּ → תִשְׁמָֽעוּ · 95:9 נִסּוּנִי → נִסּֽוּנִי · 96:12 יָעַר → יָֽעַר · 98:1 הוֹשִׁיעָה → הוֹשִֽׁיעָה · 98:4 וְזַמֵּרוּ → וְזַמֵּֽרוּ · 98:8 יְרַנֵּנוּ → יְרַנֵּֽנוּ · 99:7 לָמוֹ → לָֽמוֹ · 100:4 הוֹדוּ → הֽוֹדוּ · 101:1 אֲזַמֵּרָה → אֲזַמֵּֽרָה · 101:2 בֵּֽיתִי → בֵּיתִי · 101:7 בֵּֽיתִי → בֵּיתִי · 102:27 יֹאבֵדוּ → יֹאבֵֽדוּ · 102:27 וְיַחֲלֹפוּ → וְיַחֲלֹֽפוּ · 105:2 שִׁירוּ → שִֽׁירוּ · 105:14 וַיּוֹכַח → וַיּֽוֹכַח · 105:19 צְרָפָתְהוּ → צְרָפָֽתְהוּ · 105:44 יִירָשׁוּ → יִירָֽשׁוּ · 106:6 הִרְשָׁעְנוּ → הִרְשָֽׁעְנוּ · 106:14 וַיִּתְאַֽוּוּ → וַיִּתְאַוּוּ · 106:29 וַיַּכְעִיסוּ → וַיַּכְעִֽיסוּ · 106:32 וַיַּקְצִיפוּ → וַיַּקְצִֽיפוּ · 106:40 וַיִּחַר → וַיִּֽחַר · 106:43 וְהֵמָּה → וְהֵֽמָּה · 107:4 מָצָאוּ → מָצָֽאוּ · 107:11 נָאָצוּ → נָאָֽצוּ · 107:36 וַיּוֹשֶׁב → וַיּֽוֹשֶׁב · 107:42 פִּיהָ → פִּֽיהָ · 108:3 שָּׁחַר → שָּֽׁחַר · 108:6 רוּמָה → רֽוּמָה · 108:13 הָבָה → הָֽבָה · 109:7 בְּהִשָּֽׁפְֿטוֹ → בְּהִשָּׁפְֿטוֹ · 109:19 וּלְמֵזַח → וּלְמֵֽזַח · 109:19 יַחְגְּֿרֶהָ → יַחְגְּֿרֶֽהָ · 109:21 אִֽתִּי → אִתִּי · 115:2 לָמָּה → לָֽמָּה · 115:8 בָּֽהֶם → בָּהֶם · 116:7 עָלָיְכִי → עָלָֽיְכִי · 116:15 הַמָּוְֽֿתָה → הַמָּֽוְֿתָה · 118:3 יֹאמְֿרוּ → יֹֽאמְֿרוּ · 118:4 יֹאמְֿרוּ → יֹֽאמְֿרוּ · 118:13 עֲזָרָנִי → עֲזָרָֽנִי · 118:18 נְתָנָנִי → נְתָנָֽנִי · 118:19 אָבֹא → אָֽבֹא · 118:23 הָיְֽֿתָה → הָֽיְֿתָה · 119:1 תְמִימֵי → תְמִֽימֵי · 119:3 הָלָכוּ → הָלָֽכוּ · 119:36 בָּצַע → בָּֽצַע · 119:37 מֵרְאוֹת → מֵרְֿאוֹת · 119:50 חִיָּתְנִי → חִיָּֽתְנִי · 119:52 וָאֶתְנֶֽחָם → וָאֶתְנֶחָם · 119:53 מֵרְשָׁעִים → מֵרְֿשָׁעִים · 119:54 הָיוּ → הָֽיוּ · 119:56 הָיְֿתָה → הָֽיְֿתָה · 119:63 אָנִי → אָֽנִי · 119:73 עָשׂוּנִי → עָשֽׂוּנִי · 119:85 כָּרוּ → כָּֽרוּ · 119:95 קִֽוּוּ → קִוּוּ · 119:115 סוּרוּ → סֽוּרוּ · 119:128 פִּקּוּדֵי → פִּקּֽוּדֵי · 119:142 אֱֽמֶת → אֱמֶת · 119:145 אֶצֹּרָה → אֶצֹּֽרָה · 119:150 רָחָקוּ → רָחָֽקוּ · 119:151 אֱֽמֶת → אֱמֶת · 119:155 מֵרְשָׁעִים → מֵרְֿשָׁעִים · 119:155 דָרָשׁוּ → דָרָֽשׁוּ · 119:158 וָאֶתְקוֹטָטָה → וָאֶתְקוֹטָֽטָה · 119:158 שָׁמָרוּ → שָׁמָֽרוּ · 122:6 אֹהֲבָיִךְ → אֹהֲבָֽיִךְ · 122:7 בְּאַרְמְֿנוֹתָיִךְ → בְּאַרְמְֿנוֹתָֽיִךְ · 123:4 שָׂבְֿעָה → שָֽׂבְֿעָה · 124:4 נַחְלָה → נַֽחְלָה · 124:7 נִמְלָטְנוּ → נִמְלָֽטְנוּ · 129:2 יָכְֽֿלוּ → יָֽכְֿלוּ · 129:5 יֵבֹשׁוּ → יֵבֹֽשׁוּ · 132:6 יָעַר → יָֽעַר · 132:9 יְרַנֵּנוּ → יְרַנֵּֽנוּ · 132:11 אֱֽמֶת → אֱמֶת · 132:12 בְּרִֽיתִי → בְּרִיתִי · 132:14 אִוִּתִיהָ → אִוִּתִֽיהָ · 132:16 יְרַנֵּנוּ → יְרַנֵּֽנוּ · 135:7 מוֹצֵא → מֽוֹצֵא · 135:11 כְּנָעַן → כְּנָֽעַן · 135:14 יִתְנֶֽחָם → יִתְנֶחָם · 135:18 בָּֽהֶם → בָּהֶם · 140:6 שָׁתוּ → שָֽׁתוּ · 141:1 חוּשָׁה → חֽוּשָׁה · 141:4 פֹּעֲלֵי → פֹּֽעֲלֵי · 141:5 יֶהֶלְמֵנִי → יֶהֶלְמֵֽנִי · 143:12 וְהַאֲבַֽדְתָּ → וְהַאֲבַדְתָּ · 145:4 יַגִּידוּ → יַגִּֽידוּ · 145:7 יְרַנֵּנוּ → יְרַנֵּֽנוּ · 145:11 יְדַבֵּרוּ → יְדַבֵּֽרוּ · 145:15 עֵינֵי → עֵֽינֵי · 145:18 בֶאֱֽמֶת → בֶאֱמֶת · 148:3 כּוֹכְֿבֵי → כּֽוֹכְֿבֵי
+
+### Fonética cambiada (338 palabras no FINAL)
+21:12 yujalú → yujalu · 21:14 Rumá → Ruma · 22:5 vatefaletemó → vatefaletemo · 22:6 voshú → voshu · 22:16 ulshoni → ulshoní · 22:20 eyaluti → eyalutí · 22:20 jushá → jusha · 22:24 vegurú → veguru · 32:5 Jatati → Jatatí · 32:5 odi'aja → odi'ajá · 32:5 va'avoni → va'avoní · 32:5 jatati → jatatí · 32:6 yagui'ú → yagui'u · 32:8 'eni → 'ení · 32:11 veguilú → veguilu · 33:1 nava → navá · 33:3 Shirú → Shiru · 33:18 lamyajalim → lameyajalim · 33:20 jiketa → jiketá · 34:3 veyismajú → veyismaju · 34:6 yejparú → yejparu · 34:9 Ta'amu → Ta'amú · 34:21 nishbará → nishbara · 35:2 vekumá → vekuma · 35:3 aní → ani · 35:7 tamenú → támenu · 35:10 ve'ani → ve'aní · 35:13 levushí → levushi · 35:14 kaável → kaavel · 35:21 héaj → heaj · 35:21 héaj → heaj · 35:25 héaj → heaj · 35:28 Ulshoni → Ulshoní · 37:11 vehit'anegu → vehit'anegú · 37:15 tishavarná → tishavarna · 37:19 yevoshú → yevoshu · 37:19 yisba'ú → yisba'u · 37:20 kalú → kalu · 37:22 yikaretú → yikaretu · 38:4 jatati → jatatí · 38:6 ivalti → ivaltí · 38:10 nistará → nistara · 38:11 iti → ití · 38:12 'amadú → 'amadu · 38:19 'avoni → 'avoní · 38:19 mejatati → mejatatí · 38:23 Jushá → Jusha · 39:2 vilshoni → vilshoní · 39:4 bilshoni → bilshoní · 39:5 aní → ani · 39:8 tojalti → tojaltí · 40:14 jushá → jusha · 40:16 héaj → heaj · 40:16 héaj → heaj · 42:1 Koraj → Kóraj · 42:4 Hayetá → Háyeta · 42:8 'avarú → 'avaru · 42:10 lamá → lama · 43:2 lamá → lama · 44:4 uzro'aja → uzro'ajá · 44:7 vekashti → vekashtí · 44:11 lamó → lamo · 44:24 'Urá → 'Ura · 44:25 Lamá → Lama · 45:2 aní → ani · 45:5 émet → emet · 45:7 Kisaja → Kisajá · 45:8 meshajaja → meshajajá · 45:12 vehishtajaví → vehishtájavi · 46:3 nirá → nira · 46:4 Yehemu → Yehemú · 46:7 Hamu → Hamú · 47:7 zamerú → zameru · 48:1 Koraj → Kóraj · 48:6 nivhalu → nivhalú · 49:5 ozni → ozní · 49:7 yithalalú → yithalalu · 49:10 hashajat → hashájat · 49:13 nidmu → nidmú · 49:20 netsaj → nétsaj · 49:21 nidmu → nidmú · 51:2 shavá' → shava' · 51:4 me'avoni → me'avoní · 51:4 umejatati → umejatatí · 51:5 vejatati → vejatatí · 51:8 émet → emet · 51:10 taguelená → taguélena · 51:21 mizbajaja → mizbajajá · 52:7 veyisajaja → veyisajajá · 52:8 yisjakú → yisjaku · 53:2 'osé → 'ose · 53:4 'osé → 'ose · 53:5 po'alé → pó'ale · 53:5 karaú → karau · 53:6 pajadú → pájadu · 53:6 hayá → haya · 54:8 odé → ode · 54:9 'eni → 'ení · 55:7 veeshkoná → veeshkona · 55:9 misa'ar → misá'ar · 56:7 kivu → kivú · 57:6 Rumá → Ruma · 57:8 vaazamerá → vaazamera · 57:9 'Urá → 'Ura · 57:9 shajar → shájar · 57:12 Rumá → Ruma · 58:4 ta'u → ta'ú · 59:4 jatati → jatatí · 59:5 'urá → 'ura · 59:5 likrati → likratí · 59:7 yehemu → yehemú · 59:7 visovevú → visóvevu · 59:13 yesaperú → yesaperu · 59:15 Veyashuvú → Veyashuvu · 59:15 yehemu → yehemú · 59:15 visovevú → visóvevu · 60:4 matá → mata · 60:8 e'lozá → e'loza · 60:13 Havá → Hava · 61:8 veémet → veemet · 62:5 ya'atsu → ya'atsú · 62:6 domí → domi · 64:5 yiraú → yirau · 64:6 lamó → lamo · 64:10 vayaguidú → vayaguidu · 65:9 motsaé → motsae · 65:10 vateshokekehá → vateshokekeha · 65:10 tejinehá → tejineha · 65:13 tajgorená → tajgórena · 66:12 banú → banu · 66:20 meíti → meití · 70:2 jushá → jusha · 70:4 héaj → heaj · 70:4 héaj → heaj · 70:6 jushá → jusha · 71:1 evoshá → evosha · 71:7 majasí → májasi · 71:14 vehosafti → vehosaftí · 71:18 zero'aja → zero'ajá · 72:9 yelajejú → yelajeju · 72:10 yakrivú → yakrivu · 72:12 ve'ani → ve'aní · 73:5 yenuga'ú → yenuga'u · 73:6 lamó → lamo · 73:8 yedaberú → yedaberu · 73:10 lamó → lamo · 73:12 hisgu → hisgú · 73:14 vetojajti → vetojajtí · 73:28 shati → shatí · 74:18 niatsu → niatsú · 75:11 teromamná → teromamna · 78:7 yintsorú → yintsoru · 78:12 Tso'án → Tso'an · 78:16 vayored → vayóred · 78:24 lamó → lamo · 78:25 lasová' → lasova' · 78:30 zarú → zaru · 78:32 jateú → játeu · 78:37 neemnu → neemnú · 78:43 Tso'án → Tso'an · 78:45 báhem → bahem · 78:56 shamarú → shamaru · 78:57 nehpeju → nehpejú · 78:63 ajelá → ájela · 78:63 hulalú → hulalu · 78:64 tivkená → tivkena · 78:66 lamó → lamo · 78:69 Vayivén → Vayiven · 79:6 karaú → karau · 79:11 zero'aja → zero'ajá · 79:11 temuta → temutá · 80:4 venivashe'á → venivashe'a · 80:7 lamó → lamo · 80:8 venivashe'á → venivashe'a · 80:9 vatita'ehá → vatita'eha · 80:13 Lamá → Lama · 80:14 miya'ar → miyá'ar · 80:17 yovedú → yovedu · 80:20 venivashe'á → venivashe'a · 81:3 utnu → utnú · 81:6 'Édut → 'Edut · 81:7 ta'avorená → ta'avórena · 81:14 yehalejú → yehaleju · 81:16 yejajashú → yejájashu · 82:3 hatsdikú → hatsdiku · 82:4 hatsilú → hatsilu · 82:5 mosedé → mósede · 82:7 tipolú → tipolu · 86:1 aní → ani · 86:15 veémet → veemet · 88:5 yoredé → yórede · 88:10 'Eni → 'Ení · 89:5 Kisaja → Kisajá · 89:6 pilaja → pilajá · 89:13 yeranenú → yeranenu · 89:15 veémet → veemet · 89:20 vejazon → vejazón · 89:24 Vejatoti → Vejatotí · 89:26 Vesamti → Vesamtí · 89:28 aní → ani · 89:29 uvriti → uvrití · 89:30 Vesamti → Vesamtí · 89:32 yishmorú → yishmoru · 89:33 Ufakadti → Ufakadtí · 89:35 beriti → berití · 89:41 mejita → mejitá · 90:3 shuvú → shuvu · 90:9 panu → panú · 90:10 vana'ufá → vana'ufa · 92:8 vayatsitsú → vayatsitsu · 92:11 karni → karní · 92:11 baloti → balotí · 92:12 'eni → 'ení · 92:14 yafrijú → yafriju · 93:2 Kisaja → Kisajá · 93:5 neemnu → neemnú · 94:3 ya'alozú → ya'alozu · 94:5 ye'anu → ye'anú · 94:6 yeratsejú → yeratseju · 94:8 taskilú → taskilu · 94:10 da'at → dá'at · 94:13 shajat → shájat · 94:17 shajná → shajená · 94:21 yarshi'ú → yarshi'u · 95:6 Boú → Bou · 95:7 tishma'ú → tishma'u · 96:9 Hishtajavu → Hishtajavú · 96:12 ya'ar → yá'ar · 97:2 va'aráfel → va'arafel · 97:7 hishtajavu → hishtajavú · 98:4 vezamerú → vezameru · 98:8 yeranenú → yeranenu · 99:5 vehishtajavu → vehishtajavú · 99:7 lamó → lamo · 99:9 vehishtajavu → vehishtajavú · 100:4 hodú → hodu · 101:1 azamerá → azamera · 101:2 beti → betí · 101:5 Meloshni → Meloshní · 101:7 beti → betí · 102:1 le'ani → le'aní · 102:21 temuta → temutá · 102:27 yovedú → yovedu · 102:27 veyajalofú → veyajalofu · 105:2 Shirú → Shiru · 105:14 vayojaj → vayójaj · 105:44 yirashú → yirashu · 106:11 méhem → mehem · 106:14 Vayitavu → Vayitavú · 106:25 Vayeragnu → Vayeragnú · 106:29 Vayaj'isú → Vayaj'isu · 106:32 Vayaktsifú → Vayaktsifu · 106:40 Vayijar → Vayíjar · 106:43 vehemá → vehema · 107:4 Ta'u → Ta'ú · 107:4 matsaú → matsau · 107:5 báhem → bahem · 107:11 naatsú → naatsu · 107:17 yit'anu → yit'anú · 107:36 Vayoshev → Vayóshev · 107:42 pihá → piha · 108:3 shajar → shájar · 108:6 Rumá → Ruma · 108:13 Havá → Hava · 109:7 Behisháfeto → Behishafetó · 109:19 ulmezaj → ulmézaj · 109:19 yajguerehá → yajguereha · 109:21 iti → ití · 111:7 émet → emet · 111:8 beémet → beemet · 115:2 Lamá → Lama · 115:8 báhem → bahem · 116:4 ana → aná · 116:7 'alaijí → 'alaiji · 116:8 'eni → 'ení · 116:16 Ana → Aná · 117:2 veémet → veemet · 118:3 Yomerú → Yómeru · 118:4 Yomerú → Yómeru · 118:19 avó → avo · 118:25 hoshi'a → hoshi'á · 118:25 hatslija → hatslijá · 119:1 temimé → temime · 119:3 halajú → halaju · 119:23 yashevu → yashevú · 119:36 batsá' → batsa' · 119:43 émet → emet · 119:52 vaetnéjam → vaetnejam · 119:54 hayú → hayu · 119:56 hayetá → háyeta · 119:63 aní → ani · 119:85 Karú → Karu · 119:95 kivu → kivú · 119:115 Surú → Suru · 119:128 pikudé → pikude · 119:142 émet → emet · 119:145 etsorá → etsora · 119:150 rajakú → rajaku · 119:151 émet → emet · 119:155 darashú → darashu · 119:158 vaetkotatá → vaetkotata · 119:158 shamarú → shamaru · 119:160 émet → emet · 119:161 pájad → pajad · 122:5 yashevu → yashevú · 122:6 ohavayij → ohaváyij · 122:7 bearmenotayij → bearmenotáyij · 123:4 save'á → sáve'a · 124:4 najlá → najla · 129:5 Yevoshú → Yevoshu · 131:1 ramu → ramú · 132:3 beti → betí · 132:6 ya'ar → yá'ar · 132:9 yeranenú → yeranenu · 132:11 émet → emet · 132:12 beriti → berití · 132:12 ve'edoti → ve'edotí · 132:14 ivitihá → ivitiha · 132:16 yeranenú → yeranenu · 134:2 yedéjem → yedejem · 135:7 motsé → motse · 135:11 Kena'án → Kena'an · 135:14 yitnéjam → yitnejam · 135:18 báhem → bahem · 140:6 shatú → shatu · 141:1 jushá → jusha · 141:3 Shita → Shitá · 141:4 po'alé → pó'ale · 143:10 rujaja → rujajá · 143:12 vehaavadta → vehaavadtá · 145:4 yaguidú → yaguidu · 145:7 yeranenú → yeranenu · 145:11 yedaberú → yedaberu · 145:15 'Ené → 'Ene · 145:18 veémet → veemet · 146:6 émet → emet · 148:3 kojevé → kójeve · 149:9 báhem → bahem
+
+FINAL, solo «émet» → «emet»: 15:2, 25:10, 31:6, 69:14, 85:11, 85:12. Fuera de Tehilim, 15 veces: Hadlakat Nerot (Ashkenazí y Sfard), Perek Shirá y Kriat Shemá al Hamitá (los tres nusaj).
+
+## Otros textos: palabras que cambiarían al regenerar (sin tocar)
+55 formas, contra el motor del 28/12.
+
+| Hebreo | Antes | Ahora | Dónde |
+| --- | --- | --- | --- |
+| אֱלֹהָיִךְ | Elohayij | Eloháyij | Kriat Shemá al Hamitá · Ashkenazí |
+| אֲלֵהֶם | aléhem | alehem | Kriat Shemá al Hamitá · Jabad; Kriat Shemá de bolsillo · Jabad; Kriat Shemá al Hamitá · Sefaradí; Kriat Shemá al Hamitá · Ashkenazí; Kriat Shemá de bolsillo · Sefaradí; Kriat Shemá de bolsillo · Ashkenazí |
+| בַּכֵּסֶה | bakesé | bakese | Kidush del día · Shabat y fiestas · Sfard; Kidush del día · Shabat y fiestas · Jabad + Sefaradí; Kidush del día · Shabat y fiestas · Ashkenazí + Sefaradí |
+| בָּהֶם | báhem | bahem | Kriat Shemá al Hamitá · Jabad; Kriat Shemá al Hamitá · Ashkenazí |
+| בָּכֶם | bájem | bajem | Kriat Shemá al Hamitá · Jabad; Kriat Shemá de bolsillo · Jabad; Kriat Shemá al Hamitá · Sefaradí; Kriat Shemá al Hamitá · Ashkenazí; Kriat Shemá de bolsillo · Sefaradí; Kriat Shemá de bolsillo · Ashkenazí |
+| בֹּאוּ | boú | bou | Perek Shirá · General |
+| בֹּגְֿדֵי | boguedé | bóguede | Perek Shirá · General |
+| דָּעַת | da'at | dá'at | Perek Shirá · General |
+| הֵיטִיבָה | hetivá | hetiva | Perek Shirá · General |
+| הֵפֵרוּ | heferú | heferu | Perek Shirá · General |
+| הַשְּׁכִינָה | hashejina | hashejiná | Igueret HaRamban · General |
+| הָקִיצָה | hakitsá | hakitsa | Perek Shirá · General |
+| הָרִיעוּ | hari'ú | hari'u | Perek Shirá · General |
+| הוֹדִיעוּ | hodi'ú | hodi'u | Perek Shirá · General |
+| וְחַטָּאתִי | vejatati | vejatatí | Kriat Shemá al Hamitá · Jabad |
+| וְיֹשְֿׁבֵי | veyoshevé | veyósheve | Perek Shirá · General |
+| וְנִכְרָעָה | venijra'á | venijra'a | Perek Shirá · General |
+| וְנִקְרָאֲךָ | venikraaja | venikraajá | Perek Shirá · General |
+| וְעֹשֶׂה | Ve'osé | Ve'ose | Birkat Hamazón · Sefaradí |
+| וְעֹשֶׂה | ve'osé | ve'ose | Birkat Hamazón · Jabad; Birkat Hamazón · Sfard |
+| וִיהַלְֿלוּהָ | vihaleluhá | vihaleluha | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
+| וִינַשְּֿׂאֲךָ | vinaseaja | vinaseajá | Igueret HaRamban · General |
+| וַיְאַשְּֿׁרוּהָ | vaiasheruhá | vaiasheruha | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
+| וַיָּנַח | vayanaj | vayánaj | Kidush del día · Shabat y fiestas · Sfard; Kidush del día · Shabat y fiestas · Jabad + Sefaradí; Kidush del día · Shabat y fiestas · Ashkenazí + Sefaradí |
+| וַתָּקׇם | Vatakom | Vatákom | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
+| וּמֵחַטָּאתִי | umejatati | umejatatí | Kriat Shemá al Hamitá · Jabad |
+| חָזוּ | jazú | jazu | Perek Shirá · General |
+| חָטָאנוּ | jatanú | jatanu | Kriat Shemá al Hamitá · Jabad |
+| חוֹסֵי | josé | jose | Kriat Shemá al Hamitá · Ashkenazí |
+| יְהַלֵּכוּ | yehalejú | yehaleju | Perek Shirá · General |
+| יְרַנֵּנוּ | yeranenú | yeranenu | Perek Shirá · General |
+| יְשַׁוֵּעוּ | yeshave'ú | yeshave'u | Perek Shirá · General |
+| יִקְרָאֲךָ | yikraaja | yikraajá | Igueret HaRamban · General |
+| יַבִּיטוּ | yabitú | yabitu | Igueret HaRamban · General |
+| כְּשַׂמֵּחֲךָ | kesamejaja | kesamejajá | Sheva Berajot · Jabad; Sheva Berajot · Sfard; Sheva Berajot · Sefaradí; Sheva Berajot · Ashkenazí; Sheva Berajot · Ashkenazí + Sefaradí |
+| לְעָנִי | le'ani | le'aní | Perek Shirá · General |
+| לֶעָנִי | le'ani | le'aní | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
+| לַכְּֿנַעֲנִי | lakena'ani | lakena'aní | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
+| מְלֶאכֶת | melejet | meléjet | Hadlakat Nerot · Sfard; Hadlakat Nerot · Ashkenazí |
+| מִזְבַּחֲךָ | mizbajaja | mizbajajá | Kriat Shemá al Hamitá · Jabad |
+| מָצְֿאָה | matseá | mátsea | Perek Shirá · General |
+| מוֹצֵא | motsé | motse | Perek Shirá · General |
+| נַחֲמוּ | najamu | najamú | Perek Shirá · General |
+| נָאוָה | nava | navá | Perek Shirá · General |
+| פִּיהָ | Pihá | Piha | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
+| קֹרַח | Koraj | Kóraj | Birkat Hamazón · Jabad |
+| רָבּוּ | rabú | rabu | Kriat Shemá al Hamitá · Ashkenazí |
+| שִׁירוּ | shirú | shiru | Perek Shirá · General |
+| שִׂיחוּ | sijú | siju | Perek Shirá · General |
+| שֶׁתִּקְרָאֶנָּה | shetikraená | shetikraena | Igueret HaRamban · General |
+| שָׁבַע | shavá' | shava' | Kriat Shemá al Hamitá · Jabad |
+| שָׁמַע | shamá' | shama' | Perek Shirá · General |
+| שֹׂנַאֲךָ | sonaaja | sonaajá | Perek Shirá · General |
+| תֶּחֱטָאוּ | tejetaú | tejetau | Kriat Shemá al Hamitá · Ashkenazí |
+| תָּגֵלְֿנָה | taguelená | taguélena | Kriat Shemá al Hamitá · Jabad |

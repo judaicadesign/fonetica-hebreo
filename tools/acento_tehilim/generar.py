@@ -38,7 +38,9 @@ def stress(w,last):
     acc=[i for i,(b,m) in enumerate(c) if any('\u0591'<=ch<='\u05ae' and ch not in SKIP for ch in m)]
     if not acc: return None
     if any(0<i-acc[-1]<=2 for i in met): return None   # doble marca (שָׁ֣כַֽח): no decide
-    return place(c,acc[-1])
+    k=place(c,acc[-1])
+    if any('\u05ad' in m for b,m in c) and k!=nuc(c)[-1]: return None   # dejí + otro signo antes del final (מֵ֭אֹ֣יְבַי 119:98): no es la tónica segura
+    return k
 def retracts(c,k):
     """El meteg de una palabra unida por maqaf es acento (עֹֽשֵׂה־, נָֽפְלוּ־) solo si es la penúltima, con vocal larga o ante jataf,
     y la última sílaba es abierta. Si no (הֵֽיכַל־, אַֽשְׁרֵי־, תִּֽדְרוֹשׁ־) es un meteg musical que ArtScroll no imprime."""
@@ -107,6 +109,7 @@ def table(root):
                 if own and retracts(c,own[-1]): s=own[-1]
             if s is None: s=nat(w)
             n=nuc(c)
+            if s is not None and n and s not in n[-2:]: s=None   # el acento hebreo solo cae en las dos últimas sílabas (יֹבִלֵנִי 108:11)
             # ־ִים, ־וֹת, ־וּת, ־וֹן: siempre agudas; ArtScroll no marca el acento que retrocede (הָאֹמְרִים 137:7)
             if s is not None and n and n[-1]+2<len(c) and c[n[-1]+1][0] in 'וי' and not set(c[-1][1])&(FULL|{'\u05b0'}): s=n[-1]
             code='-' if s is None or bare(w).endswith(('ירושלם','ירושלים')) else '0' if not [x for x in nuc(c) if x>s] else '0123456789ABCDEFGH'[s+1]

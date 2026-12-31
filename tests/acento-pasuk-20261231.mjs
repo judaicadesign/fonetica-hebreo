@@ -30,7 +30,7 @@ assert.equal(E.phonetize('מַלְכֵי אֶרֶץ'),'Maljé érets');assert.eq
 // 6. leyes de acento fuera de Tehilim (medidas con el Tanaj) y sus contraejemplos
 for(const [w,f] of [['מִמֶּנִּי','Mimeni'],['הֵנָּה','Hena'],['לָמָּה','Lama'],['אָנִי','Ani'],['מְלֶאכֶת','Meléjet'],['הַבַּיִת','Habáyit'],['וַיָּבֹאוּ','Vayavou'],['הֵבִיאוּ','Heviu'],['עָלַיִךְ',"'Aláyij"],['מִגְרָשֶׁהָ','Migrasheha'],
   ['אֲלֵהֶם','Alehem'],['עִמָּכֶם',"'Imajem"],['בְּרִיתִי','Berití'],['בִּתִּי','Bití'],['הַשֵּׁנִי','Hashení'],['נִבְהֲלוּ','Nivhalú'],['רוּחֲךָ','Rujajá'],['עֵינִי',"'Ení"],
-  /* no cambian */ ['הוֹדוּ','Hodú'],['בָּתִּים','Batim'],['עָשׂוּ',"'Asú"],['כָּתַבְתִּי','Katavti'],['שִׁירוּ','Shirú'],['אֱמֶת','Émet'],['וְרָעֵבוּ',"Vera'evú"],['בִּדְחִילוּ','Bidjilú']]){
+  /* no cambian */ ['הוֹדוּ','Hodú'],['בָּתִּים','Batim'],['עָשׂוּ',"'Asú"],['כָּתַבְתִּי','Katavti'],['שִׁירוּ','Shirú'],['אֱמֶת','Emet'],['וְרָעֵבוּ',"Vera'evú"],['בִּדְחִילוּ','Bidjilú']]){
   assert.equal(E.phonetize(w),f,w);n++;}
 for(const w of ['הַבַּֽיִת','יַֽיִן'])assert.equal(nfc(E.applyVisualMarks(sin(w),{meteg:true})),nfc(w));
 // 7. nunca meteg sobre un jataf
@@ -41,8 +41,15 @@ for(const [w,f,h] of [['רוּחַ','Rúaj','רֽוּחַ'],['הָרוּחַ','H
   /* agudas: sin meteg */ ['הַמְּדִינָה','Hamediná','הַמְּדִינָה'],['בֶּחָג','Bejag','בֶּחָג'],['הַפְּלִשְׁתִּי','Hapelishtí','הַפְּלִשְׁתִּי'],['חַטָּאתִי','Jatatí','חַטָּאתִי'],['וּבׇשְׁתִּי','Uvoshtí','וּבׇשְׁתִּי'],['צוּרִי','Tsurí','צוּרִי']]){
   assert.equal(E.phonetize(w),f,w);assert.equal(nfc(E.applyVisualMarks(w,{meteg:true})),nfc(h),w);n+=2;}
 /* decisiones anteriores del titular: no las pisa ninguna ley nueva */
-for(const [w,f] of [['תִּהְיֶינָה','Tihyená'],['הַקֹּרַח','HaKoraj'],['אֱמֶת','Émet'],['וְרָעֵבוּ',"Vera'evú"],['וְרָעֵֽבוּ',"Vera'evu"]]){assert.equal(E.phonetize(w),f,w);n++;}
+for(const [w,f] of [['תִּהְיֶינָה','Tihyená'],['הַקֹּרַח','HaKoraj'],['אֱמֶת','Emet'],['וְרָעֵבוּ',"Vera'evú"],['וְרָעֵֽבוּ',"Vera'evu"]]){assert.equal(E.phonetize(w),f,w);n++;}
 // 9. el pasuk y el meteg escrito mandan sobre la lista de cotejos de octubre (foto: 17:3, 130:4 y 139:7 sin meteg)
 for(const [t,w] of [['תִּמְצָא זַמֹּתִי בַּל יַעֲבׇר פִּי','zamotí'],['כִּי עִמְּךָ הַסְּלִיחָה לְמַעַן תִּוָּרֵא','haselijá'],['אָנָה אֵלֵךְ מֵרוּחֶךָ וְאָנָה מִפָּנֶיךָ אֶבְרָח','aná']]){
   assert.ok(E.phonetize(t).toLowerCase().split(/\s+/).includes(w),t+' → '+E.phonetize(t));n++;}
+// 10. אֱמֶת es aguda (45 de 45 formas con prefijo en el Tanaj): «emet», con cualquier prefijo. OK del titular, 31/12/2026
+for(const [t,f] of [['בֶּאֱמֶת','Beemet'],['וֶאֱמֶת','Veemet'],['הָאֱמֶת','Haemet'],['תּוֹרַת אֱמֶת','Torat emet'],['יְיָ אֵל אֱמֶת','Ad-nai El emet']]){assert.equal(E.phonetize(t),f,t);n++;}
+// 11. dejí con otro signo en la misma palabra no dice dónde va el acento: decide la regla (119:98, 106:28, 94:7)
+for(const [t,w] of [['מֵאֹיְבַי תְּחַכְּמֵנִי מִצְוֺתֶךָ כִּי לְעוֹלָם','meoyevái'],['וַיִּצָּמְדוּ לְבַעַל פְּעוֹר','vayitsamedú'],['וַיֹּאמְרוּ לֹא יִרְאֶה יָּהּ','vayomerú']]){
+  assert.ok(E.phonetize(t).toLowerCase().split(/\s+/).includes(w),t+' → '+E.phonetize(t));n++;}
+// 12. ־ָֽתְהוּ como ־ָֽתְנִי: shevá muda después de la tónica (105:19)
+for(const [t,f] of [['צְרָפָֽתְהוּ','Tserafathu'],['אֲכָלָֽתְהוּ','Ajalathu'],['שְׁטָפָֽתְנִי','Shetafatni']]){assert.equal(E.phonetize(t),f);assert.equal(nfc(E.applyVisualMarks(t,{rafe:true})),nfc(t));n+=2;}
 console.log('PASS: acento del pasuk y leyes de acento ('+n+' casos)');
