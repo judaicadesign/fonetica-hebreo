@@ -24,12 +24,12 @@ Por qué antes fallaba 1 de cada 5: el 93 % que se informó al entrenar contaba 
 29 palabras agudas escritas como graves. El hebreo FINAL no lleva meteg y los teamim las leen agudas:
 6:3 nivhalú · 10:5 bahem · 10:7 alá · 18:1 hashirá · 18:10 va'arafel · 18:24 me'avoní · 25:11 vesalajtá, la'avoní · 25:16 ve'aní · 26:6 mizbajajá · 27:4 shivtí · 29:2 hishtajavú · 30:10 beridtí · 31:10 'ení, uvitní · 31:11 ba'avoní · 50:5 verití · 50:16 verití · 50:21 ojijajá · 68:11 le'aní · 69:6 leivaltí · 69:22 bevarutí · 76:6 namú · 85:8 veyesh'ajá · 104:30 rujajá · 127:5 mehem · 139:2 shivtí · 139:16 bahem · 147:1 navá.
 Dudosa: 139:7 «ana» (doble marca en el Códice).
-Salmo 2, leído en la foto del 31/12: faltan en el máster 2:2 אֶֽרֶץ, 2:3 מִמֶּֽנּוּ, 2:7 יְלִדְתִּֽיךָ, 2:8 וְאֶתְּֿנָה y וַאֲחֻזָּתְֿךָ, 2:9 תְּנַפְּֿצֵם, 2:12 חֽוֹסֵי (fonética «jose»).
+Salmo 2, leído en la foto del 31/12: **corregido en el máster FINAL el 31/12** (respaldo `jd_backup_20261231_jd_master_cells_pre_salmo_2`; aprobación revalidada). Faltaban 2:2 אֶֽרֶץ, 2:3 מִמֶּֽנּוּ, 2:7 יְלִדְתִּֽיךָ, 2:8 וְאֶתְּֿנָה y וַאֲחֻזָּתְֿךָ, 2:9 תְּנַפְּֿצֵם, 2:12 חֽוֹסֵי (fonética «jose»).
 Salmos 91, 112, 120 y 147: iguales a la foto.
 
 ## Pruebas viejas que contradicen el resultado (sin tocar, esperan OK)
 Nueve quedan en rojo: `artscroll-app-sheva`, `artscroll-app-second-batch`, `artscroll-app-third-batch`, `tehilim-reviewed-regression`, `psalm-14-live-audit`, `psalm1-marks-artscroll`, `tehilim-artscroll-five`, `kol-hi-kamats-katan-20261105` y `errores-forzados-20261228`.
-- 34 palabras de los datos de octubre: 26 ya no coinciden con el máster FINAL de hoy (5:6 «po'alé», 14:4 «karaú»…); 8 son de la lista de arriba o de 2:12.
+- 34 palabras de los datos de octubre: 26 ya no coinciden con el máster FINAL de hoy (5:6 «po'alé», 14:4 «karaú»…); 8 son de la lista de arriba o de 2:12 (ya corregido).
 - 1:4 רֽוּחַ y 47:2 «harí'u»: el máster de hoy dice רֽוּחַ y «hari'u».
 - «Vayakom», «Vatakom», «Vayashov»: si el kamats final es katán, esa sílaba no lleva el acento: va «Vayákom», «Vatákom», «Vayáshov».
 - `psalm-14-live-audit` compara con el salmo 14 del repositorio judaica-design-system, que sigue con la versión vieja (14:4, 14:5).
