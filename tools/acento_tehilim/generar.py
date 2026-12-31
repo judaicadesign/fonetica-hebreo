@@ -6,7 +6,7 @@ Por palabra: 2 caracteres de huella (letras + vocales) y 1 de acento: «-» sin 
 «1»… = consonante que lleva el meteg. No contiene el texto. Orden de decisión:
   1. teamim del pasuk; si la Masorá de MAPM (mismo paquete) marca otra sílaba, gana MAPM (22 palabras: silluq corrido en WLC);
   2. palabra unida por maqaf con meteg propio en el Códice: ese meteg, si es acento y no meteg musical (retracts);
-  3. sin acento claro (maqaf, dejí, doble marca): la tónica de esa misma forma en el resto del Tanaj (75 % o más);
+  3. sin acento claro (maqaf, dejí, doble marca sin retroceso claro): la tónica de esa misma forma en el resto del Tanaj (75 % o más);
   4. nada: «-», decide la regla general del motor.
 """
 import re,sys,glob,os,collections,unicodedata as u
@@ -37,8 +37,12 @@ def stress(w,last):
     if last and met: return place(c,met[-1])
     acc=[i for i,(b,m) in enumerate(c) if any('\u0591'<=ch<='\u05ae' and ch not in SKIP for ch in m)]
     if not acc: return None
-    if any(0<i-acc[-1]<=2 for i in met): return None   # doble marca (שָׁ֣כַֽח): no decide
     k=place(c,acc[-1])
+    if any(0<i-acc[-1]<=2 for i in met):
+        # Doble marca (חָ֥פֵֽץ בּֽוֹ 22:9): el taam retrocedió a la penúltima y el meteg solo alarga la última. ArtScroll imprime el meteg en la
+        # penúltima si es kamats o tseré (fotos: 10:11, 18:20, 18:45, 22:9) y no si es jirik o shuruk (139:6, dos veces). Jolam: sin foto todavía.
+        # Con mahpaj (יָ֤אֵֽר 67:2, הָ֤יֽוּ 83:9) la primera marca es secundaria: no decide.
+        n=nuc(c);return k if '\u05a4' not in c[acc[-1]][1] and len(n)>1 and k==n[-2] and place(c,met[-1])==n[-1] and set(c[k][1])&set('\u05b8\u05b5\u05b9\u05ba') else None
     if any('\u05ad' in m for b,m in c) and k!=nuc(c)[-1]: return None   # dejí + otro signo antes del final (מֵ֭אֹ֣יְבַי 119:98): no es la tónica segura
     return k
 def retracts(c,k):

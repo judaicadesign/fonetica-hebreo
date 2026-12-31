@@ -50,7 +50,7 @@ Las aprobaciones de los 55 salmos coinciden con el texto. Salmos 91, 112, 120 y 
 
 ## Límites
 - 23 metegs FINAL que el motor no pone: יְרוּשָׁלַֽם, y palabras con maqaf, doble marca o acento distinto del Códice.
-- Vav conversiva (וְאָמַרְתָּ) fuera de Tehilim: depende del contexto, no se decide.
+- Vav conversiva fuera de Tehilim: solo la lista cerrada de formas litúrgicas (ver «Mejoras del motor»). El resto depende del contexto.
 - Otros textos (Eshet Jail, Kriat Shemá, Igueret, etc.): la fonética guardada no se regeneró; la lista está al final.
 - Dejí con otro signo antes del final (מֵ֭אֹ֣יְבַי 119:98): el otro signo no dice con seguridad dónde va el acento. ArtScroll lo imprimió como meteg en 76:7 y no en 137:7; decide la regla general.
 
@@ -68,63 +68,193 @@ Los 95 salmos no FINAL tienen el meteg, el rafé y la fonética del motor. Es un
 
 FINAL, solo «émet» → «emet»: 15:2, 25:10, 31:6, 69:14, 85:11, 85:12. Fuera de Tehilim, 15 veces: Hadlakat Nerot (Ashkenazí y Sfard), Perek Shirá y Kriat Shemá al Hamitá (los tres nusaj).
 
-## Otros textos: palabras que cambiarían al regenerar (sin tocar)
-55 formas, contra el motor del 28/12.
+## Salmo 22: medición a ciegas (31/12/2026)
+Capturas de ArtScroll del titular (vv 1–17 y 16–32), contra la predicción congelada, antes de corregir nada.
 
-| Hebreo | Antes | Ahora | Dónde |
+| | Bien | Faltan | Sobran |
 | --- | --- | --- | --- |
-| אֱלֹהָיִךְ | Elohayij | Eloháyij | Kriat Shemá al Hamitá · Ashkenazí |
-| אֲלֵהֶם | aléhem | alehem | Kriat Shemá al Hamitá · Jabad; Kriat Shemá de bolsillo · Jabad; Kriat Shemá al Hamitá · Sefaradí; Kriat Shemá al Hamitá · Ashkenazí; Kriat Shemá de bolsillo · Sefaradí; Kriat Shemá de bolsillo · Ashkenazí |
-| בַּכֵּסֶה | bakesé | bakese | Kidush del día · Shabat y fiestas · Sfard; Kidush del día · Shabat y fiestas · Jabad + Sefaradí; Kidush del día · Shabat y fiestas · Ashkenazí + Sefaradí |
-| בָּהֶם | báhem | bahem | Kriat Shemá al Hamitá · Jabad; Kriat Shemá al Hamitá · Ashkenazí |
-| בָּכֶם | bájem | bajem | Kriat Shemá al Hamitá · Jabad; Kriat Shemá de bolsillo · Jabad; Kriat Shemá al Hamitá · Sefaradí; Kriat Shemá al Hamitá · Ashkenazí; Kriat Shemá de bolsillo · Sefaradí; Kriat Shemá de bolsillo · Ashkenazí |
-| בֹּאוּ | boú | bou | Perek Shirá · General |
-| בֹּגְֿדֵי | boguedé | bóguede | Perek Shirá · General |
-| דָּעַת | da'at | dá'at | Perek Shirá · General |
-| הֵיטִיבָה | hetivá | hetiva | Perek Shirá · General |
-| הֵפֵרוּ | heferú | heferu | Perek Shirá · General |
-| הַשְּׁכִינָה | hashejina | hashejiná | Igueret HaRamban · General |
-| הָקִיצָה | hakitsá | hakitsa | Perek Shirá · General |
-| הָרִיעוּ | hari'ú | hari'u | Perek Shirá · General |
-| הוֹדִיעוּ | hodi'ú | hodi'u | Perek Shirá · General |
-| וְחַטָּאתִי | vejatati | vejatatí | Kriat Shemá al Hamitá · Jabad |
-| וְיֹשְֿׁבֵי | veyoshevé | veyósheve | Perek Shirá · General |
-| וְנִכְרָעָה | venijra'á | venijra'a | Perek Shirá · General |
-| וְנִקְרָאֲךָ | venikraaja | venikraajá | Perek Shirá · General |
-| וְעֹשֶׂה | Ve'osé | Ve'ose | Birkat Hamazón · Sefaradí |
-| וְעֹשֶׂה | ve'osé | ve'ose | Birkat Hamazón · Jabad; Birkat Hamazón · Sfard |
-| וִיהַלְֿלוּהָ | vihaleluhá | vihaleluha | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| וִינַשְּֿׂאֲךָ | vinaseaja | vinaseajá | Igueret HaRamban · General |
-| וַיְאַשְּֿׁרוּהָ | vaiasheruhá | vaiasheruha | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| וַיָּנַח | vayanaj | vayánaj | Kidush del día · Shabat y fiestas · Sfard; Kidush del día · Shabat y fiestas · Jabad + Sefaradí; Kidush del día · Shabat y fiestas · Ashkenazí + Sefaradí |
-| וַתָּקׇם | Vatakom | Vatákom | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| וּמֵחַטָּאתִי | umejatati | umejatatí | Kriat Shemá al Hamitá · Jabad |
-| חָזוּ | jazú | jazu | Perek Shirá · General |
-| חָטָאנוּ | jatanú | jatanu | Kriat Shemá al Hamitá · Jabad |
-| חוֹסֵי | josé | jose | Kriat Shemá al Hamitá · Ashkenazí |
-| יְהַלֵּכוּ | yehalejú | yehaleju | Perek Shirá · General |
-| יְרַנֵּנוּ | yeranenú | yeranenu | Perek Shirá · General |
-| יְשַׁוֵּעוּ | yeshave'ú | yeshave'u | Perek Shirá · General |
-| יִקְרָאֲךָ | yikraaja | yikraajá | Igueret HaRamban · General |
-| יַבִּיטוּ | yabitú | yabitu | Igueret HaRamban · General |
-| כְּשַׂמֵּחֲךָ | kesamejaja | kesamejajá | Sheva Berajot · Jabad; Sheva Berajot · Sfard; Sheva Berajot · Sefaradí; Sheva Berajot · Ashkenazí; Sheva Berajot · Ashkenazí + Sefaradí |
-| לְעָנִי | le'ani | le'aní | Perek Shirá · General |
-| לֶעָנִי | le'ani | le'aní | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| לַכְּֿנַעֲנִי | lakena'ani | lakena'aní | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| מְלֶאכֶת | melejet | meléjet | Hadlakat Nerot · Sfard; Hadlakat Nerot · Ashkenazí |
-| מִזְבַּחֲךָ | mizbajaja | mizbajajá | Kriat Shemá al Hamitá · Jabad |
-| מָצְֿאָה | matseá | mátsea | Perek Shirá · General |
-| מוֹצֵא | motsé | motse | Perek Shirá · General |
-| נַחֲמוּ | najamu | najamú | Perek Shirá · General |
-| נָאוָה | nava | navá | Perek Shirá · General |
-| פִּיהָ | Pihá | Piha | Eshet Jail · Jabad; Eshet Jail · Sfard; Eshet Jail · Sefaradí; Eshet Jail · Ashkenazí |
-| קֹרַח | Koraj | Kóraj | Birkat Hamazón · Jabad |
-| רָבּוּ | rabú | rabu | Kriat Shemá al Hamitá · Ashkenazí |
-| שִׁירוּ | shirú | shiru | Perek Shirá · General |
-| שִׂיחוּ | sijú | siju | Perek Shirá · General |
-| שֶׁתִּקְרָאֶנָּה | shetikraená | shetikraena | Igueret HaRamban · General |
-| שָׁבַע | shavá' | shava' | Kriat Shemá al Hamitá · Jabad |
-| שָׁמַע | shamá' | shama' | Perek Shirá · General |
-| שֹׂנַאֲךָ | sonaaja | sonaajá | Perek Shirá · General |
-| תֶּחֱטָאוּ | tejetaú | tejetau | Kriat Shemá al Hamitá · Ashkenazí |
-| תָּגֵלְֿנָה | taguelená | taguélena | Kriat Shemá al Hamitá · Jabad |
+| Rafé | 26 | 0 | 0 |
+| Meteg | 61 | 1 (22:9 חָֽפֵץ) | 1 (22:23 אֲהַלְֿלֶךָּ) |
+
+- Fonética: 253 palabras, 1 mal: 22:9 «jafets» → «jáfets».
+- 22:23: la palabra es grave («ahaleleka») y ArtScroll no le imprimió el meteg. Se sigue la captura, como en 2:8 y 9:5.
+- 22:3: ArtScroll דוּמִיָּה, máster דֻמִיָּה. Se lee igual; queda como ArtScroll.
+- Faltaba la puntuación interna de casi todos los versículos: agregada desde la captura.
+- Mayúscula por la regla del titular: 22:4 «VeAtá» y 22:10 «Ki Atá».
+- Hebreo y fonética pasan a FINAL (56 salmos). Respaldo `jd_backup_20261231_*_pre_salmo_22`.
+
+## Mejoras del motor que salieron del salmo 22
+1. **Palabra grave con dos marcas en el Códice.** En חָפֵץ el Códice marca dos letras y el motor tomaba la última. Cambia 22:9, 94:9 (yótser) y 105:28 (Shálaj), y también 10:11 שָֽׁכַח y 18:20 חָֽפֵץ, que en la captura llevan meteg.
+2. **Vav que da vuelta el tiempo, en el tercer párrafo del Shemá y tres textos más.** וְאָמַרְתָּ «veamartá», וְהַאֲזַנְתָּ «vehaazantá», וְשָׁמַרְתָּ «veshamartá», וְשָׁכַבְתָּ «veshajavtá». Lista cerrada: contraejemplo «vekilkalta».
+3. **Probada y retirada:** meteg automático en יַֽחַד, פַּֽחַד y parecidas. Chocaba con el Birkat Sefaradí aprobado, que tiene יַחַד sin meteg. Falta verlo en la foto.
+
+Medición con los 56 FINAL (optimista, porque se ajustó con esos mismos salmos): rafé 537 bien, 5 faltan, 5 sobran; meteg 1.485 bien, 20 faltan, 3 sobran.
+
+## Birkat Hamazón: motor contra texto (solo comparado, sin tocar)
+La fonética coincide palabra por palabra en Ashkenazí, Sefaradí - Artscroll y Combinado, salvo «Lamnatséaj».
+
+**Ashkenazí: 10 diferencias reales, vistas en el PDF de ArtScroll. El máster está bien; falla el motor.** וְאַֽחַר כֵּן בָּֽאוּ · נָֽתַן לָךְ · וּבַֽעַל הַנֶּחָמוֹת · וְיִתְפָּֽאַר · וּלְנֵֽצַח · בַּֽעַל הַבַּֽיִת (dos veces) · כֻּלָּֽנוּ יַֽחַד · וְרָעֵֽבוּ · נִסִּים sin meteg en יַעֲשֶׂה.
+
+**Sefaradí - Artscroll y Combinado: para mirar en la foto.**
+1. לַמְנַצֵּֽחַ בִּנְגִינֹת: sin rafé. El Salmo 67 FINAL tiene לַמְֿנַצֵּֽחַ («Lamenatséaj»).
+2. בְּנַֽחַת וְלֹא בְצַעַר: בְצַעַר sin meteg.
+3. אֶת־סֻכַּת (Sucot): סֻכַּת sin meteg.
+4. יַחַד בִּבְרָכָה: sin meteg. El Ashkenazí de ArtScroll lleva יַֽחַד.
+5. וְעֹשֶׂה־חֶֽסֶד: sin meteg. El Salmo 18:51 FINAL tiene וְעֹֽשֶׂה, sin maqaf.
+6. Solo Sefaradí - Artscroll, rúbrica del zimún: אֱלֹהֵינוּ sin meteg.
+
+Al revés, el texto tiene meteg y el motor no lo pone: בַּֽעַל הַנֶּחָמוֹת, בַּֽעַל־הַבַּֽיִת, וּבַֽעַל הַסְּֿעוּדָה.
+
+## Otros textos corregidos con el motor nuevo (31/12/2026)
+Solo celdas en «Revisión fina» o «Texto obtenido». Las marcas son propuesta del motor, no ArtScroll. Donde el texto cita un salmo FINAL, manda el FINAL. No se tocó ninguna celda aprobada ni Birkat Hamazón.
+
+### Hebreo (125 palabras, 68 formas)
+| Antes | Ahora | Dónde |
+| --- | --- | --- |
+| וְהַזְּמַנִּים | וְהַזְּֿמַנִּים | Bendiciones compensatorias · Ashkenazí ×2 |
+| אָבִינוּ | אָבִֽינוּ | Bendición de los hijos · Ashkenazí ×2, Sfard ×2 |
+| בָּֽהֶם | בָּהֶם | Birkat Me’en Shalosh · Jabad; Jánuca · Encendido de velas · Ashkenazí, Jabad, Sefaradí; Perek Shirá · General ×4 |
+| וְלִשְׂבּוֹעַ | וְלִשְׂבּֽוֹעַ | Birkat Me’en Shalosh · Ashkenazí, Sfard |
+| וִיהַלְֿלוּהָ | וִיהַלְֿלֽוּהָ | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard |
+| וַיְאַשְּֿׁרוּהָ | וַיְאַשְּֿׁרֽוּהָ | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard |
+| וַתָּקׇם | וַתָּֽקׇם | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard |
+| חַיִל | חַֽיִל | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard |
+| פִּיהָ | פִּֽיהָ | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard |
+| אֱֽמֶת | אֱמֶת | Hadlakat Nerot · Sfard; Kriat Shemá al Hamitá · Jabad; Perek Shirá · General |
+| מְלֶאכֶת | מְלֶֽאכֶת | Hadlakat Nerot · Sfard |
+| וְנֹחַ | וְנֹֽחַ | Havdalá · Sefaradí |
+| לַיְּהוּדִים | לַיְּֿהוּדִים | Havdalá · Sefaradí |
+| הַשְּׁכִינָה | הַשְּֿׁכִינָה | Igueret HaRamban · General |
+| יַבִּיטוּ | יַבִּֽיטוּ | Igueret HaRamban · General |
+| שֶׁתִּקְרָאֶנָּה | שֶׁתִּקְרָאֶֽנָּה | Igueret HaRamban · General |
+| אֱלֹהֵינוּ | אֱלֹהֵֽינוּ | Kidush de Shabat y Yom Tov · Ashkenazí ×3; Netilat Yadáyim y Hamotsí · Ashkenazí ×2 |
+| בָנוּ | בָֽנוּ | Kidush de Shabat y Yom Tov · Ashkenazí |
+| הִנְחִילָנוּ | הִנְחִילָֽנוּ | Kidush de Shabat y Yom Tov · Ashkenazí |
+| וְצִוָּנוּ | וְצִוָּֽנוּ | Kidush de Shabat y Yom Tov · Ashkenazí; Netilat Yadáyim y Hamotsí · Ashkenazí |
+| מֶלֶךְ | מֶֽלֶךְ | Kidush de Shabat y Yom Tov · Ashkenazí ×3; Netilat Yadáyim y Hamotsí · Ashkenazí ×2 |
+| קִדְּֿשָׁנוּ | קִדְּֿשָֽׁנוּ | Kidush de Shabat y Yom Tov · Ashkenazí ×2; Netilat Yadáyim y Hamotsí · Ashkenazí |
+| בַּכֵּסֶה | בַּכֵּֽסֶה | Kidush del día · Shabat y fiestas · Ashkenazí + Sefaradí, Jabad + Sefaradí, Sfard |
+| וַיָּנַח | וַיָּֽנַח | Kidush del día · Shabat y fiestas · Ashkenazí + Sefaradí, Jabad + Sefaradí, Sfard |
+| אֱלֹהָיִךְ | אֱלֹהָֽיִךְ | Kriat Shemá al Hamitá · Ashkenazí |
+| אִמְֿרוּ | אִמְרוּ | Kriat Shemá al Hamitá · Ashkenazí ×4 |
+| אֶמֶת | אֱמֶת | Kriat Shemá al Hamitá · Jabad |
+| וְאֶתְּנָה | וְאֶתְּֿנָה | Kriat Shemá al Hamitá · Ashkenazí |
+| וַאֲחֻזָּתְךָ | וַאֲחֻזָּתְֿךָ | Kriat Shemá al Hamitá · Ashkenazí |
+| חָטָאנוּ | חָטָֽאנוּ | Kriat Shemá al Hamitá · Jabad ×2 |
+| חוֹסֵי | חֽוֹסֵי | Kriat Shemá al Hamitá · Ashkenazí |
+| כַּֽמֹּץ | כַּמֹּץ | Kriat Shemá al Hamitá · Ashkenazí |
+| לַמְנַצֵּֽחַ | לַמְֿנַצֵּֽחַ | Kriat Shemá al Hamitá · Jabad |
+| רָבּוּ׃ | רָֽבּוּ׃ | Kriat Shemá al Hamitá · Ashkenazí |
+| שֶּׁחָטָאתִי | שֶּׁחָטָֽאתִי | Kriat Shemá al Hamitá · Sefaradí |
+| שֶׁחָטָאתִי | שֶׁחָטָֽאתִי | Kriat Shemá al Hamitá · Ashkenazí, Jabad |
+| שָׁבַע | שָֽׁבַע | Kriat Shemá al Hamitá · Jabad |
+| שׇׁמְֿרֵֽנִי | שׇׁמְרֵֽנִי | Kriat Shemá al Hamitá · Sefaradí |
+| תְּנַפְּצֵם׃ | תְּנַפְּֿצֵם׃ | Kriat Shemá al Hamitá · Ashkenazí |
+| תִּעְתָּעְנוּ | תִּעְתָּֽעְנוּ | Kriat Shemá al Hamitá · Jabad |
+| תֶּחֱטָאוּ | תֶּחֱטָֽאוּ | Kriat Shemá al Hamitá · Ashkenazí ×4 |
+| בֹּאוּ | בֹּֽאוּ | Perek Shirá · General |
+| בֹּגְֿדֵי | בֹּֽגְֿדֵי | Perek Shirá · General |
+| דָּעַת | דָּֽעַת | Perek Shirá · General |
+| הֵיטִיבָה | הֵיטִֽיבָה | Perek Shirá · General |
+| הֵפֵרוּ | הֵפֵֽרוּ | Perek Shirá · General |
+| הָקִיצָה | הָקִֽיצָה | Perek Shirá · General |
+| הָרִיעוּ | הָרִֽיעוּ | Perek Shirá · General |
+| הוֹדִיעוּ | הוֹדִֽיעוּ | Perek Shirá · General |
+| וְיֹשְֿׁבֵי | וְיֹֽשְׁבֵי | Perek Shirá · General |
+| וְנִכְרָעָה | וְנִכְרָֽעָה | Perek Shirá · General |
+| חָזוּ | חָֽזוּ | Perek Shirá · General |
+| יְהַלֵּכוּ | יְהַלֵּֽכוּ | Perek Shirá · General |
+| יְזַמֶּרְֿךָ | יְזַמֶּרְךָ | Perek Shirá · General |
+| יְרַנֵּנוּ | יְרַנֵּֽנוּ | Perek Shirá · General |
+| יְשַׁוֵּעוּ | יְשַׁוֵּֽעוּ | Perek Shirá · General |
+| מָצְֿאָה | מָֽצְֿאָה | Perek Shirá · General |
+| מוֹצֵא | מֽוֹצֵא | Perek Shirá · General |
+| שִׁירוּ | שִֽׁירוּ | Perek Shirá · General |
+| שִׂיחוּ | שִֽׂיחוּ | Perek Shirá · General |
+| שָׁמַע | שָֽׁמַע | Perek Shirá · General |
+| שָׁתָה | שָֽׁתָה | Perek Shirá · General |
+| תַּגְבִּיהַּ | תַּגְבִּֽיהַּ | Perek Shirá · General |
+| כּוֹחַ | כּֽוֹחַ | Plegaria de agradecimiento · Ashkenazí, Jabad, Sefaradí, Sfard |
+| הַמִּתְרַגְּשׁוֹת | הַמִּתְרַגְּֿשׁוֹת | Tefilat HaDerej · Ashkenazí |
+| וְתִסְמְכֵֽנוּ | וְתִסְמְֿכֵֽנוּ | Tefilat HaDerej · Sefaradí |
+| וְתִתְּנֵֽנוּ | וְתִתְּֿנֵֽנוּ | Tefilat HaDerej · Ashkenazí, Sefaradí |
+| מִלְּפָנֶֽיךָ | מִלְּֿפָנֶֽיךָ | Tefilat HaDerej · Ashkenazí, Sefaradí |
+
+### Fonética (145 palabras, 67 formas)
+| Antes | Ahora | Dónde |
+| --- | --- | --- |
+| báhem | bahem | Birkat Me’en Shalosh · Jabad; Jánuca · Encendido de velas · Ashkenazí, Jabad, Sefaradí; Kriat Shemá al Hamitá · Ashkenazí, Jabad; Perek Shirá · General ×4 |
+| 'aseta | 'asetá | Eshet Jail · Ashkenazí ×2, Jabad ×2, Sefaradí ×2, Sfard ×2 |
+| Pihá | Piha | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard |
+| Vatakom | Vatákom | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard |
+| lakena'ani | lakena'aní | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard |
+| le'ani | le'aní | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard; Perek Shirá · General |
+| vaiasheruhá | vaiasheruha | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard |
+| vihaleluhá | vihaleluha | Eshet Jail · Ashkenazí, Jabad, Sefaradí, Sfard |
+| melejet | meléjet | Hadlakat Nerot · Ashkenazí, Sfard |
+| Laihudim | Layehudim | Havdalá · Sefaradí |
+| hoshi'a | hoshí'a | Havdalá · Ashkenazí, Jabad, Sfard |
+| hashejina | hashejiná | Igueret HaRamban · General |
+| shetikraená | shetikraena | Igueret HaRamban · General |
+| vinaseaja | vinaseajá | Igueret HaRamban · General |
+| yabitú | yabitu | Igueret HaRamban · General |
+| yikraaja | yikraajá | Igueret HaRamban · General |
+| haguedola | haguedolá | Jánuca · Encendido de velas · Ashkenazí, Jabad, Sefaradí |
+| hasegula | hasegulá | Jánuca · Encendido de velas · Ashkenazí, Jabad, Sefaradí |
+| nikbetsu | nikbetsú | Jánuca · Encendido de velas · Ashkenazí, Jabad, Sefaradí |
+| bakesé | bakese | Kidush del día · Shabat y fiestas · Ashkenazí + Sefaradí, Jabad + Sefaradí, Sfard |
+| vayanaj | vayánaj | Kidush del día · Shabat y fiestas · Ashkenazí + Sefaradí, Jabad + Sefaradí, Sfard |
+| vayikadeshehu | vaikadeshehu | Kidush del día · Shabat y fiestas · Jabad + Sefaradí |
+| Elohayij | Eloháyij | Kriat Shemá al Hamitá · Ashkenazí |
+| Lamnatséaj | Lamenatséaj | Kriat Shemá al Hamitá · Jabad |
+| Shomereni | Shomreni | Kriat Shemá al Hamitá · Sefaradí |
+| aléhem | alehem | Kriat Shemá al Hamitá · Ashkenazí, Jabad, Sefaradí; Kriat Shemá de bolsillo · Ashkenazí, Jabad, Sefaradí |
+| bemamoni | bemamoní | Kriat Shemá al Hamitá · Ashkenazí, Jabad, Sefaradí |
+| bájem | bajem | Kriat Shemá al Hamitá · Ashkenazí, Jabad, Sefaradí; Kriat Shemá de bolsillo · Ashkenazí, Jabad, Sefaradí |
+| imerú | imrú | Kriat Shemá al Hamitá · Ashkenazí ×4 |
+| jatanú | jatanu | Kriat Shemá al Hamitá · Jabad ×2 |
+| josé | jose | Kriat Shemá al Hamitá · Ashkenazí |
+| me'avoni | me'avoní | Kriat Shemá al Hamitá · Jabad |
+| mizbajaja | mizbajajá | Kriat Shemá al Hamitá · Jabad |
+| rabú | rabu | Kriat Shemá al Hamitá · Ashkenazí |
+| shavá' | shava' | Kriat Shemá al Hamitá · Jabad |
+| tejetaú | tejetau | Kriat Shemá al Hamitá · Ashkenazí ×4 |
+| umejatati | umejatatí | Kriat Shemá al Hamitá · Jabad |
+| veamarta | veamartá | Kriat Shemá al Hamitá · Ashkenazí, Jabad, Sefaradí; Kriat Shemá de bolsillo · Ashkenazí, Jabad, Sefaradí |
+| vehaazanta | vehaazantá | Kriat Shemá al Hamitá · Ashkenazí |
+| vejatati | vejatatí | Kriat Shemá al Hamitá · Jabad |
+| veshajavta | veshajavtá | Kriat Shemá al Hamitá · Jabad, Sefaradí |
+| veshamarta | veshamartá | Kriat Shemá al Hamitá · Ashkenazí |
+| yerushalim | Yerushaláyim | Kriat Shemá al Hamitá · Jabad |
+| boguedé | bóguede | Perek Shirá · General |
+| boú | bou | Perek Shirá · General |
+| da'at | dá'at | Perek Shirá · General |
+| hakitsá | hakitsa | Perek Shirá · General |
+| hari'ú | hari'u | Perek Shirá · General |
+| heferú | heferu | Perek Shirá · General |
+| hetivá | hetiva | Perek Shirá · General |
+| hodi'ú | hodi'u | Perek Shirá · General |
+| jazú | jazu | Perek Shirá · General |
+| matseá | mátsea | Perek Shirá · General |
+| motsé | motse | Perek Shirá · General |
+| najamu | najamú | Perek Shirá · General ×2 |
+| nava | navá | Perek Shirá · General |
+| shamá' | shama' | Perek Shirá · General |
+| shirú | shiru | Perek Shirá · General |
+| sijú | siju | Perek Shirá · General |
+| sonaaja | sonaajá | Perek Shirá · General |
+| venijra'á | venijra'a | Perek Shirá · General |
+| venikraaja | venikraajá | Perek Shirá · General |
+| veyoshevé | veyósheve | Perek Shirá · General |
+| yehalejú | yehaleju | Perek Shirá · General |
+| yeranenú | yeranenu | Perek Shirá · General |
+| yeshave'ú | yeshave'u | Perek Shirá · General |
+| kesamejaja | kesamejajá | Sheva Berajot · Ashkenazí + Sefaradí, Ashkenazí, Jabad, Sefaradí, Sfard |
+
+En Tehilim no FINAL: 94:9 יֹצֵר → יֹֽצֵר, yotser → yótser; 105:28 שָׁלַח → שָֽׁלַח, Shalaj → Shálaj.
+
+### Sin tocar, para decidir
+- Hadlakat Nerot Ashkenazí (aprobado): אֱֽמֶת con meteg en la primera letra; «emet» va con el acento al final.
+- 31:5 «ki atá ma'uzí» y 139:13 «Ki atá kanita» (FINAL): «atá» en minúscula, contra la regla de mayúscula reverencial.
+- 51:10 תָּגֵלְנָה: «taguelená» queda como estaba; el acento es dudoso.
+- Letras sin nikud repetidas en salmos no FINAL (doble lectura del texto de origen): 21:2, 38:21, 39:1, 41:3, 49:15, 51:4, 54:7, 55:16, 56:7, 59:11, 59:16, 60:7, 66:7, 71:12, 71:20, 72:17, 73:2, 73:10, 73:16, 74:6, 74:11, 79:10, 89:18, 89:29, 92:16, 100:3, 101:5, 102:24, 105:18, 105:28, 119:79, 119:147, 119:161, 123:4, 129:3, 140:10, 140:11, 140:13, 145:6.

@@ -52,4 +52,11 @@ for(const [t,w] of [['מֵאֹיְבַי תְּחַכְּמֵנִי מִצְוֺ
   assert.ok(E.phonetize(t).toLowerCase().split(/\s+/).includes(w),t+' → '+E.phonetize(t));n++;}
 // 12. ־ָֽתְהוּ como ־ָֽתְנִי: shevá muda después de la tónica (105:19)
 for(const [t,f] of [['צְרָפָֽתְהוּ','Tserafathu'],['אֲכָלָֽתְהוּ','Ajalathu'],['שְׁטָפָֽתְנִי','Shetafatni']]){assert.equal(E.phonetize(t),f);assert.equal(nfc(E.applyVisualMarks(t,{rafe:true})),nfc(t));n+=2;}
+// 13. dos marcas en el Códice (חָ֥פֵֽץ בּֽוֹ): el acento retrocede a la primera si es kamats, tseré o jolam. Foto: 22:9, 10:11, 18:20, 18:45; con jirik o shuruk ArtScroll no lo imprime (139:6)
+for(const [t,w,f] of [['יַצִּילֵהוּ כִּי חָפֵץ בּוֹ','חָֽפֵץ','jáfets'],['אָמַר בְּלִבּוֹ שָׁכַח אֵל','שָֽׁכַח','shájaj'],['יְחַלְּצֵנִי כִּי חָפֵץ בִּי','חָֽפֵץ','jáfets'],['לְשֵׁמַע אֹזֶן יִשָּׁמְעוּ לִי','לְשֵֽׁמַע','leshema\'']]){
+  assert.ok(pasuk(t,w),t+' → '+E.applyVisualMarks(sin(t),{meteg:true}));assert.ok(E.phonetize(t).toLowerCase().split(/\s+/).includes(f),E.phonetize(t));n+=2;}
+for(const [t,w] of [['פְּלִיאָה דַעַת מִמֶּנִּי נִשְׂגְּבָה לֹא אוּכַל לָהּ','פְּלִיאָה'],['פְּלִיאָה דַעַת מִמֶּנִּי נִשְׂגְּבָה לֹא אוּכַל לָהּ','אוּכַל'],/* mahpaj: la primera marca es secundaria */['אֱלֹהִים יְחָנֵּנוּ וִיבָרְכֵנוּ יָאֵר פָּנָיו אִתָּנוּ סֶלָה','יָאֵר'],['נִלְוָה עִמָּם הָיוּ זְרוֹעַ לִבְנֵי לוֹט סֶלָה','הָיוּ']]){assert.ok(pasuk(t,w),t);n++;}
+// 14. vav conversiva en citas bíblicas de los másters, agudas en los teamim: Bamidbar 15:38 (Shemá), Shemot 15:26, Mishlé 3:24. El pasado (Al Hanisim) sigue grave
+for(const [t,w,f] of [['וְאָמַרְתָּ אֲלֵהֶם','וְאָמַרְתָּ','veamartá'],['וְהַאֲזַנְתָּ לְמִצְוֹתָיו','וְהַאֲזַנְתָּ','vehaazantá'],['וְשָׁמַרְתָּ כׇּל חֻקָּיו','וְשָׁמַרְתָּ','veshamartá'],['וְשָׁכַבְתָּ וְעָרְבָה שְׁנָתֶֽךָ','וְשָׁכַבְתָּ','veshajavtá'],['וְקִלְקַלְתָּ אֶת מַחֲשַׁבְתּוֹ','וְקִלְקַֽלְתָּ','vekilkalta']]){
+  assert.ok(pasuk(t,w),t+' → '+E.applyVisualMarks(sin(t),{meteg:true}));assert.ok(E.phonetize(t).toLowerCase().split(/\s+/).includes(f),E.phonetize(t));n+=2;}
 console.log('PASS: acento del pasuk y leyes de acento ('+n+' casos)');
