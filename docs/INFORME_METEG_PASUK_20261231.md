@@ -42,6 +42,7 @@ Las aprobaciones de los 55 salmos coinciden con el texto. Salmos 91, 112, 120 y 
 - `artscroll-app-sheva`, `artscroll-app-second-batch`, `artscroll-app-third-batch`, `tehilim-reviewed-regression`: 48 palabras de los datos de octubre, iguales hoy al máster FINAL.
 - `psalm1-marks-artscroll` (1:4 רֽוּחַ con meteg) y `tehilim-artscroll-five` (47:2 «hari'u»).
 - `kol-hi-kamats-katan-20261105` y `errores-forzados-20261228`: «Vayákom», «Vatákom», «Vayáshov». Con kamats katán en la última sílaba, el acento no puede estar ahí.
+- 10:11 «shájaj» y 18:20 «jáfets» en `artscroll-app-second-batch` y `artscroll-app-third-batch`: meteg visto en la captura, igual al máster FINAL (segundo OK del titular).
 - `psalm-14-live-audit`: el repositorio judaica-design-system sigue con el salmo 14 viejo; en tres palabras (14:4, 14:5) se compara con el FINAL.
 
 ## Decisiones anteriores que ninguna ley nueva pisa
