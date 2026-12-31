@@ -27,3 +27,6 @@ Este archivo es una referencia de continuidad, no un cambio al generador ni una 
 ## Traspaso actualizado — 06/11/2026
 
 El registro enlazado distingue la corrección contextual específica de `כי בנו בחרת`, la concordancia léxica de kamats katán derivada del corpus y las correcciones generales del editor. No confundir esos mecanismos con reglas gramaticales universales ni ampliar excepciones sin revisar la regla y sus contraejemplos. Incluye funciones, commits, pruebas y límites; no modifica ni aprueba másters FINAL.
+
+## Diseño digital JD · 30/12/2026
+Consultar https://judaicadesign.github.io/judaica-design-system/brandkit/ y aplicar /devilsadvocate. La interfaz usa Teal para acciones y Marfil para lectura, dorados solo como acentos sin texto sobre Gold claro. No tocar reglas fonéticas, másters ni fuentes hebreas por ajustes de interfaz.

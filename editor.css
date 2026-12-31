@@ -5,14 +5,14 @@
 :root{
   /* 21/12/2026: hebreo con SBL Hebrew (versión JD instalada en la PC: kamats katán y jataf kamats rectos), después FbFrankReal JD; JD Hebreo Katan queda de respaldo en el celular. */
   --hebrew-font:"SBL Hebrew","FbFrankReal","JD Hebreo Katan","Noto Serif Hebrew","Times New Roman",serif;
-  --teal:#007681;
-  --teal-dark:#18666B;
+  --teal:#18666B;
+  --teal-dark:#105159;
   --teal-soft:#E2DACB;
-  --gold:#9A7F61;
+  --gold:#8F7759;
   --gold-text:#615D55;
   --placeholder:#615D55;
-  --focus:#007681;
-  --control-line:#9A7F61;
+  --focus:#18666B;
+  --control-line:#8F7759;
   --gold-soft:#E2DACB;
   --ink:#193234;
   --muted:#615D55;
@@ -45,7 +45,7 @@ button:disabled{opacity:.5;cursor:default;transform:none}
 .profile-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
 .profile-control{min-width:0;display:flex;align-items:center;gap:10px}
 select{min-width:0;max-width:100%;min-height:44px;padding:11px 38px 11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);outline:none;appearance:auto}
-select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(182,155,118,.14)}
+select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #18666B22}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .card{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(25,50,52,.045)}
 .card-title{font-family:var(--sans-extended-hebr);font-size:15px;font-weight:600;font-style:normal;letter-spacing:.07em;font-kerning:normal;font-feature-settings:"kern" 1;text-transform:uppercase;color:var(--teal-dark);display:flex;align-items:center;gap:10px;margin:0 0 11px}
@@ -114,11 +114,11 @@ button:active{transform:translateY(0)}
 .nikud-zoom-editor{grid-area:word;width:100%;min-width:0;min-height:76px;padding:0 14px;border:1px solid var(--control-line);border-radius:9px;background:var(--white);font-family:var(--hebrew-font);font-size:clamp(48px,5vw,68px);font-weight:400;line-height:1.35;text-align:center;color:var(--teal-dark);direction:rtl;caret-color:var(--gold-text)}
 .nikud-zoom-help{grid-area:help;align-self:start;font-size:12px;line-height:1.4;color:var(--muted)}
 
-.ok{color:#18666B}.warn{color:#615D55}.err{color:#9A7F61}
+.ok{color:#18666B}.warn{color:#615D55}.err{color:#8A3F22}
 details.rules{margin-top:18px}
 details.rules summary{min-height:44px;list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-family:var(--sans-extended-hebr);font-weight:600;font-size:14px;color:var(--teal-dark);letter-spacing:.02em}
 details.rules summary::-webkit-details-marker{display:none}
-details.rules summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-size:16px;line-height:1}
+details.rules summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;color:var(--teal);font-size:16px;line-height:1}
 details.rules[open] summary::before{content:"–"}
 .rules-inner{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7;columns:2;column-gap:46px}
 .rules-inner h2{font-family:"Libre Caslon Condensed",Georgia,serif;font-size:25px;font-weight:400;color:var(--teal);margin:0 0 10px;column-span:all}
@@ -143,7 +143,7 @@ details.rules[open] summary::before{content:"–"}
 }
 
 /* Editor controls retain their semantic state at all viewport sizes. */
-:root{--notice-ok:#18666B;--notice-warn:#615D55;--notice-error:#9A7F61}
+:root{--notice-ok:#18666B;--notice-warn:#615D55;--notice-error:#8A3F22}
 body{caret-color:var(--teal)}
 ::selection{background:var(--gold-soft);color:var(--ink)}
 /* Lo seleccionado para copiar se distingue del resaltado arena que marca la palabra equivalente. */
@@ -237,7 +237,7 @@ input.nikud-zoom-editor{scroll-margin-block:16px}
 
 
 /* Brand details and controls: exact requested hierarchy, neutral scrollbar. */
-.header .brand-copy .eyebrow{color:#8F7759} /* firma: JD - Gold, Brand Kit 03/12/2026 (auditoría UI 06/12) */
+.header .brand-copy .eyebrow{color:#615D55} /* firma: JD - Gold, Brand Kit 03/12/2026 (auditoría UI 06/12) */
 .header h1{color:#18666B}
 html,textarea{scrollbar-color:#9CA3AF #E7E8E4}
 
