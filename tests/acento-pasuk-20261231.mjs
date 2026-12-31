@@ -23,6 +23,8 @@ for(const t of ['אַשְׁרֵי כׇּל חוֹסֵי בוֹ','יִתְיַצ�
   assert.equal(E.phonetize(t.normalize('NFD')),f,t+' NFD');n+=2;
 }
 assert.match(E.phonetize('יִתְיַצְּבוּ מַלְכֵֽי אֶרֶץ וְרוֹזְנִים'),/maljé/);
+// HaleluYah sigue siendo una sola palabra (113:1)
+assert.match(E.phonetize('הַלְלוּ יָהּ הַלְלוּ עַבְדֵי יְיָ הַלְלוּ אֶת שֵׁם יְיָ'),/^HaleluYah halelú 'avdé/);n++;
 // 5. dos palabras no alcanzan para reconocer un pasuk
 assert.equal(E.phonetize('מַלְכֵי אֶרֶץ'),'Maljé érets');assert.equal(E.phonetize('כׇּל חוֹסֵי'),'Kol josé');
 // 6. leyes de acento fuera de Tehilim (medidas con el Tanaj) y sus contraejemplos

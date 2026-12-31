@@ -110,6 +110,8 @@ def table(root):
             if s is not None and n and n[-1]+2<len(c) and c[n[-1]+1][0] in 'וי' and not set(c[-1][1])&(FULL|{'\u05b0'}): s=n[-1]
             code='-' if s is None or bare(w).endswith(('ירושלם','ירושלים')) else '0' if not [x for x in nuc(c) if x>s] else '0123456789ABCDEFGH'[s+1]
             if (r,bare(w)) in SIN_DATO: code='-'
+            # HaleluYah se lee como una sola palabra (הַ֥לְלוּ יָ֨הּ 113:1): sin acento propio en cada mitad
+            if (bare(w)=='הללו' and i+1<len(t) and bare(t[i+1][0])=='יה') or (bare(w)=='יה' and i and bare(t[i-1][0])=='הללו'): code='-'
             rows.append((r,w,mq,code))
     return rows
 if __name__=='__main__':
