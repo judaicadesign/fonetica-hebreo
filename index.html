@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/ydp7axr.css">
-<link rel="stylesheet" href="editor.css?v=20261230-digital">
-<script src="jd-embed.js?v=20261007-tools" defer></script>
+<link rel="stylesheet" href="editor.css?v=20261231-sistema">
+<script src="jd-embed.js?v=20261231-sistema" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#editor">Ir al editor</a>
@@ -21,9 +21,9 @@
   <div class="brand-copy">
     <div class="eyebrow">Judaica Design</div>
     <h1>Fonética Hebrea</h1>
-    <p class="sub">Pegá hebreo con o sin niqqud. Si ya tiene niqqud, se conserva exactamente como está. Si no lo tiene, se vocaliza automáticamente y se genera la fonética sefaradí.</p>
+    <p class="sub">Pegá hebreo con o sin nikud. El que ya trae se conserva exactamente como está; el que falta se agrega automáticamente.</p>
   </div>
-  <img class="logo" alt="Judaica Design" src="assets/logo.png" width="575" height="433">
+  <img class="logo" alt="Judaica Design" src="assets/jd-isotipo.svg" width="36" height="36">
 </header>
 
 <details id="optionsBox" class="options-box" open>
@@ -55,16 +55,18 @@
 <main id="editor" tabindex="-1">
 <div class="grid">
   <section class="card">
-    <h2 class="card-title"><label for="hebrew">1. Hebreo</label></h2>
-    <p class="field-help" id="hebrewHelp">Pegá el texto. Podés corregir el nikud con el teclado de abajo.</p>
-    <textarea lang="he" dir="rtl" aria-describedby="hebrewHelp nakdanStatus" id="hebrew" spellcheck="false" placeholder="Pegá aquí el texto hebreo, con o sin niqqud…"></textarea>
-    <div class="toolbar split">
-      <button id="undoBtn" type="button" title="Deshacer (Ctrl+Z)">↶ Deshacer</button>
-      <button id="redoBtn" type="button" title="Rehacer (Ctrl+Y)">↷ Rehacer</button>
-      <button id="clear" type="button">Limpiar</button>
-      <button id="pasteHebrew" type="button">Pegar texto</button>
+    <div class="card-head">
+      <h2 class="card-title"><label for="hebrew">1. Hebreo</label></h2>
+      <div class="toolbar tools">
+        <button id="undoBtn" class="icon" type="button" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+        <button id="redoBtn" class="icon" type="button" title="Rehacer (Ctrl+Y)" aria-label="Rehacer"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+        <button id="clear" type="button">Limpiar</button>
+        <button id="pasteHebrew" type="button">Pegar texto</button>
+      </div>
       <button id="copyHebrew" type="button">Copiar hebreo</button>
     </div>
+    <p class="field-help" id="hebrewHelp">Pegá el texto. Podés corregir el nikud con el teclado de abajo.</p>
+    <textarea lang="he" dir="rtl" aria-describedby="hebrewHelp nakdanStatus" id="hebrew" spellcheck="false" placeholder="Pegá aquí el texto hebreo, con o sin nikud"></textarea>
     <div id="nakdanStatus" class="status" role="status" aria-live="polite" aria-atomic="true">Listo. Nakdan se activa automáticamente cuando hace falta.</div>
     <div id="hebrewCopyNotice" class="copy-notice" role="status" aria-live="polite" aria-atomic="true"></div>
     <aside id="nakdanZoom" class="nikud-zoom" data-context="choices" hidden aria-hidden="true">
@@ -79,12 +81,12 @@
   </section>
 
   <section class="card">
-    <h2 class="card-title"><label for="output">2. Fonética</label></h2>
-    <p class="field-help" id="outputHelp">Se actualiza al editar el hebreo. Revisá los avisos antes de copiar.</p>
-    <textarea aria-describedby="outputHelp motorStatus" id="output" readonly spellcheck="false" placeholder="La fonética aparecerá automáticamente…"></textarea>
-    <div class="toolbar right">
+    <div class="card-head">
+      <h2 class="card-title"><label for="output">2. Fonética</label></h2>
       <button id="copy" type="button" disabled>Copiar fonética</button>
     </div>
+    <p class="field-help" id="outputHelp">Se actualiza al editar el hebreo. Revisá los avisos antes de copiar.</p>
+    <textarea aria-describedby="outputHelp motorStatus" id="output" readonly spellcheck="false" placeholder="La fonética aparece acá mientras escribís."></textarea>
     <div id="readingAlerts" class="reading-alerts" role="region" aria-label="Avisos para revisar el hebreo" hidden></div>
     <div id="motorStatus" class="status" role="status" aria-live="polite" aria-atomic="true">Motor listo.</div>
     <div id="phoneticCopyNotice" class="copy-notice" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -2844,7 +2846,7 @@ function renderNakdanChoice(choice,currentWord){
     opts.appendChild(b);
   }
   /* «Escribir otra…»: cuando Nakdan no ofrece la lectura correcta (p. ej. el arameo עוֹבַד de Yah Ribón). */
-  const other=document.createElement("button");other.type="button";other.className="nakdan-option nakdan-other";other.textContent="✎ Escribir otra…";
+  const other=document.createElement("button");other.type="button";other.className="nakdan-option nakdan-other";other.dir="ltr";other.textContent="Escribir otra";
   opts.appendChild(other);
   box.appendChild(opts);
   const row=document.createElement("div");row.className="nakdan-custom";row.hidden=true;
@@ -3167,9 +3169,9 @@ async function run(){
       text=r.text;snapHebrew();h.value=text;lastNakdanChoices=r.choices||[];
       lastWordState=buildWordStateAfterRun(sourceForNakdan,text,currentState);
       lastRenderedHebrew=text;hideNakdanChoices();
-      ns.textContent="Nakdan vocalizó/revisó "+r.count+" palabra(s)"+
-        (lastNakdanChoices.length?" · alternativas en "+lastNakdanChoices.length+" palabra(s): hacé clic en una para revisarlas.":"")+
-        ". El niqqud automático queda provisional; el tuyo y tus elecciones quedan fijos. Debajo ves cuáles son y podés tocarlas.";
+      ns.textContent="Nakdan puso o revisó "+r.count+(r.count===1?" palabra":" palabras")+
+        (lastNakdanChoices.length?"; "+lastNakdanChoices.length+(lastNakdanChoices.length===1?" tiene otra lectura posible: tocala":" tienen otra lectura posible: tocalas")+" para elegir":"")+
+        ". Ese nikud es provisional; el tuyo y lo que elijas quedan fijos.";
       warn=hasUnpointedWords(text);
       ns.className="status "+(warn?"warn":"ok");
     }catch(e){

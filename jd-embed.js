@@ -3,6 +3,8 @@
   if (window.parent === window) return;
   const content = document.querySelector('.wrap');
   if (!content) return;
+  // Dentro del sistema, el título ya está en la pantalla que lo contiene.
+  document.documentElement.classList.add('jd-embebido');
   let lastHeight = 0;
   let pending = false;
   const report = () => {
