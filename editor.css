@@ -344,7 +344,7 @@ button,a,summary,label,select,input,textarea{touch-action:manipulation}
 @media(max-width:800px){#hebrew{font-size:26px}}
 
 /* Avisos para revisar el hebreo (28/12/2026) */
-.reading-alerts{margin-top:10px;padding:10px 14px;border:1px solid var(--notice-error);border-radius:8px;background:#FBF6EF;color:#3D3A34;font-size:15px;line-height:1.5}
+.reading-alerts{margin-top:10px;padding:10px 14px;border:1px solid var(--notice-error);border-radius:8px;background:#FFFDF8;color:#193234;font-size:15px;line-height:1.5}
 .reading-alerts[hidden]{display:none}
 .reading-alerts-title{margin:0 0 6px;font-weight:700}
 .reading-alerts ul{list-style:none;margin:0;padding:0;max-height:55vh;overflow:auto}
@@ -355,7 +355,7 @@ button,a,summary,label,select,input,textarea{touch-action:manipulation}
 /* ═══ Rediseño 31/12/2026 · DESIGN.md ═══
    Una sola hoja abierta: hebreo y fonética frente a frente, separados por el lomo, con el mismo renglón.
    Los controles van arriba de cada texto y siempre a la vista; los avisos, debajo de lo que explican. */
-:root{--rule:#E2DACB;--hover:color-mix(in srgb,#E2DACB 42%,#FFFDF8);--r:10px;--r-lg:14px}
+:root{--rule:#E2DACB;--hover:#E2DACB;--r:10px;--r-lg:14px}
 .wrap{max-width:1320px;padding-top:18px}
 .header,.header .brand-copy{align-items:center}
 .header{gap:16px;padding:0 0 14px;border-bottom:0;justify-content:flex-start}
