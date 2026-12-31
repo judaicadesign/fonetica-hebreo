@@ -60,7 +60,8 @@ def h2(s):
     for ch in s: h=((h^ord(ch))*16777619)&0xffffffff
     h^=h>>15; return B64[h&63]+B64[(h>>6)&63]
 # וְרָעֵבוּ (34:11): los másters de Birkat Hamazón cotejados con ArtScroll difieren entre sí (Sefaradí y Jabad sin meteg; Ashkenazí y Sfard con meteg).
-SIN_DATO={('Ps.34.11','ורעבו')}
+# 34:11 y 106:39: las fuentes difieren. 120:6: ArtScroll lo imprime sin meteg (foto del titular, 31/12/2026).
+SIN_DATO={('Ps.34.11','ורעבו'),('Ps.106.39','ויזנו'),('Ps.120.6','שכנה')}
 def load(root):
     out={}
     for f in sorted(glob.glob(root+'/wlc/*.xml')):

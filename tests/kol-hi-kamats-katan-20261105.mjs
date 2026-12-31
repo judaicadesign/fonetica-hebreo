@@ -8,7 +8,7 @@ const api=vm.runInNewContext(stub+extractEngine(fs.readFileSync(new URL('../inde
 const cases=[
  ['כִּי כָל בֵּיתָהּ','Ki jol betáh'],['לֹא תַעֲשֶׂה כָל מְלָאכָה','Lo ta\'asé jol melajá'],['כָּל הַנְּשָׁמָה','Kol haneshamá'],['וְכָל צְבָאָם','Vejol tsevaam'],
  ['אוֹת הִוא לְעֹלָם','Ot hi le\'olam'],['וְהִוא','Vehi'],['כִּי הוּא','Ki Hu'],
- ['לִשְׁבָּת בּוֹ','Lishbot bo'],['לִשְׁבׇּת בּוֹ','Lishbot bo'],['וַתָּקָם','Vatakom'],['וַיָּשָׁב','Vayashov'],['מָתְנֶיהָ','Motneha'],['חָדְשֵׁיכֶם','Jodshejem'],
+ ['לִשְׁבָּת בּוֹ','Lishbot bo'],['לִשְׁבׇּת בּוֹ','Lishbot bo'],['וַתָּקָם','Vatákom'],['וַיָּשָׁב','Vayáshov'],['מָתְנֶיהָ','Motneha'],['חָדְשֵׁיכֶם','Jodshejem'],
  // contraejemplos (kamats gadol)
  ['יָדְךָ','Yadejá'],['שָׁמְרוּ','Shamerú'],['הָיְתָה','Hayetá'],['לִדְבָרְךָ','Lidvarejá'],['וַיָּבָא','Vayavá'],['לִשְׁמָע','Lishmá\''],['זָכְרֵנוּ','Zojrenu'],
 ];

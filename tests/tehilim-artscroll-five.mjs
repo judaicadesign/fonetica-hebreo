@@ -10,7 +10,7 @@ const cases=[
  ['צִדְקָתְךָ','','כְּהַרְרֵי','tsidkatejá'],
  ['יֹאבֵדוּ','רְשָׁעִים','וְאֹיְבֵי','yovedu'],
  ['יְמִינְךָ','כִּי','וּזְרוֹעֲךָ','Yeminejá'],
- ['הָרִיעוּ','כָף','לֵאלֹהִים',"harí'u"]
+ ['הָרִיעוּ','כָף','לֵאלֹהִים',"hari'u"]
 ];
 for(const [word,prev,next,expected] of cases){
  assert.equal(api.verifiedTehilimOctober7(word,prev,next),expected);

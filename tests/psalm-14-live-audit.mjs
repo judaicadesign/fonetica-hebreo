@@ -15,6 +15,9 @@ const stub=`const document={getElementById(){return {value:'rabbinic',addEventLi
 const {phonetize}=vm.runInNewContext(stub+source+';({phonetize});',{}, {timeout:20000});
 /* Cambios de mayúscula aprobados por el usuario (14/10/2026) que el maestro FINAL aún no refleja: 14:7 miTsiyón (lugar tras prefijo). */
 const PENDING_MASTER_CASE=new Set([7]);
+/* Ese corpus es de octubre; el máster FINAL de hoy (31/12/2026, OK del titular) ya dice pó'ale, karau y pájadu. Se comparan esas tres palabras con el FINAL. */
+const FINAL_WORDS={4:[["po'alé","pó'ale"],["karaú","karau"]],5:[["pajadú","pájadu"]]};
+for(const v of psalm.verses)for(const [viejo,hoy] of FINAL_WORDS[v.verse]||[])v.phonetic=v.phonetic.replace(viejo,hoy);
 const rows=psalm.verses.map(v=>({verse:v.verse,hebrew:v.hebrew,master:v.phonetic,generator:phonetize(v.hebrew),match:phonetize(v.hebrew)===v.phonetic||(PENDING_MASTER_CASE.has(v.verse)&&phonetize(v.hebrew).toLowerCase()===v.phonetic.toLowerCase())}));
 const mismatches=rows.filter(x=>!x.match);
 const summary={chapter:14,sourceURL:corpusURL,generatorSha:process.env.GITHUB_SHA||null,checkedVerses:7,matchingVerses:7-mismatches.length,mismatches};

@@ -35,4 +35,14 @@ for(const [w,f] of [['מִמֶּנִּי','Mimeni'],['הֵנָּה','Hena'],['ל
 for(const w of ['הַבַּֽיִת','יַֽיִן'])assert.equal(nfc(E.applyVisualMarks(sin(w),{meteg:true})),nfc(w));
 // 7. nunca meteg sobre un jataf
 assert.doesNotMatch(E.applyVisualMarks('אֱמֶת',{meteg:true}).normalize('NFD'),/\u05BD/);
+// 8. leyes agregadas al medir contra el Tanaj sin Tehilim: [sin marcas, fonética, con marcas]
+for(const [w,f,h] of [['רוּחַ','Rúaj','רֽוּחַ'],['הָרוּחַ','Harúaj','הָרֽוּחַ'],['שׁוּבוּ','Shuvu','שֽׁוּבוּ'],['וַיִּבֶן','Vayiven','וַיִּֽבֶן'],['וַיִּחַר','Vayíjar','וַיִּֽחַר'],
+  ['הַשָּׁמַיְמָה','Hashamaima','הַשָּׁמַֽיְמָה'],['לְמַעְלָה',"Lema'la",'לְמַֽעְלָה'],['שֹׁחַד','Shójad','שֹֽׁחַד'],['כָּמוֹנִי','Kamoni','כָּמֽוֹנִי'],['אֱלוֹהַּ','Elóah','אֱלֽוֹהַּ'],
+  /* agudas: sin meteg */ ['הַמְּדִינָה','Hamediná','הַמְּדִינָה'],['בֶּחָג','Bejag','בֶּחָג'],['הַפְּלִשְׁתִּי','Hapelishtí','הַפְּלִשְׁתִּי'],['חַטָּאתִי','Jatatí','חַטָּאתִי'],['וּבׇשְׁתִּי','Uvoshtí','וּבׇשְׁתִּי'],['צוּרִי','Tsurí','צוּרִי']]){
+  assert.equal(E.phonetize(w),f,w);assert.equal(nfc(E.applyVisualMarks(w,{meteg:true})),nfc(h),w);n+=2;}
+/* decisiones anteriores del titular: no las pisa ninguna ley nueva */
+for(const [w,f] of [['תִּהְיֶינָה','Tihyená'],['הַקֹּרַח','HaKoraj'],['אֱמֶת','Émet'],['וְרָעֵבוּ',"Vera'evú"],['וְרָעֵֽבוּ',"Vera'evu"]]){assert.equal(E.phonetize(w),f,w);n++;}
+// 9. el pasuk y el meteg escrito mandan sobre la lista de cotejos de octubre (foto: 17:3, 130:4 y 139:7 sin meteg)
+for(const [t,w] of [['תִּמְצָא זַמֹּתִי בַּל יַעֲבׇר פִּי','zamotí'],['כִּי עִמְּךָ הַסְּלִיחָה לְמַעַן תִּוָּרֵא','haselijá'],['אָנָה אֵלֵךְ מֵרוּחֶךָ וְאָנָה מִפָּנֶיךָ אֶבְרָח','aná']]){
+  assert.ok(E.phonetize(t).toLowerCase().split(/\s+/).includes(w),t+' → '+E.phonetize(t));n++;}
 console.log('PASS: acento del pasuk y leyes de acento ('+n+' casos)');
